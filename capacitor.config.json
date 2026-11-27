@@ -1,0 +1,6 @@
+{
+  "appId": "pk.millpro.mobile",
+  "appName": "MillPro Mobile",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
