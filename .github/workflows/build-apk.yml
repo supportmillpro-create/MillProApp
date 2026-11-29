@@ -1,7 +1,7 @@
 name: Build MillPro Mobile APK
 
 on:
-  workflow_dispatch:
+  workflow_dispatch:        # the green "Run workflow" button on GitHub
   push:
     branches: [ main, master ]
 
@@ -31,6 +31,7 @@ jobs:
       - name: Add widgets, notifications and version
         run: |
           set -e
+          trap 'echo "::error title=Setup step failed::line $LINENO: $BASH_COMMAND"' ERR
           SRC=android/app/src/main
           PKG=$SRC/java/pk/millpro/mobile
           mkdir -p "$PKG"
@@ -42,6 +43,10 @@ jobs:
           sed -i "s/versionName \".*\"/versionName \"$VER\"/; s/versionCode [0-9]*/versionCode $CODE/" android/app/build.gradle
           python3 overlay/patch_manifest.py
 
+      - name: Add the fingerprint and QR-scanner libraries
+        run: |
+          python3 overlay/patch_gradle.py
+
       - name: Allow the microphone (voice questions)
         run: |
           MANIFEST=android/app/src/main/AndroidManifest.xml
@@ -52,7 +57,18 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          set -o pipefail
+          ./gradlew assembleDebug --no-daemon 2>&1 | tee ../build.log
+
+      - name: Show the reason if the build failed
+        if: failure()
+        run: |
+          if [ -f build.log ]; then
+            R=$(grep -E "error:|error: |What went wrong|Could not|FAILED|Execution failed" -A3 build.log | head -25 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=Why the build failed::$R"
+          else
+            echo "::error title=Why the build failed::The build stopped before Gradle started (an earlier step failed)"
+          fi
 
       - name: Keep the APK
         uses: actions/upload-artifact@v4
