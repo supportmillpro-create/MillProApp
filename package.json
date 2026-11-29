@@ -1,6 +1,6 @@
 {
   "name": "millpro-mobile",
-  "version": "0.31.0",
+  "version": "0.37.0",
   "private": true,
   "description": "MillPro Mobile - read-only questions and dashboard for the mill",
   "dependencies": {

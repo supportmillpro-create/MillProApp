@@ -14,6 +14,30 @@ HOW TO BUILD THE APK
 
 VERSION HISTORY
 
+0.36.0 (needs PC 2.25.0, no PC change; PUBLISH the new firestore.rules again - it now has the "voice" rule)
+- VOICE MESSAGES like WhatsApp: the driver (Office tab) and the owner (Driver chat) can record, send and play voice messages, and also send text. Tap the microphone, speak (up to 90 seconds), tap Send. Voice is encrypted with the driver's key.
+- Owner: new "Driver chat" card on Home (red number = new messages). It opens the list of drivers; tap one to read, reply by text or voice. A toast and vibration tell you when a driver writes.
+- The phone asks for the Microphone permission the first time a voice message is recorded.
+
+0.35.0 (needs PC 2.25.0, no PC change; PUBLISH the new firestore.rules once)
+- Driver app: new Map tab (his position, customers of his bills, route to the next stop, distance to each customer) and new Office tab (instructions from the office, quick notes: Reached / Unloading / Customer not available / Vehicle problem / Need cash / On the way back, or write his own).
+- Owner: Map > Vehicles > Message opens a small window to send an instruction to that driver; the driver's notes show under his name.
+- Messages are encrypted with the driver's own key. New rule added in firestore.rules for the "msg" documents.
+
+0.34.0 (needs PC 2.25.0)
+- NEW ENTRIES SHOW BY THEMSELVES: the phone checks for a newer copy about every 20 seconds while the app is open (and when you come back to it). Before, it only updated when you pressed Update now. PC: a copy leaves about 3 seconds after the last entry (at most once every 10 seconds). If a new entry does not appear, look at the PC status bar: "Phone copy updated hh:mm:ss" must appear after each entry; Settings > Phone link must show Auto ON.
+- Driver app redesigned: greeting card with vehicle plate, today's numbers (bills, delivered, Rs, km), bill cards with item chips and "Delivered" mark, Bills / Trips / Me tabs, trip history, tracking tips and Disconnect in Me.
+- Settings > Scan QR code now opens a small window in front (with a cross) that opens the camera at once; the code can also be pasted there.
+- PC: the QR code of Add a phone / Add a driver opens in its own small window in front with a cross (it used to open at the bottom of the window, out of sight).
+
+0.33.0 (needs PC 2.24.0)
+- Trial Balance now lists EVERY account that has a balance (employees, cash, expenses, sale, purchase, stock ... all heads), sorted by code, with GRAND TOTAL and DIFFERENCE, like the PC report (as on today). Before, only customers and suppliers were listed, so it never matched.
+- PC 2.24.0: login window has "Remember my password on this computer" (the password is locked with Windows protection; untick it and login once to forget it).
+
+0.32.0 (needs PC 2.23.0)
+- Monthly Closing now shows exactly the PC window: OPENING and CLOSING side by side (as two lists), total amounts, and PROFIT / LOSS. The figures are worked out on the PC (same code as the window) for the last 6 months.
+- Share sends the picture of the PC page (opening and closing columns) instead of plain text.
+
 0.31.0 (needs PC 2.22.0, no PC change)
 - Several customers in one vehicle: the driver taps "Add to trip" on each bill in the order of visit (1, 2, 3, 4) or "Suggest the best order" (nearest first). The trip shows the stops list; "Arrived at stop N - go to next" moves on; Directions go to the current stop.
 - Owner's Map shows the numbered stops of each vehicle (done stops get a tick) and "Stop 2 of 4: customer".
