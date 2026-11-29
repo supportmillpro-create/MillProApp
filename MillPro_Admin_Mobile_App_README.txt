@@ -2,8 +2,8 @@ MillPro Admin Mobile App
 ========================
 
 The admin phone app for MillPro (owner's view: sales, purchases, accounts, reminders, map).
-Current version: 0.22.0
-Works together with MillPro on the PC (2.12.0).
+Current version: 0.29.0
+Works together with MillPro on the PC (2.17.0).
 
 HOW TO BUILD THE APK
 --------------------
@@ -13,6 +13,60 @@ HOW TO BUILD THE APK
 4. After 5-10 minutes download MillPro-Mobile-APK from Artifacts; app-debug.apk is inside.
 
 VERSION HISTORY
+
+0.31.0 (needs PC 2.22.0, no PC change)
+- Several customers in one vehicle: the driver taps "Add to trip" on each bill in the order of visit (1, 2, 3, 4) or "Suggest the best order" (nearest first). The trip shows the stops list; "Arrived at stop N - go to next" moves on; Directions go to the current stop.
+- Owner's Map shows the numbered stops of each vehicle (done stops get a tick) and "Stop 2 of 4: customer".
+
+0.30.0 (needs PC 2.22.0)
+- DRIVER APP INSIDE THE SAME APP. A fresh install shows a Welcome screen: scan (or paste) the QR code from the PC. An owner code opens the owner app; a driver code turns the phone into the driver app. One APK for both.
+- PC: Phone link > "4. Add a driver" (name, phone, vehicle number) shows the driver's own QR code. The driver sees today's and yesterday's sale bills of his vehicle, can start/finish a trip, open Directions, call the customer.
+- While a trip runs the phone sends its position about every 15 seconds (encrypted, same key as the driver only). Works with the screen off through a small foreground service (notification "Trip running").
+- Owner side: Map tab > Vehicles shows each driver, current trip, km, speed and last seen, with the track drawn on the map.
+- IMPORTANT: publish the new firestore.rules in the Firebase console (Firestore > Rules > Publish), otherwise drivers cannot send positions.
+- Driver phone: allow Location "Allow all the time" and set battery for MillPro to "No restriction".
+
+0.29.0 (needs PC 2.21.0)
+- Gate Day Check: the day's sale / return / wheat bills in the guard's order plus the day check code. Gate Reconcile: paste the guard's DG1 SUMMARY text and compare it with the office bills (revision, items, vehicle, missing and extra scans).
+- Every report of the list is now connected. Only the Balance Sheet of a past date is not possible (it shows today).
+
+0.28.0 (needs PC 2.20.0)
+- Real now: Advance Daily, Apendix 1, 2, 3 and Food Record Settings (last 10 days of the saved sheets), bill detail (items, previous and net balance), Monthly Closing of past months (saved closing).
+- Only Gate Day Check / Reconcile are not connected (their data lives in the guard's phone app, not in the PC database).
+
+0.27.0 (needs PC 2.19.0)
+- Real now: Employees, Attendance, Monthly Attendance, Salary, Orders, Chani Khata, Private Sheets (each sheet), Gain, Opening Trial Balance, Total Wheat Grinding, Daily Production, Production and Ratio, Monthly Grinding, Wheat Stock (day by day), Bardana / Wheat Bag stock, Stock Addition (SA), Net Balance, Monthly Closing (month figures).
+- Still not connected: Gate (day check, reconcile), Food Record and Settings, Appendix 1-3, Advance Daily, bill detail.
+- Production figures come from the PC program itself (last 31 days, refreshed about every 10 minutes).
+
+0.26.0 (needs PC 2.18.0)
+- Many more reports are real: all voucher lists (SV/SR/PV/PR/CR/CP/JV/WP/WR/PL, Voucher List), Sale Return, Wheat Purchase, Purchase Summary, Sale Summary, Sale Ledger, Sale-Purchase-Return-Wheat, Daily Report, Chart of Accounts, Customer Details, Lat/Long, Items and Stock, Stock Report, Profit and Loss, Balance Sheet, My Favourites, Account Statement (one / all), Graphs (all six).
+- PC 2.18.0 sends the extra data (all accounts, vouchers with items, expenses, stock). Build the new PC exe, run it once, then Update now on the phone.
+
+0.25.0
+- 7 reports now show REAL mill data: Sale Report, Purchase Report, Due Report, Current Account Position, Wheat Stock, Day Book, Trial Balance. Default range: this month. Other reports still say 'not connected'.
+
+0.24.1
+- Directions now opens the route INSIDE the app map (your position to the customer: line, distance, time). Needs GPS permission + internet (free OSRM road service; if it fails a straight line is shown).
+- Home dashboard default is now the current month (1st to today); chips: Month / 7d / 14d / 30d.
+
+0.24.0
+    FULL LEDGERS. With real data every customer and supplier now has the WHOLE ledger since the database began (opening balance + every posted voucher line with date, number, vehicle, gate pass, detail, qty, rate, debit, credit, running balance), sent by PC 2.17.0. Party page: Bills, Payments and Ledger are real; the Ledger tab has 30 days / 90 days / All ledger / From-To. Account statement (picture / PDF) has an All ledger button and uses the real ledger. Settled accounts (balance 0) stay out of the lists but are found by searching. Customer / supplier is now decided by the PC account group, not by the sign of the balance. New clear (x) button inside the search boxes of Accounts and All reports. Bill detail and the 73 reports are still not connected to real data. Needs PC 2.17.0 and one new send. Not tried on a real phone.
+
+0.23.1
+    MAP LAYERS. New layers button on the map (top right): Map or Satellite (Esri imagery); the choice is remembered. Tap the blue dot of your own position to see a small box with your coordinates and a link to open the place in Google Maps. The target button still centres the map on you. Needs internet. Not tried on a real phone.
+
+0.23.0
+    REAL MAP (first step). The sample vehicles, trips, drivers and the "Demo data" label are gone. The Map tab shows the real map and YOUR OWN position (blue dot with accuracy circle) taken from the phone's GPS; it follows you every 10 s while the map is open; a target button centres on you. First time the phone asks to allow Location (Android permissions ACCESS_FINE/COARSE_LOCATION added: rebuild the APK). The mill marker appears only after the mill location is saved (Settings > Mill location > Use my location). Vehicles will appear when the Driver app is connected. Not tried on a real phone.
+
+0.22.3
+    Map: if the OpenStreetMap pictures do not load, the map tries a second free map server (Carto) and, if that fails too, shows a note to check the internet. Vehicles on the map are still SAMPLE trips until the driver app exists. Not tried on a real phone.
+
+0.22.2
+    Fix: the search button at the top opened the search page but the keyboard came only after a second tap. The search box now takes focus at the first tap.
+
+0.22.1
+    Fix: the Directions pin showed the word "undefined" instead of the pin picture on parties that have coordinates.
 
 0.22.0
     ADMIN PASSWORD LOCK, FIRST-TIME MILL CHECK, FINGERPRINT, QR SCAN, DIRECTIONS. When linked to real data the lock is the same Admin password as on the PC (the demo PIN is only used with sample data). First time after pairing the phone asks once for the mill name, mill phone, user name and Admin password; only if they match THIS mill are its records shown (5 wrong tries disconnect the phone). After that: password, or fingerprint if switched on in Settings (password once, then fingerprint). 5 wrong passwords = 30 second wait. Checks are salted PBKDF2 verifiers made on the PC; the password itself never leaves the PC. It is a screen lock, not extra encryption. Settings > Mill data has a Scan QR button (Google code scanner; needs Google Play services; otherwise paste the code). New Directions pin for parties that have Latitude/Longitude on the PC (opens Google Maps route, distance and time); parties without coordinates show nothing. New Android code: BiometricBridgePlugin.java, ScanBridgePlugin.java, gradle libraries androidx.biometric and play-services-code-scanner, USE_BIOMETRIC permission (rebuild the APK). Needs PC 2.12.0 (Add a phone asks the Admin password). If the Admin password is changed on the PC, add the phone again. NOT tested on a real phone: fingerprint, QR scan and the APK build.
