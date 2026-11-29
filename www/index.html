@@ -276,6 +276,7 @@ a.btn{text-decoration:none;text-align:center;display:block}
 #map{position:relative;height:340px;overflow:hidden;background:#E3EAF6;touch-action:none;user-select:none;-webkit-user-select:none;direction:ltr;
   background-image:linear-gradient(rgba(10,26,63,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(10,26,63,.05) 1px,transparent 1px);background-size:32px 32px}
 :root[data-theme=dark] #map{background-color:#101B3C}
+.nonemsg{display:none}.fpsheet.none .nonemsg{display:block}.fpsheet.none .stat3,.fpsheet.none>.sec,.fpsheet.none #fcards,.fpsheet.none .rows,.fpsheet.none>.note{display:none}
 #tiles{position:absolute;inset:0}
 #tiles img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}
 :root[data-theme=dark] #tiles img{filter:brightness(.72) contrast(1.05)}
@@ -284,6 +285,8 @@ a.btn{text-decoration:none;text-align:center;display:block}
 .mctl button{width:40px;height:40px;border-radius:12px;border:0;background:var(--paper);color:var(--ink);box-shadow:0 2px 10px rgba(10,26,63,.22);font-size:20px;font-weight:700;display:grid;place-items:center;cursor:pointer}
 :root[data-theme=dark] .mctl button{color:var(--text)}
 .mctl svg{width:20px;height:20px}
+.laymenu{position:absolute;inset-inline-end:62px;top:12px;z-index:4;background:var(--paper);border-radius:14px;box-shadow:0 4px 18px rgba(10,26,63,.3);padding:8px;display:none;min-width:130px}.laymenu.on{display:block}.laymenu b{display:block;font-size:12px;color:var(--mut);padding:2px 6px 6px}.laymenu button{display:block;width:100%;text-align:start;border:0;background:none;font:inherit;font-weight:600;padding:9px 10px;border-radius:9px;color:var(--text)}.laymenu button.on{background:var(--mist);color:var(--blue)}
+.mebub{position:absolute;z-index:4;background:var(--paper);color:var(--text);border-radius:12px;box-shadow:0 4px 18px rgba(10,26,63,.3);padding:8px 12px;font-size:12.5px;transform:translate(-50%,-120%);max-width:230px;pointer-events:auto}.mebub small{display:block;color:var(--mut);margin-top:2px}
 .mcred{position:absolute;inset-inline-start:8px;bottom:6px;font-size:10px;color:#44506f;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:6px;z-index:2}
 .mdemo{position:absolute;inset-inline-start:12px;top:12px;font-size:11.5px;font-weight:700;background:var(--wheat);color:#2B1E00;padding:3px 10px;border-radius:99px;z-index:2}
 @keyframes pulse{0%{r:16;opacity:.55}100%{r:34;opacity:0}}
@@ -579,6 +582,8 @@ nav button{border-radius:26px}
 @media (prefers-reduced-motion:reduce){.page.stag>*{animation:none}.srch,.srch.on{transition:none}}
 /* v0.14  All reports: everything of the PC software (demo figures) */
 #p-lib{z-index:26}#p-doc{z-index:27}
+.xclr{width:26px;height:26px;border-radius:50%;border:0;background:var(--mist);color:var(--mut);font-size:19px;line-height:1;display:none;place-items:center;flex:none;padding:0}input[type=search]::-webkit-search-cancel-button{display:none}
+.rng{display:flex;gap:6px;margin:10px 0 8px;overflow-x:auto}.rng button{border:0;background:var(--mist);color:var(--text);font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;white-space:nowrap}.rng button.on{background:var(--blue);color:#fff}
 .lsearch{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:16px;padding:0 14px;height:48px;box-shadow:0 0 0 1px var(--line);margin:4px 0 6px}
 .lsearch svg{width:20px;height:20px;color:var(--mut);flex:none}
 .lsearch input{flex:1;border:0;background:none;outline:0;font:500 15px "MP Sans",sans-serif;color:var(--text);min-width:0}
@@ -643,6 +648,41 @@ nav button{border-radius:26px}
 .hrail{padding-top:10px;padding-bottom:14px}.hcard{width:min(300px,calc(100vw - 84px));min-width:0;border:0;border-radius:26px;padding:16px 18px 12px;color:#fff;text-align:start;display:flex;flex-direction:column;gap:2px;box-shadow:0 16px 30px -16px rgba(10,20,60,.6)}
 .hcard .hl{font-size:13px;opacity:.85}.hcard .hv{direction:ltr;font:800 34px/1.1 "MP Display","MP Sans",sans-serif;letter-spacing:-.03em;margin:4px 0 2px}.hcard .hv small{font-size:16px;font-weight:600;opacity:.75;margin-inline-end:4px}
 .hcard .delta{align-self:flex-start;font-size:12px;font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 9px;color:#fff}.hcard svg{width:100%;height:70px;margin-top:10px}.hcard .hx{display:flex;justify-content:space-between;font-size:11px;opacity:.7;margin-top:2px}
+/* ---- v0.30 Driver mode + welcome */
+#welcome,#drv{position:fixed;inset:0;display:none;flex-direction:column;background:var(--flour);color:var(--text);overflow:auto;-webkit-overflow-scrolling:touch}
+#welcome{z-index:56;padding:max(28px,env(safe-area-inset-top)) 20px 28px}#drv{z-index:55}
+#welcome.on,#drv.on{display:flex}#drv.hide{display:none}
+.wlc{margin:auto 0;max-width:460px;width:100%;align-self:center}
+.wlc .mk{width:64px;height:64px;border-radius:20px;background:var(--ink);color:#fff;display:grid;place-items:center;margin-bottom:18px}
+.wlc .mk svg{width:34px;height:34px}
+.wlc h1{font-size:28px;line-height:1.15;margin:0 0 8px}.wlc p{color:var(--mut);margin:0 0 18px;line-height:1.5;font-size:14.5px}
+.wlc .two{display:grid;gap:10px;margin:0 0 14px}.wlc .lk{background:none;border:0;color:var(--blue);font-weight:700;padding:12px 4px;cursor:pointer;font-size:14px}
+.wlc textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:var(--card,#fff);color:var(--text);padding:10px;font:12px monospace}
+.wlc .msg{min-height:20px;font-size:13px;color:var(--mut);margin:8px 0 0}
+.dh{padding:max(16px,env(safe-area-inset-top)) 16px 12px;background:var(--ink);color:#fff;display:flex;gap:12px;align-items:center}
+.dh .av2{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}.dh .av2 svg{width:24px;height:24px}
+.dh b{display:block;font-size:17px}.dh small{opacity:.78;font-size:12.5px}.dh .grow{flex:1;min-width:0}
+.dh .dot{width:9px;height:9px;border-radius:50%;background:#7BD88F;display:inline-block;margin-inline-end:6px}.dh .dot.off{background:#E3AA3A}
+.dh button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}.dh button svg{width:20px;height:20px}
+.dbody{padding:14px 16px 28px;display:grid;gap:12px;max-width:560px;width:100%;box-sizing:border-box;margin:0 auto}
+.jb{background:var(--card,#fff);border-radius:18px;padding:14px;box-shadow:0 1px 0 var(--line)}
+.jb .t1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.jb .t1 b{font-size:16px}.jb .t1 strong{font-size:15px;white-space:nowrap}
+.jb .ad{color:var(--mut);font-size:13px;margin:3px 0 6px}.jb .its{font-size:13px;margin:0 0 10px;color:var(--text)}
+.jb .bt{display:flex;gap:8px;flex-wrap:wrap}.jb .bt .btn{flex:1 1 auto;min-width:96px;padding:11px 10px;font-size:14px}.jb .tag{font-size:11.5px;color:var(--mut)}
+.trip{background:var(--ink);color:#fff;border-radius:22px;padding:18px}.trip small{opacity:.75}.trip h2{margin:2px 0 4px;font-size:20px}
+.trip .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.trip .g3 div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px}.trip .g3 strong{display:block;font-size:19px;margin-top:2px}
+.trip .btn{background:#fff;color:var(--ink)}.trip .btn.go{background:#7BD88F;color:#0B2A12}.trip .btn.alt{background:rgba(255,255,255,.14);color:#fff}
+.trip .bt2{display:grid;gap:8px}.drvhint{font-size:12.5px;color:var(--mut);line-height:1.45}
+#drvBackBtn{display:none;position:fixed;z-index:62;top:max(12px,env(safe-area-inset-top));left:12px;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:11px 16px;font-weight:700}
+body.drvmap #drvBackBtn{display:block}body.drvmap nav,body.drvmap #orb,body.drvmap .mdemo{display:none!important}
+.dvl{display:grid;gap:10px}.dvc{background:var(--card,#fff);border-radius:16px;padding:12px 14px;box-shadow:0 1px 0 var(--line)}
+.dvc .r1{display:flex;justify-content:space-between;gap:8px;align-items:center}.dvc b{font-size:15px}.dvc small{color:var(--mut);display:block;margin-top:2px}
+.dvc .dt2{width:9px!important;height:9px!important;min-width:9px;flex:none;border-radius:50%;display:inline-block;margin-inline-end:6px;background:#2FA84F}.dvc .dt2.old{background:#9AA3B8}.dvc .dt2.trip{background:#E3AA3A}
+.dvc button{border:0;background:var(--mist);color:var(--blue);border-radius:10px;padding:7px 11px;font-weight:700;cursor:pointer}
+.jb.picked{outline:2px solid #1F7A4D}.jb .sn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1F7A4D;color:#fff;font-size:12px;margin-inline-end:8px}
+.pkbar{display:grid;gap:8px;padding:12px;border-radius:16px;background:var(--card,#fff);box-shadow:0 1px 0 var(--line)}.pkbar small{color:var(--mut)}
+.trip .stl{display:grid;gap:6px;margin:12px 0}.trip .stp{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.08);font-size:14px}.trip .stp b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);flex:none}
+.trip .stp.cur{background:rgba(255,255,255,.22)}.trip .stp.cur b{background:#7BD88F;color:#0c3d25}.trip .stp.dn{opacity:.55;text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -713,7 +753,7 @@ const d0 = n => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate
 const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function hash(s){ let h = 7; for(const c of s) h = (h*31 + c.charCodeAt(0)) >>> 0; return h; }
 
-const APP_VERSION = "0.22.0";
+const APP_VERSION = "0.31.0";
 function remDemo(){
   const at = (k,h,m)=>{ const d=new Date(); d.setDate(d.getDate()+k); d.setHours(h,m,0,0); return d.toISOString(); };
   return [ {id:1,text:"Collect cheque from Mushtaq Traders",at:at(-1,16,0),acc:"MUSHTAQ TRADERS"},
@@ -820,6 +860,7 @@ const payTotal  = () => Math.abs(SNAP.accounts.filter(a=>a.bal<0).reduce((s,a)=>
 const sv = i => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+i+'</svg>';
 const leaf = (y,sd) => `M12 ${y}C${12-sd*2.5} ${y} ${12-sd*4.5} ${y-1.8} ${12-sd*4.5} ${y-4.3}C${12-sd*2} ${y-4.3} 12 ${y-2.5} 12 ${y}z`;
 const ICON = {
+  pin: sv('<path class="f" d="M12 21s6.500-5.900 6.500-11A6.500 6.500 0 0 0 5.500 10c0 5.100 6.500 11 6.500 11z"/><path d="M12 21s6.500-5.900 6.500-11A6.500 6.500 0 0 0 5.500 10c0 5.100 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.300"/>'),
   home: sv('<path class="f" d="M4.500 11 12 4.500 19.500 11v8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/><path d="M3 11.500 12 4l9 7.500"/><path d="M5 10v9.200a.8.8 0 0 0 .8.8h12.400a.8.8 0 0 0 .8-.8V10"/><path d="M10 20v-5.200a.8.8 0 0 1 .8-.8h2.400a.8.8 0 0 1 .8.8V20"/>'),
   acc: sv('<circle class="f" cx="9" cy="8" r="3.600"/><path class="f" d="M2.800 20c.5-3.400 3-5.200 6.200-5.200s5.700 1.800 6.200 5.200z"/><circle cx="9" cy="8" r="3.600"/><path d="M2.800 20c.5-3.400 3-5.200 6.200-5.200s5.700 1.800 6.200 5.200"/><path d="M16 4.600a3.400 3.400 0 0 1 0 6.600M18.500 14.900c1.600.7 2.600 2.300 3 5.100"/>'),
   map: sv('<path class="f" d="M9 4.500 3.500 6.800v12.700L9 17.200l6 2.500 5.500-2.300V4.500L15 6.800z"/><path d="M9 4.500 3.500 6.800v12.700L9 17.200l6 2.500 5.500-2.300V4.500L15 6.800z"/><path d="M9 4.500v12.700M15 6.800v12.900"/>'),
@@ -859,7 +900,8 @@ function reportText(){ const rows=reportRows(); return "MillPro report - "+SNAP.
 /* ============================================================================================
    HOME
    ============================================================================================ */
-let RANGE = 14, COUNT_T = null;
+let RANGE = 0, COUNT_T = null;                       // 0 = this month (from the 1st to today); 7 / 14 / 30 = last days
+const RN = () => RANGE===0 ? Math.max(2, d0(0).getDate()) : RANGE;
 let MODE = "sale";
 const DATA = () => MODE==="sale" ? SNAP.sales : SNAP.purch;
 const labTxt = () => MODE==="sale" ? "Today's sale" : "Today's purchase";
@@ -975,7 +1017,7 @@ document.addEventListener("visibilitychange", () => { RLAST = 0; });
 const SRCH_PAGES = [["Reports","rep",ICON.trend],["Map","fleet",ICON.map],["Reminders","rem",ICON.bell],["Accounts","acc",ICON.acc],["Ask","ask",ICON.chat],["Settings","set",ICON.set]];
 const getRecent = () => { try{ return JSON.parse(store.get("recent","[]"))||[]; }catch(e){ return []; } };
 function addRecent(x){ if(!x) return; const r = getRecent().filter(y=>y!==x); r.unshift(x); store.set("recent", JSON.stringify(r.slice(0,6))); }
-function openSearch(){ const el=$("#srch"); el.classList.add("on"); $("#sq").value=""; el.classList.remove("has"); renderSearch(""); setTimeout(()=>$("#sq").focus(),220); try{ navigator.vibrate && navigator.vibrate(8); }catch(e){} }
+function openSearch(){ const el=$("#srch"); el.classList.add("on"); $("#sq").value=""; el.classList.remove("has"); renderSearch(""); $("#sq").focus(); setTimeout(()=>{ if(document.activeElement!==$("#sq")) $("#sq").focus(); },220); try{ navigator.vibrate && navigator.vibrate(8); }catch(e){} }
 function closeSearch(){ const el=$("#srch"); el.classList.remove("on"); $("#sq").blur(); }
 function hl(txt,q){ const i = txt.toLowerCase().indexOf(q); return (q && i>=0) ? txt.slice(0,i)+"<mark>"+txt.slice(i,i+q.length)+"</mark>"+txt.slice(i+q.length) : txt; }
 function renderSearch(raw){
@@ -1023,7 +1065,7 @@ function bindSearch(){
 }
 let DRAW = true;
 function drawSpark(sel){
-  const data = seriesOf(RANGE), W = $("#spark").clientWidth || 340, H = 112, pad = 8;
+  const data = seriesOf(RN()), W = $("#spark").clientWidth || 340, H = 112, pad = 8;
   const mx = Math.max(...data.map(x=>x.v),1), step = (W-2*pad)/(data.length-1);
   const pts = data.map((p,i)=>[pad+i*step, H-10-(H-26)*p.v/mx]);
   // smooth line
@@ -1172,9 +1214,10 @@ function pushWidgets(){
    FLEET  -  vehicles, drivers, live map.  Preview uses demo trips; the real data comes from the
    drivers' phones through the mill's Dropbox (30-60 s delay) once the Driver app exists.
    ============================================================================================ */
-const FLEET_DEFAULT = { mill:{lat:31.4504,lng:73.1350,r:100}, rate:300,
-  vehicles:[{id:"v1",no:"LEA-1234",kmpl:4.2},{id:"v2",no:"FDA-5678",kmpl:4.8},{id:"v3",no:"LXZ-9012",kmpl:3.9}],
-  drivers:[{id:"d1",name:"Rafiq"},{id:"d2",name:"Imran"},{id:"d3",name:"Shahid"}] };
+const FLEET_DEFAULT = { mill:{lat:null,lng:null,r:100}, rate:300, vehicles:[], drivers:[] };      // no sample vehicles: real ones come with the Driver app
+const hasMill = () => FLEET.mill && typeof FLEET.mill.lat==="number" && typeof FLEET.mill.lng==="number";
+let MYPOS = null;                                                  // my own GPS position {lat,lng,acc}
+let MAPFAIL = 0;
 let FLEET = null, TRIPS = [], DONE = [], SEL = null, FLEET_ON = false;
 function loadFleet(){ try{ const j = JSON.parse(store.get("fleet","null")); FLEET = j && j.mill ? j : JSON.parse(JSON.stringify(FLEET_DEFAULT)); }catch(e){ FLEET = JSON.parse(JSON.stringify(FLEET_DEFAULT)); } }
 const saveFleet = () => store.set("fleet", JSON.stringify(FLEET));
@@ -1186,6 +1229,7 @@ function makeRoute(a,b,seed){
   return pts;
 }
 function buildTrips(){
+  TRIPS = []; DONE = []; return;                                    // the sample trips are gone; real trips will come from the Driver app
   const m = FLEET.mill, V = FLEET.vehicles, D = FLEET.drivers, now = Date.now();
   const spec = [
     {cust:"MUSHTAQ TRADERS", off:{lat:.27,lng:.15}, seed:1, st:"road", f:.58, started:52, speed:51, bill:"INV-10482"},
@@ -1233,21 +1277,21 @@ function tripCard(t){
 function fleetHTML(){
   const km = TRIPS.reduce((a,t)=>a+t.total*t.f,0) + DONE.filter(x=>x.when.startsWith("Today")).reduce((a,x)=>a+x.km,0);
   const alerts = TRIPS.filter(t=>t.status==="stopped");
-  return `<div id="map"><div id="tiles"></div><svg id="ov"></svg>
-      <span class="mdemo">Demo data</span>
-      <div class="mctl"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show all">${ICON.fit}</button></div>
-      <span class="mcred">© OpenStreetMap contributors</span></div>
-    <div class="fpanel ${PANEL?"":"hid"}" id="fpanel"><button class="fptab" id="fpTab" aria-label="Show or hide the details">${ICON.chev}</button><div class="fpsheet" id="fpsheet">
+  return `<div id="map"><div id="tiles"></div><svg id="ov"></svg><div id="mapnote" style="position:absolute;left:10px;right:10px;top:10px;z-index:5;font-size:12px;color:var(--mut);pointer-events:none"></div>
+      <div class="mctl"><button id="zlay" aria-label="Map layers"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 12.500l9 5 9-5"/><path d="M3 16.500l9 5 9-5"/></svg></button><button id="zme" aria-label="My location"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.500"/><circle cx="12" cy="12" r="8"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3"/></svg></button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show all">${ICON.fit}</button></div>
+      <span class="mcred" id="mcred">${MAPSTYLE==="sat"?"Imagery © Esri, Maxar, Earthstar Geographics":"© OpenStreetMap contributors"}</span><div id="laymenu" class="laymenu"><b>Map type</b><button data-ms="map">Map</button><button data-ms="sat">Satellite</button></div></div>
+    <div class="fpanel ${PANEL?"":"hid"}" id="fpanel"><button class="fptab" id="fpTab" aria-label="Show or hide the details">${ICON.chev}</button><div class="fpsheet ${!TRIPS.length&&!DONE.length?"none":""}" id="fpsheet"><div class="nonemsg"><div id="routeBox"></div><div class="sec">My location</div><p class="note" id="myNote">Finding your position...</p><div id="drvBox"></div></div>
     <div class="stat3"><div><small>On trip</small><strong>${TRIPS.length}</strong></div><div><small>Km today</small><strong>${Math.round(km)}</strong></div><div class="o"><small>Alerts</small><strong>${alerts.length}</strong></div></div>
     ${alerts.map(t=>`<button class="alert" data-t="${t.id}">${ICON.bell}<span>${t.v.no} (${t.d.name}) has not moved for ${t.stopped} min</span></button>`).join("")}
     <div class="sec">Vehicles on trip<span>updates every 30–60 s</span></div>
     <div id="fcards">${TRIPS.length?TRIPS.map(tripCard).join(""):`<div class="empty">No vehicle is on a trip.</div>`}</div>
     <div class="sec">Finished trips</div>
     <div class="rows">${DONE.length?DONE.map(x=>`<div class="rem"><div class="rb">${ICON.truck}</div><div class="rt"><b>${x.v.no} · ${x.cust}</b><small>${x.when} · ${x.mins} min · ${x.d.name}</small></div><div style="text-align:end;flex:none"><b>${num(kmTxt(x.km))} km</b><small style="display:block;color:var(--mut);font-size:12px">${num(kmTxt(x.km/x.v.kmpl))} L</small></div></div>`).join(""):`<div class="empty" style="padding:20px">No finished trips yet.</div>`}</div>
-    <p class="note">A trip ends by itself when the vehicle is back inside ${FLEET.mill.r} m of the mill. Kilometres come from GPS points, diesel is an estimate from each vehicle's km per litre.</p>
+    <p class="note">A trip ends by itself when the vehicle is back inside ${FLEET.mill.r||100} m of the mill. Kilometres come from GPS points, diesel is an estimate from each vehicle's km per litre.</p>
     </div></div>`;
 }
 /* ---- the map: a small slippy map (OpenStreetMap tiles), no library */
+let MAPSTYLE = (()=>{ try{ return store.get("mapstyle","map")==="sat"?"sat":"map"; }catch(e){ return "map"; } })();
 let MP = {z:11, lat:31.45, lng:73.13, W:360, H:340, pb:0}, PANEL = true;
 const wx = (lng,z)=>(lng+180)/360*256*2**z;
 const wy = (lat,z)=>{ const q=Math.sin(rad(lat)); return (0.5-Math.log((1+q)/(1-q))/(4*Math.PI))*256*2**z; };
@@ -1258,9 +1302,9 @@ const TILES = new Map();
 function drawTiles(){
   const z=MP.z, n=2**z, cx=wx(MP.lng,z), cy=wy(MP.lat,z), layer=$("#tiles"); if(!layer) return;
   const x0=Math.floor((cx-MP.W/2)/256), x1=Math.floor((cx+MP.W/2)/256), c0=(MP.H-MP.pb)/2, y0=Math.floor((cy-c0)/256), y1=Math.floor((cy-c0+MP.H)/256), need=new Set();
-  for(let x=x0;x<=x1;x++) for(let y=y0;y<=y1;y++){ if(y<0||y>=n) continue; const xx=((x%n)+n)%n, key=z+"/"+xx+"/"+y+"@"+x; need.add(key);
+  for(let x=x0;x<=x1;x++) for(let y=y0;y<=y1;y++){ if(y<0||y>=n) continue; const xx=((x%n)+n)%n, key=MAPSTYLE+z+"/"+xx+"/"+y+"@"+x; need.add(key);
     let im=TILES.get(key);
-    if(!im){ im=new Image(); im.alt=""; im.draggable=false; im.referrerPolicy="origin"; im.onerror=()=>{ im.style.visibility="hidden"; }; im.src="https://tile.openstreetmap.org/"+z+"/"+xx+"/"+y+".png"; layer.appendChild(im); TILES.set(key,im); }
+    if(!im){ im=new Image(); im.alt=""; im.draggable=false; im.referrerPolicy="origin"; const sub="abc"[(xx+y)%3]; im.onerror=()=>{ if(MAPSTYLE==="map" && !im._alt){ im._alt=1; im.src="https://"+sub+".basemaps.cartocdn.com/rastertiles/voyager/"+z+"/"+xx+"/"+y+".png"; } else { im.style.visibility="hidden"; MAPFAIL++; const n=$("#mapnote"); if(n&&MAPFAIL>4) n.textContent="The map pictures could not be loaded. Check the phone's internet."; } }; im.src=MAPSTYLE==="sat" ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/"+z+"/"+y+"/"+xx : "https://tile.openstreetmap.org/"+z+"/"+xx+"/"+y+".png"; layer.appendChild(im); TILES.set(key,im); }
     im.style.left=Math.round(x*256-(cx-MP.W/2))+"px"; im.style.top=Math.round(y*256-(cy-c0))+"px"; }
   for(const [k,im] of TILES) if(!need.has(k)){ im.remove(); TILES.delete(k); }
 }
@@ -1284,9 +1328,13 @@ function drawOverlay(){
     h += `<path d="${pathD(left)}" fill="none" stroke="${IN()}" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" opacity="${sel?.8:.35}"/>`;
     h += `<path d="${pathD(done)}" fill="none" stroke="${BL()}" stroke-width="${sel?5:3.5}" stroke-linecap="round" stroke-linejoin="round" opacity="${sel?1:.55}"/>`;
   });
-  h += marker(FLEET.mill.lat,FLEET.mill.lng,"mill");
+  if(RT && RT.pts){ h += `<path d="${pathD(RT.pts)}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${pathD(RT.pts)}" fill="none" stroke="${BL()}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`; h += marker(RT.a.lat,RT.a.lng,"dest",RT.a.n.split(" ").slice(0,2).join(" ")); }
+  if(hasMill()) h += marker(FLEET.mill.lat,FLEET.mill.lng,"mill");
   TRIPS.forEach(t=>{ h += marker(t.dest.lat,t.dest.lng,"dest",t.cust.split(" ").slice(0,2).join(" ")); });
   TRIPS.forEach(t=>{ const c=posAt(t); h += marker(c.lat,c.lng,"veh",t.v.no,t.id,t.status==="stopped"); });
+  h += driversOverlay();
+  if(MYPOS){ const [x,y]=toPx(MYPOS.lat,MYPOS.lng), mpp=156543.03*Math.cos(rad(MYPOS.lat))/2**MP.z, r=Math.max(10,Math.min(160,(MYPOS.acc||20)/mpp));
+    h += `<g transform="translate(${x},${y})" data-me="1" style="cursor:pointer"><circle r="${r}" fill="${BL()}" fill-opacity=".14" stroke="${BL()}" stroke-opacity=".35"/><circle r="9" fill="#fff"/><circle r="6.500" fill="${BL()}"/></g>`; }
   sv.innerHTML = h;
 }
 const drawMap = () => { drawTiles(); drawOverlay(); };
@@ -1297,22 +1345,30 @@ function fitTo(pts){
   MP.z = z; MP.lng = unx((wx(c,z)+wx(d,z))/2, z); MP.lat = uny((wy(a,z)+wy(b,z))/2, z);
 }
 function fitAll(){
-  const pts=[{lat:FLEET.mill.lat,lng:FLEET.mill.lng}];
+  const pts=[]; if(RT && RT.pts) RT.pts.forEach((p,i)=>{ if(i%6===0||i===RT.pts.length-1) pts.push(p); });
+  if(!(RT && RT.pts) && hasMill()) pts.push({lat:FLEET.mill.lat,lng:FLEET.mill.lng}); if(MYPOS) pts.push({lat:MYPOS.lat,lng:MYPOS.lng});
+  if(!(RT && RT.pts)) driversFit().forEach(p=>pts.push(p));
   TRIPS.filter(t=>SEL===null||t.id===SEL).forEach(t=>{ pts.push(...t.route.filter((_,i)=>i%6===0), t.dest); });
-  fitTo(pts); drawMap();
+  if(!pts.length){ MP.z=5; MP.lat=30.4; MP.lng=69.3; }                         // nothing known yet: the whole country
+  else if(pts.length===1){ MP.z=15; MP.lat=pts[0].lat; MP.lng=pts[0].lng; }
+  else fitTo(pts);
+  drawMap();
 }
 function zoomBy(dz){ MP.z = Math.max(5,Math.min(17,MP.z+dz)); drawMap(); }
 function bindMap(){
   const el=$("#map"), ptrs=new Map(); let moved=0, pinch=0;
-  el.addEventListener("pointerdown", e=>{ if(e.target.closest(".mctl")) return; el.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=0; if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinch=Math.hypot(a.x-b.x,a.y-b.y); } });
+  el.addEventListener("pointerdown", e=>{ if(e.target.closest(".mctl")||e.target.closest(".laymenu")||e.target.closest(".mebub")) return; el.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=0; if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinch=Math.hypot(a.x-b.x,a.y-b.y); } });
   el.addEventListener("pointermove", e=>{ const p=ptrs.get(e.pointerId); if(!p) return;
     if(ptrs.size===2){ ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); const [a,b]=[...ptrs.values()], d=Math.hypot(a.x-b.x,a.y-b.y); if(pinch&&d/pinch>1.5){ pinch=d; zoomBy(1); } else if(pinch&&d/pinch<.66){ pinch=d; zoomBy(-1); } return; }
     const dx=e.clientX-p.x, dy=e.clientY-p.y; moved+=Math.abs(dx)+Math.abs(dy); p.x=e.clientX; p.y=e.clientY;
     MP.lng=unx(wx(MP.lng,MP.z)-dx,MP.z); MP.lat=uny(wy(MP.lat,MP.z)-dy,MP.z); drawMap(); });
-  const up = e=>{ const had=ptrs.delete(e.pointerId); if(had && ptrs.size===0 && moved<6){ const g=document.elementFromPoint(e.clientX,e.clientY); const m=g&&g.closest&&g.closest("[data-t]"); if(m) selectTrip(m.dataset.t); else setPanel(false); } };
+  const up = e=>{ const had=ptrs.delete(e.pointerId); if(had && ptrs.size===0 && moved<6){ const g=document.elementFromPoint(e.clientX,e.clientY); const m=g&&g.closest&&g.closest("[data-t]"); const me=g&&g.closest&&g.closest("[data-me]"); document.querySelectorAll(".mebub").forEach(x=>x.remove()); if(m) selectTrip(m.dataset.t); else if(me&&MYPOS) showMe(); else { const l=$("#laymenu"); if(l&&l.classList.contains("on")) l.classList.remove("on"); else setPanel(false); } } };
   el.addEventListener("pointerup", up); el.addEventListener("pointercancel", e=>{ ptrs.delete(e.pointerId); });
   el.addEventListener("wheel", e=>{ e.preventDefault(); zoomBy(e.deltaY<0?1:-1); }, {passive:false});
-  $("#zin").onclick=()=>zoomBy(1); $("#zout").onclick=()=>zoomBy(-1); $("#zfit").onclick=()=>{ SEL=null; refreshCards(); fitAll(); };
+  const lm=$("#laymenu"); const markStyle=()=>lm.querySelectorAll("[data-ms]").forEach(b=>b.classList.toggle("on",b.dataset.ms===MAPSTYLE)); markStyle();
+  $("#zlay").onclick=()=>{ lm.classList.toggle("on"); markStyle(); };
+  lm.querySelectorAll("[data-ms]").forEach(b=>b.onclick=()=>{ MAPSTYLE=b.dataset.ms; try{ store.set("mapstyle",MAPSTYLE); }catch(e){} lm.classList.remove("on"); MAPFAIL=0; $("#mapnote").textContent=""; $("#mcred").textContent=MAPSTYLE==="sat"?"Imagery © Esri, Maxar, Earthstar Geographics":"© OpenStreetMap contributors"; TILES.clear(); $("#tiles").innerHTML=""; markStyle(); drawMap(); });
+  $("#zme").onclick=()=>locate(true); $("#zin").onclick=()=>zoomBy(1); $("#zout").onclick=()=>zoomBy(-1); $("#zfit").onclick=()=>{ SEL=null; refreshCards(); fitAll(); };
 }
 function sheetMax(){ return Math.max(160, Math.round(MP.H - 48)); }          // the open panel reaches up to just under the "Demo data" label
 function panelTarget(on){ const sh=$("#fpsheet"); return on && sh ? Math.min(sh.scrollHeight, sheetMax()) + 26 : 0; }
@@ -1322,15 +1378,31 @@ function setPanel(on){
   MP.lat = uny(wy(MP.lat,MP.z) - d/2, MP.z); MP.pb = np;          // keep the map where it is while the panel slides
   $("#fpanel").classList.toggle("hid", !on); drawMap();
 }
-function selectTrip(id){ SEL = SEL===id ? null : id; refreshCards(); if(!PANEL) setPanel(true); fitAll();
+function selectTrip(id){ if(String(id).startsWith("drv:")){ focusDriver(String(id).slice(4)); return; } SEL = SEL===id ? null : id; refreshCards(); if(!PANEL) setPanel(true); fitAll();
   const c = document.querySelector(".trip.on"); if(c && c.scrollIntoView) c.scrollIntoView({block:"nearest",behavior:"smooth"}); }
 function refreshCards(){ const c=$("#fcards"); if(!c) return; c.innerHTML = TRIPS.length?TRIPS.map(tripCard).join(""):`<div class="empty">No vehicle is on a trip.</div>`; bindCards(); }
 function bindCards(){ document.querySelectorAll("#p-fleet [data-t]").forEach(b=>{ if(b.closest("#map")) return; b.onclick=()=>selectTrip(b.dataset.t); }); }
+function showMe(){
+  const el=$("#map"); if(!el||!MYPOS) return; const [x,y]=toPx(MYPOS.lat,MYPOS.lng), d=document.createElement("div"); d.className="mebub"; d.style.left=x+"px"; d.style.top=(y-10)+"px";
+  d.innerHTML=`<b>You are here</b><small>${MYPOS.lat.toFixed(5)}, ${MYPOS.lng.toFixed(5)} · about ${Math.round(MYPOS.acc)} m</small><small><a href="https://www.google.com/maps/search/?api=1&query=${MYPOS.lat},${MYPOS.lng}" target="_blank" rel="noopener">Open in Google Maps</a></small>`;
+  el.appendChild(d); setTimeout(()=>d.remove(),6000);
+}
+let LOCBUSY = false;
+function locate(center){
+  const note = m => { const n=$("#myNote"); if(n) n.textContent=m; const mn=$("#mapnote"); if(mn && !MAPFAIL) mn.textContent=""; };
+  if(!navigator.geolocation){ note("Location is not available on this phone."); return; }
+  if(LOCBUSY) return; LOCBUSY = true;
+  navigator.geolocation.getCurrentPosition(p=>{ LOCBUSY=false; const first=!MYPOS; MYPOS={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy||30};
+      note("You are here (accuracy about "+Math.round(MYPOS.acc)+" m)."); if(center||first){ SEL=null; fitAll(); } else drawOverlay(); },
+    err=>{ LOCBUSY=false; note(err && err.code===1 ? "Location is off for MillPro. Phone Settings > Apps > MillPro > Permissions > Location > Allow." : "Could not find your position. Go outside or switch GPS on, then press the target button."); },
+    {enableHighAccuracy:true, timeout:20000, maximumAge:5000});
+}
+setInterval(()=>{ if(TAB==="fleet" && !document.hidden) locate(false); }, 10000);      // follows you while the map is open
 function renderFleet(){
   $("#p-fleet").innerHTML = fleetHTML(); TILES.clear();
   const el=$("#map"); MP.W = el.clientWidth || 390; MP.H = el.clientHeight || 520;
   $("#fpsheet").style.setProperty("--fh", sheetMax()+"px"); MP.pb = panelTarget(PANEL);
-  bindMap(); bindCards(); $("#fpTab").onclick = () => setPanel(!PANEL); fitAll();
+  bindMap(); bindCards(); $("#fpTab").onclick = () => setPanel(!PANEL); fitAll(); locate(false); routeBox(); drvBox(); if(LIVE.get() && !DRV.get()) fetchLocs();
 }
 setInterval(()=>{                                            // demo: the moving vehicle advances
   TRIPS.forEach(t=>{ if(t.status==="road"){ t.f = Math.min(.97, t.f + 0.9/t.total); t.fix = Date.now(); } });
@@ -1369,7 +1441,7 @@ function driversSheet(){
   $("#shClose").onclick=closeSheet;
 }
 function millSheet(){
-  const m=FLEET.mill;
+  const m=hasMill()?FLEET.mill:{lat:"",lng:"",r:FLEET.mill.r||100};
   openSheet(`<h2>Mill location and diesel</h2><p style="color:var(--mut);margin:4px 0 8px;font-size:13px">A trip ends when the vehicle is back inside this circle.</p>
     <div class="two"><div><span class="lbl">Latitude</span><input class="inp" id="mLat" type="number" step="0.00001" value="${m.lat}"></div><div><span class="lbl">Longitude</span><input class="inp" id="mLng" type="number" step="0.00001" value="${m.lng}"></div></div>
     <div class="two"><div><span class="lbl">Circle (metres)</span><input class="inp" id="mR" type="number" step="10" min="30" value="${m.r}"></div><div><span class="lbl">Diesel, Rs per litre</span><input class="inp" id="mRate" type="number" step="1" value="${FLEET.rate}"></div></div>
@@ -1409,7 +1481,7 @@ function accList(){
   if(AF==="rec"){ $("#sortBtn").style.display="none"; $("#accCount").textContent="Who to ask for money"; $("#accList").innerHTML=recHTML(); document.querySelectorAll("#accList .acc").forEach(b=>b.onclick=()=>openParty(b.dataset.n)); return; }
   $("#sortBtn").style.display="";
   const q = AQ.trim().toLowerCase(), mx = Math.max(...SNAP.accounts.map(a=>Math.abs(a.bal)),1);
-  const list = SNAP.accounts.filter(a=>(AF==="all"||(AF==="od" ? (a.t==="C"&&a.bal>0&&a.days>30) : a.t===AF)) && (!q || a.n.toLowerCase().includes(q) || translit(q).length>=2 && a.n.toLowerCase().includes(translit(q))))
+  const list = SNAP.accounts.filter(a=>(!a.z||q) && (AF==="all"||(AF==="od" ? (a.t==="C"&&a.bal>0&&a.days>30) : a.t===AF)) && (!q || a.n.toLowerCase().includes(q) || translit(q).length>=2 && a.n.toLowerCase().includes(translit(q))))
                             .sort((a,b)=> AS==="amt" ? Math.abs(b.bal)-Math.abs(a.bal) : a.n.localeCompare(b.n));
   $("#sortBtn").textContent = "Sort: "+(AS==="amt"?"Largest":"A–Z");
   $("#accCount").innerHTML = list.length+" account"+(list.length===1?"":"s")+" · "+num("Rs "+fmt(list.reduce((s,a)=>s+a.bal,0)))+" net";
@@ -1419,11 +1491,12 @@ function accList(){
       ${hasGeo(a)?`<span class="dirb" role="button" tabindex="0" data-nav="${a.n}" aria-label="Directions to ${a.n}">${ICON.pin}</span>`:""}
       <div class="amt"><b class="${a.bal>0?"pos":a.bal<0?"neg":""}">${rsN(a.bal)}</b><small>${a.bal>0?t("toRecv")+(a.days?" · "+a.days+" d":""):a.bal<0?t("toPay"):t("settled")}</small></div></button>`).join("")}</div>` : `<div class="empty">${t("none")}</div>`;
   document.querySelectorAll("#accList .acc").forEach(b => b.onclick = () => openAcc(b.dataset.n));
-  document.querySelectorAll("#accList .dirb").forEach(d => d.onclick = e => { e.stopPropagation(); const a = SNAP.accounts.find(x=>x.n===d.dataset.nav); if(hasGeo(a)) window.open(dirUrl(a), "_blank"); });
+  document.querySelectorAll("#accList .dirb").forEach(d => d.onclick = e => { e.stopPropagation(); startRoute(d.dataset.nav); });
 }
 function renderAcc(){
   $("#p-acc").innerHTML = accHTML();
   $("#aq").oninput = e => { AQ = e.target.value; accList(); };
+  addClear($("#aq"), () => { AQ = ""; accList(); });
   $("#sortBtn").onclick = () => { AS = AS==="amt" ? "az" : "amt"; accList(); };
   $("#seg").onclick = e => { const b = e.target.closest("button"); if(!b) return; AF = b.dataset.f; renderAcc(); };
   accList();
@@ -1452,7 +1525,9 @@ const stp = n => String(n).padStart(2,"0");
 const dmy = d => stp(d.getDate())+"/"+stp(d.getMonth()+1)+"/"+d.getFullYear();
 const ST_ITEMS = [["ATTA 15 KG",2440],["ATTA 20 KG",2900],["ATTA 10 KG",1525],["ATTA 50 KG",7150]], ST_VEH = ["2565","LZB 2565","LOADER","LEA 1234"];
 function txnsOf(a){      // sample ledger for the preview; the real app reads the same fields from the PC data copy
-  if(LIVEMODE()) return []; if(a._tx) return a._tx; const sup = a.t==="S", out = [];
+  if(LIVEMODE()){ if(a._tx) return a._tx; const BK=["SV","SR","PV","WP","PR","WR"];
+    a._tx = (a.tx||[]).map(t=>({d:new Date(t[0]+"T00:00:00"), vno:t[1]+"/"+t[2], veh:t[3], gp:t[4], rem:t[5], qty:t[6], rate:t[7], dr:t[8], cr:t[9], rank:BK.includes(t[2])?0:1})); a._open = a.op||0; return a._tx; }
+  if(a._tx) return a._tx; const sup = a.t==="S", out = [];
   for(let i=75;i>=0;i--){
     const d = d0(i), hh = hash(a.n+"|"+i), vn = k => stp(d.getMonth()+1)+String(1000+hh%9000).padStart(6,"0")+"/"+k;
     if(!sup && hh%3===0){ const it = ST_ITEMS[(hh>>>2)%4], q = 5+(hh>>>5)%26; out.push({d, vno:vn("SV"), veh:ST_VEH[(hh>>>4)%4], gp:String(1300+i*7+hh%5), rem:it[0], qty:q, rate:it[1], dr:q*it[1], cr:0, rank:0}); }
@@ -1563,20 +1638,54 @@ function stmtSheet(a){
   const to = iso(d0(0)), from = iso(d0(29)); STM = {a, from, to};
   openSheet(`<div class="shh"><h2>Account statement</h2></div><div style="color:var(--mut);margin-top:2px">${a.n}</div>
     <div class="dr"><label><span>From</span><input type="date" id="stFrom" value="${from}" max="${to}"></label><label><span>To</span><input type="date" id="stTo" value="${to}" max="${to}"></label></div>
+    <div class="rng" id="stRng"><button data-r="30">30 days</button><button data-r="90">90 days</button><button data-r="all">All ledger</button></div>
     <div class="stprev" id="stPrev"></div><div class="note" id="stInfo" style="text-align:center"></div>
     <div class="cta"><button class="btn alt" id="stPic">${ICON.chat}Picture</button><button class="btn" id="stPdf">${ICON.share}PDF</button></div>
     <div class="cta" style="margin-top:10px"><button class="btn alt" id="stBack">Back</button></div>`);
   const upd = () => { let f = $("#stFrom").value, t = $("#stTo").value; if(!f||!t) return; if(f>t) [f,t] = [t,f]; STM.from = f; STM.to = t;
     const cv = drawStatement(a, f, t); $("#stPrev").innerHTML = `<img alt="Statement preview" src="${cv[0].toDataURL("image/jpeg",0.7)}">`; $("#stInfo").textContent = cv.length+(cv.length>1?" pages":" page"); };
-  $("#stFrom").onchange = $("#stTo").onchange = upd; upd();
+  $("#stFrom").onchange = $("#stTo").onchange = upd;
+  $("#stRng").onclick = e => { const b=e.target.closest("button"); if(!b) return; const k=b.dataset.r, tx=txnsOf(a); $("#stTo").value=to; $("#stFrom").value = k==="all" ? (tx.length?iso(tx[0].d):to) : iso(d0(+k-1)); upd(); };
+  upd();
   const nm = () => "Statement_"+a.n.replace(/[^A-Za-z0-9]+/g,"_")+"_"+STM.from+"_"+STM.to;
   $("#stPic").onclick = async () => { toast("Preparing picture…"); const cv = drawStatement(a, STM.from, STM.to), fl = []; for(let i=0;i<cv.length;i++) fl.push({name:nm()+(cv.length>1?"_p"+(i+1):"")+".png", blob:await blobOf(cv[i])}); shareFiles(fl, "Statement - "+a.n); };
   $("#stPdf").onclick = () => { toast("Preparing PDF…"); setTimeout(()=>shareFiles([{name:nm()+".pdf", blob:makePDF(drawStatement(a, STM.from, STM.to))}], "Statement - "+a.n), 30); };
   $("#stBack").onclick = closeSheet;
 }
 const hasGeo = a => !!a && typeof a.lat==="number" && typeof a.lng==="number" && Math.abs(a.lat)<=90 && Math.abs(a.lng)<=180 && !(a.lat===0&&a.lng===0);
+let RT = null;                                                       // the route shown inside the app: {a, pts, km, min, note}
+function startRoute(name){ const a = SNAP.accounts.find(x=>x.n===name); if(!a || !hasGeo(a)) return; startRouteTo(a); }
+function startRouteTo(a){
+  try{ closeSheet(); }catch(e){} try{ closeParty(); }catch(e){} try{ closeSearch(); }catch(e){}
+  RT = {a, pts:null, km:null, min:null, note:"Finding your position…"}; go("fleet"); routeRun();
+}
+function routeBox(){
+  const b = $("#routeBox"); if(!b) return;
+  if(!RT){ b.innerHTML = ""; return; }
+  b.innerHTML = `<div class="sec">Route to ${RT.a.n}</div>`+(RT.km!==null ? `<div style="display:flex;gap:10px;margin:6px 0 8px"><div style="flex:1;background:var(--card,#fff);border-radius:14px;padding:10px 12px"><small style="color:var(--mute,#667)">Distance</small><br><strong style="font-size:20px">${RT.km.toFixed(1)} km</strong></div><div style="flex:1;background:var(--card,#fff);border-radius:14px;padding:10px 12px"><small style="color:var(--mute,#667)">Time by road</small><br><strong style="font-size:20px">${RT.min>=60?Math.floor(RT.min/60)+" h "+Math.round(RT.min%60)+" min":Math.round(RT.min)+" min"}</strong></div></div>`:"")+
+    `<p class="note">${RT.note||""}</p><div class="cta"><button class="btn alt" id="rtClose">Close route</button></div>`;
+  $("#rtClose").onclick = () => { RT = null; routeBox(); drawMap(); fitAll(); };
+}
+async function routeRun(){
+  const myPos = () => new Promise(res => { if(!navigator.geolocation){ res(null); return; } navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy||30}), ()=>res(null), {enableHighAccuracy:true, timeout:20000, maximumAge:10000}); });
+  const r = RT; if(!r) return; routeBox();
+  const me = await myPos(); if(RT!==r) return;
+  if(!me){ r.note = "Your position is not available. Allow Location for MillPro in the phone settings and press the route button again."; r.pts = null; routeBox(); fitAll(); return; }
+  MYPOS = me; const a = r.a;
+  r.note = "Finding the road…"; routeBox();
+  try{
+    const ctl = new AbortController(), to = setTimeout(()=>ctl.abort(), 12000);
+    const res = await fetch("https://router.project-osrm.org/route/v1/driving/"+me.lng+","+me.lat+";"+a.lng+","+a.lat+"?overview=full&geometries=geojson", {signal:ctl.signal}); clearTimeout(to);
+    const j = await res.json(); const rt = j && j.routes && j.routes[0]; if(!rt) throw new Error("no route");
+    r.pts = rt.geometry.coordinates.map(c=>({lat:c[1], lng:c[0]})); r.km = rt.distance/1000; r.min = rt.duration/60; r.note = "Road route from where you are now. The time is for a car without traffic.";
+  }catch(e){
+    const km = hav(me, a); r.pts = [me, {lat:a.lat, lng:a.lng}]; r.km = km*1.3; r.min = km*1.3/40*60; r.note = "The road could not be loaded, so this is a straight line and a rough estimate (about 40 km/h). Check the internet.";
+  }
+  if(RT!==r) return; routeBox(); fitAll();
+}
 const dirUrl = a => "https://www.google.com/maps/dir/?api=1&destination="+a.lat+","+a.lng+"&travelmode=driving";
-function dirBtn(a, cls){ return hasGeo(a) ? `<a class="btn alt${cls||""}" target="_blank" rel="noopener" href="${dirUrl(a)}">${ICON.pin}Directions</a>` : ""; }
+function dirBtn(a, cls){ return hasGeo(a) ? `<button type="button" class="btn alt${cls||""}" data-dir="${encodeURIComponent(a.n)}">${ICON.pin}Directions</button>` : ""; }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-dir]"); if(!b) return; e.preventDefault(); e.stopPropagation(); startRoute(decodeURIComponent(b.dataset.dir)); }, true);
 function contactRow(a){
   if(!a.ph) return hasGeo(a) ? `<div class="cta" style="margin-top:10px">${dirBtn(a)}</div>` : "";
   const dg = a.ph.replace(/\D/g,""), intl = dg.startsWith("0") ? "92"+dg.slice(1) : dg;
@@ -2010,12 +2119,12 @@ async function liveSignIn(p){
   const j = await r.json(); if(!r.ok) throw new Error((j.error&&j.error.message)||"Sign-in failed");
   return {id:j.idToken, refresh:j.refreshToken, exp:Date.now()+(+j.expiresIn)*1000-60000};
 }
-async function liveToken(L){
+async function liveToken(L, save){
   if(L.id && Date.now() < L.exp) return L.id;
   const r = await fetch("https://securetoken.googleapis.com/v1/token?key="+encodeURIComponent(L.web.apiKey),
     {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(L.refresh)});
   const j = await r.json(); if(!r.ok) throw new Error((j.error&&j.error.message)||"Login expired");
-  L.id = j.id_token; L.refresh = j.refresh_token; L.exp = Date.now()+(+j.expires_in)*1000-60000; LIVE.set(L); return L.id;
+  L.id = j.id_token; L.refresh = j.refresh_token; L.exp = Date.now()+(+j.expires_in)*1000-60000; (save||LIVE.set)(L); return L.id;
 }
 async function fetchLive(){
   const L = LIVE.get(); if(!L) throw new Error("Not paired");
@@ -2028,6 +2137,7 @@ async function fetchLive(){
 }
 async function pairLive(text){
   let p; try{ p = JSON.parse(text.trim()); }catch(e){ throw new Error("This is not a pairing code"); }
+  if(p.role==="driver"){ if(!p.web || !p.web.apiKey) throw new Error("This driver code is incomplete"); return pairDriver(p); }
   if(!p.tok || !p.key || !p.mill || !p.web || !p.web.apiKey) throw new Error("This pairing code is incomplete");
   const s = await liveSignIn(p);
   LIVE.set({web:p.web, mill:p.mill, key:p.key, dev:p.dev, role:p.role||"admin", lk:(p.lk&&p.lk.s&&p.lk.h&&p.lk.i)?p.lk:null, lf:(p.lf&&p.lf.s&&p.lf.h&&p.lf.i&&Array.isArray(p.lf.need))?p.lf:null, ok:!(p.lf), ...s});
@@ -2321,9 +2431,9 @@ function billLines(v){
     else { const q=Math.max(1,Math.round(v.total*(i?0.25:0.5)/it[1])), amt=Math.min(q*it[1],left); its.push([it[0],q,it[1],amt]); left-=amt; } }
   return its; }
 function billText(v){ const L=billLines(v), w=32, ln="-".repeat(w), t=BILLT[v.kind||v.no.split("-")[0]];
-  const prev=lR("pb"+v.no,10,120)*1000, k=v.kind||v.no.split("-")[0], net=(k==="SV"||k==="WR"||k==="PR")?prev+v.total:prev-v.total;
+  const k=v.kind||v.no.split("-")[0], prev=v.live?v.prev:lR("pb"+v.no,10,120)*1000, net=v.live?v.net:((k==="SV"||k==="WR"||k==="PR")?prev+v.total:prev-v.total);
   return {t,L,prev,net,k}; }
-function openBill(v){ if(LIVEMODE()){ toast("Bills are not connected to your real data yet"); return; }
+function openBill(v){
   const b=billText(v), sale=b.k==="SV"||b.k==="PR"||b.k==="WR";
   $("#p-bill").innerHTML=`<div class="subbar"><button class="bk" id="blBack" aria-label="Back">${ICON.back}</button><h2 style="font-size:18px">${v.no}</h2><button class="tiny" id="blShare" aria-label="Share">${ICON.share}</button></div>
   <div class="subbody" style="background:#E4E7EE"><div class="thermal">
@@ -2333,7 +2443,7 @@ function openBill(v){ if(LIVEMODE()){ toast("Bills are not connected to your rea
    <table><thead><tr><th class="l">Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${b.L.map(r=>`<tr><td class="l" colspan="4">${r[0]}</td></tr><tr><td></td><td>${r[1]}</td><td>${lN(r[2])}</td><td>${lN(r[3])}</td></tr>`).join("")}</tbody></table><hr>
    <div class="tr2 big"><span>TOTAL</span><b>${lN(v.total)}</b></div><hr>
    ${v.deliver?"":`<div class="tr2"><span>Previous balance</span><b>${lN(b.prev)}</b></div><div class="tr2 big"><span>Net balance</span><b>${lN(b.net)}</b></div><hr>`}
-   <div class="tc0" style="font-size:11px">Thank you<br>Demo bill - figures are not real</div></div></div>`;
+   <div class="tc0" style="font-size:11px">Thank you${v.live?"":"<br>Demo bill - figures are not real"}</div></div></div>`;
   $("#blBack").onclick=closeBill;
   $("#blShare").onclick=()=>shareText(SNAP.mill+"\n"+b.t+"\nNo: "+v.no+"\nDate: "+v.date+"\nParty: "+v.party+"\n"+b.L.map(r=>r[0]+"  "+r[1]+" x "+lN(r[2])+" = "+lN(r[3])).join("\n")+"\nTOTAL: "+lN(v.total)+"\nPrevious: "+lN(b.prev)+"\nNet: "+lN(b.net));
   $("#p-bill").classList.add("on"); }
@@ -2341,20 +2451,235 @@ function closeBill(){ $("#p-bill").classList.remove("on"); }
 document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("a.vlk"); if(a){ e.preventDefault(); try{ openBill(JSON.parse(decodeURIComponent(a.dataset.vk))); }catch(x){} } });
 function openLib(){ renderLib(); $("#p-lib").classList.add("on"); }
 function closeLib(){ $("#p-lib").classList.remove("on"); }
-function renderLib(q){
+function renderLib(q){ syncSheets();
   q=(q||"").trim().toLowerCase();
   const secs=LIB.map(s=>({s,items:s.items.filter(it=>!q||(it.t+" "+it.s+" "+s.t).toLowerCase().includes(q))})).filter(x=>x.items.length);
   $("#p-lib").innerHTML=`<div class="subbar"><button class="bk" id="lbBack" aria-label="Back">${ICON.back}</button><h2>All reports</h2></div>
   <div class="subbody"><div class="lsearch">${ICON.search||""}<input id="lbQ" type="search" placeholder="Search a report or tool" value="${q.replace(/"/g,"")}"></div>
-  <div class="dnote" style="margin-top:2px">Everything of MillPro in one place. The figures here are demo figures until the app is connected to the server.</div>
+  <div class="dnote" style="margin-top:2px">${LIVEMODE()?"Everything of MillPro in one place. Reports marked as not connected yet will say so when opened.":"Everything of MillPro in one place. The figures here are demo figures until the app is connected to the server."}</div>
   ${secs.map(({s,items})=>`<details class="lsec" ${q||s.id==="reports"?"open":""}><summary><span class="tc t-${s.c}">${LICON[SECI[s.id]]||ICON.trend}</span>${s.t}<em>${items.length}</em></summary>${items.map(it=>`<button class="litem" data-id="${it.id}"><b class="li tc t-${s.c}">${itIc(it.id)}</b><span>${it.t}<small>${it.s}</small></span><i></i></button>`).join("")}</details>`).join("")||`<div class="empty" style="margin-top:20px">Nothing found.</div>`}</div>`;
   $("#lbBack").onclick=closeLib;
-  const qi=$("#lbQ"); qi.oninput=()=>{ const v=qi.value, p=qi.selectionStart; renderLib(v); const n=$("#lbQ"); n.focus(); try{n.setSelectionRange(p,p);}catch(e){} };
+  const qi=$("#lbQ"); addClear(qi, () => { renderLib(""); const n=$("#lbQ"); if(n) n.focus(); }); qi.oninput=()=>{ const v=qi.value, p=qi.selectionStart; renderLib(v); const n=$("#lbQ"); n.focus(); try{n.setSelectionRange(p,p);}catch(e){} };
   $("#p-lib").querySelectorAll(".litem").forEach(b=>b.onclick=()=>openDoc(b.dataset.id)); }
-function openDoc(id){ const it=LIBMAP[id]; if(!it) return; if(LIVEMODE()){ toast("This report is not connected to your real data yet"); return; } DOC={id,from:iso(d0(6)),to:iso(d0(0)),day:iso(d0(0)),month:iso(d0(0)).slice(0,7),acct:((SNAP.accounts||[])[0]||{n:LD.parties[0]}).name}; renderDoc(); $("#p-doc").classList.add("on"); }
+/* ====================================================================== v0.25  real reports (built from the PC data copy) */
+const rN = n => Math.round(n||0).toLocaleString("en-US");
+const rDays = (a,b) => { const out=[], z=new Date(b+"T00:00:00"); for(let d=new Date(a+"T00:00:00"); d<=z && out.length<400; d.setDate(d.getDate()+1)) out.push(iso(d)); return out; };
+const rShow = k => { const d=new Date(k+"T00:00:00"); return d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}); };
+const rOld = ctx => { const first=iso(d0(119)); return ctx.from && ctx.from<first ? "The phone keeps the last 120 days of daily figures, so days before "+rShow(first)+" show 0." : ""; };
+const rKeep = (src,ds) => ds.map(k=>+((src||{})[k]||0));
+const REALDOC = {
+  srep:{ ctl:"range", gen:ctx=>{ const ds=rDays(ctx.from,ctx.to), s=rKeep(SNAP.sales,ds), r=rKeep(SNAP.sret,ds), sum=a=>a.reduce((x,y)=>x+y,0);
+    const rows=ds.map((k,i)=>[rShow(k),rN(s[i]),rN(r[i]),rN(s[i]-r[i])]).reverse();
+    return {tiles:[["Sale","Rs "+rN(sum(s))],["Sale return","Rs "+rN(sum(r))],["Net sale","Rs "+rN(sum(s)-sum(r))]],
+      chart:ds.length>1&&ds.length<=62?{labels:ds.map(k=>+k.slice(8)),series:[{n:"Sale",c:"var(--blue)",v:s}]}:null,
+      blocks:[{cols:["Day","Sale","Return","Net"],rows,tot:["Total",rN(sum(s)),rN(sum(r)),rN(sum(s)-sum(r))],al:["l","r","r","r"]}], note:rOld(ctx)}; }},
+  prep:{ ctl:"range", gen:ctx=>{ const ds=rDays(ctx.from,ctx.to), p=rKeep(SNAP.purch,ds), w=rKeep(SNAP.wpur,ds), r=rKeep(SNAP.pret,ds), sum=a=>a.reduce((x,y)=>x+y,0);
+    const rows=ds.map((k,i)=>[rShow(k),rN(p[i]),rN(w[i]),rN(r[i])]).reverse();
+    return {tiles:[["Purchase","Rs "+rN(sum(p))],["Wheat purchase","Rs "+rN(sum(w))],["Purchase return","Rs "+rN(sum(r))]],
+      chart:ds.length>1&&ds.length<=62?{labels:ds.map(k=>+k.slice(8)),series:[{n:"Purchase",c:"var(--warm)",v:p}]}:null,
+      blocks:[{cols:["Day","Purchase","of it wheat","Return"],rows,tot:["Total",rN(sum(p)),rN(sum(w)),rN(sum(r))],al:["l","r","r","r"]}], note:rOld(ctx)}; }},
+  due:{ ctl:"none", gen:()=>{ const a=(SNAP.accounts||[]).filter(x=>x.t==="C"&&x.bal>0.5).sort((x,y)=>y.bal-x.bal);
+    const rows=a.map(x=>[x.n,rN(x.bal),x.days==null?"-":(x.days===0?"paid recently":x.days+" days")]);
+    return {tiles:[["Receivable","Rs "+rN(a.reduce((s,x)=>s+x.bal,0))],["Customers",String(a.length)]],
+      blocks:[{cols:["Customer","Due","Since last cash received"],rows,tot:["Total",rN(a.reduce((s,x)=>s+x.bal,0)),""],al:["l","r","r"]}]}; }},
+  pos:{ ctl:"none", gen:()=>{ const all=(SNAP.accounts||[]).filter(x=>Math.abs(x.bal)>=0.5), rc=all.filter(x=>x.bal>0).sort((x,y)=>y.bal-x.bal), py=all.filter(x=>x.bal<0).sort((x,y)=>x.bal-y.bal);
+    return {tiles:[["Receivable","Rs "+rN(recvTotal())],["Payable","Rs "+rN(payTotal())],["Net","Rs "+rN(recvTotal()-payTotal())]],
+      blocks:[{h:"To receive",cols:["Account","Amount"],rows:rc.map(x=>[x.n,rN(x.bal)]),tot:["Total",rN(recvTotal())],al:["l","r"]},
+              {h:"To pay",cols:["Account","Amount"],rows:py.map(x=>[x.n,rN(-x.bal)]),tot:["Total",rN(payTotal())],al:["l","r"]}]}; }},
+  ws:{ ctl:"month", gen:ctx=>{ const [y,m]=ctx.month.split("-").map(Number), n=new Date(y,m,0).getDate(), ds=[]; for(let i=1;i<=n;i++){ const k=ctx.month+"-"+String(i).padStart(2,"0"); if(k<=iso(d0(0))) ds.push(k); }
+    const w=rKeep(SNAP.wpur,ds), wh=SNAP.wheat||{}, pd=(SNAP.prod||[]).filter(d=>d[0].slice(0,7)===ctx.month);
+    if(pd.length){ const rowsP=pd.sort((a,b)=>a[0]<b[0]?-1:1).map(d=>[rShow(d[0]),d[4]==null?"-":lB(d[4]),lB(d[5]),lB(d[3]),d[6]==null?"-":lB(d[6])]);
+      return {tiles:[["Wheat in stock now",rN(wh.bags)+" Bori"],["Ground this month",lB(pd.reduce((x,d)=>x+d[3],0))+" Bori"],["Bought this month",lB(pd.reduce((x,d)=>x+d[5],0))+" Bori"]],blocks:[{cols:["Day","Opening","Purchase","Grinding","Balance"],rows:rowsP,al:["l","r","r","r","r"]}],note:"Bags of 100 kg, from the PC production figures. The phone keeps the last 31 days."}; }
+    const rows=ds.map((k,i)=>[rShow(k),rN(w[i])]).reverse();
+    return {tiles:[["Wheat in stock now",rN(wh.bags)+" Bori"],["Weight",rN((wh.kg||0)/1000)+" ton"],["Wheat bought this month","Rs "+rN(w.reduce((x,y)=>x+y,0))]],
+      blocks:[{h:"Wheat purchase by day",cols:["Day","Wheat purchase"],rows,tot:["Total",rN(w.reduce((x,y)=>x+y,0))],al:["l","r"]}],
+      note:"Stock is as of the last update. The day-by-day grinding and balance columns are not on the phone yet."}; }},
+  daybook:{ ctl:"range", gen:ctx=>{ const ds=rDays(ctx.from,ctx.to), i=rKeep(SNAP.crec,ds), o=rKeep(SNAP.cpaid,ds), sum=a=>a.reduce((x,y)=>x+y,0);
+    const rows=ds.map((k,j)=>[rShow(k),rN(i[j]),rN(o[j]),rN(i[j]-o[j])]).reverse();
+    return {tiles:[["Cash in","Rs "+rN(sum(i))],["Cash out","Rs "+rN(sum(o))],["Cash in hand now","Rs "+rN(SNAP.cashBalance)]],
+      blocks:[{cols:["Day","Cash in","Cash out","Net"],rows,tot:["Total",rN(sum(i)),rN(sum(o)),rN(sum(i)-sum(o))],al:["l","r","r","r"]}],
+      note:"Day totals of cash received and cash paid vouchers. "+rOld(ctx)}; }},
+  tb:{ ctl:"none", gen:()=>{ const a=(SNAP.accounts||[]).filter(x=>Math.abs(x.bal)>=0.5).sort((x,y)=>x.n.localeCompare(y.n)), dr=a.filter(x=>x.bal>0).reduce((s,x)=>s+x.bal,0), cr=-a.filter(x=>x.bal<0).reduce((s,x)=>s+x.bal,0);
+    return {tiles:[["Debit","Rs "+rN(dr)],["Credit","Rs "+rN(cr)]],
+      blocks:[{cols:["Account","Debit","Credit"],rows:a.map(x=>[x.n,x.bal>0?rN(x.bal):"",x.bal<0?rN(-x.bal):""]),tot:["Total",rN(dr),rN(cr)],al:["l","r","r"]}],
+      note:"Customer and supplier accounts only. Cash, expense and other heads are not on the phone yet."}; }}
+};
+
+/* ---- v0.26: more real reports (from the vouchers / accounts / stock / expenses the PC now sends) */
+const rV = (types, from, to) => (SNAP.vch||[]).filter(v => (!types || types.includes(v[1])) && v[0]>=from && v[0]<=to);
+const rSum = (rows,i) => rows.reduce((s,r)=>s+(+r[i]||0),0);
+const rItems = vs => { const m={}; vs.forEach(v=>(v[9]||[]).forEach(it=>{ const o=m[it[0]]||(m[it[0]]={q:0,a:0}); o.q+=it[1]; o.a+=it[3]; })); return Object.entries(m).map(([n,o])=>[n,o.q,o.a]).sort((a,b)=>b[2]-a[2]); };
+const rItemBlock = (vs,h) => { const it=rItems(vs); return {h, cols:["Item","Qty","Average rate","Amount"], rows:it.map(x=>[x[0],rN(x[1]),x[1]?rN(x[2]/x[1]):"",rN(x[2])]), tot:["Total",rN(it.reduce((s,x)=>s+x[1],0)),"",rN(it.reduce((s,x)=>s+x[2],0))], al:["l","r","r","r"]}; };
+const rVL = (types, label) => ctx => { const vs=rV(types,ctx.from,ctx.to);
+  const rows=vs.map(v=>[v[2]+"/"+v[1],rShow(v[0]),v[3]||"-",(v[9]&&v[9].length?v[9].map(i=>i[0]).join(", "):v[6]||"").slice(0,40),rN(v[7])]);
+  return {tiles:[[label||"Vouchers",String(vs.length)],["Total","Rs "+rN(rSum(vs,7))]], blocks:[{cols:["Voucher","Date","Party","Detail","Amount"],rows,tot:["Total","","","",rN(rSum(vs,7))],al:["l","l","l","l","r"]}], note:rOld(ctx)}; };
+const rChart = (ds,series,type) => ({blocks:[], chart:{labels:ds.map(k=>+k.slice(8)),series,type}});
+const rStockTotal = () => (SNAP.stk||[]).reduce((s,x)=>s+(+x[3]||0),0);
+const rStockBlock = () => ({cols:["Item","Stock qty","Rate","Amount"], rows:(SNAP.stk||[]).map(x=>[x[0],rN(x[1]),rN(x[2]),rN(x[3])]), tot:["Total closing stock","","",rN(rStockTotal())], al:["l","r","r","r"]});
+const rPnl = ctx => {
+  const pl=(SNAP.pl||[]).filter(x=>x[0]>=ctx.from&&x[0]<=ctx.to), part=(h,sg)=>{ const m={}; pl.filter(x=>x[1]===h).forEach(x=>m[x[2]]=(m[x[2]]||0)+x[3]*sg); return Object.entries(m).filter(e=>Math.abs(e[1])>=.5).sort((a,b)=>a[0].localeCompare(b[0])); };
+  const sa=SNAP.stkacc, opening=sa?Math.max(0,sa.bal+(sa.nets||[]).filter(n=>n[0]>=ctx.from).reduce((s,n)=>s+n[1],0)):0, closing=rStockTotal();
+  const rows=[], bold=[]; const H=t=>{ rows.push([t,""]); bold.push(rows.length-1); }, L=(t,v,b)=>{ rows.push([t,v==null?"":rN(v)]); if(b) bold.push(rows.length-1); }, tot=a=>a.reduce((s,e)=>s+e[1],0);
+  H("SALES"); const sl=part(6,1); sl.forEach(e=>L("    "+e[0],e[1])); L("Total sales",tot(sl),1);
+  const rt=part(13,1); rt.forEach(e=>L("    "+e[0],e[1])); const net=tot(sl)+tot(rt); L("Net sales (sales - returns)",net,1);
+  H("COST OF SALES"); L("    Opening stock",opening); const pu=part(7,-1); pu.forEach(e=>L("    "+e[0],e[1])); L("    Total purchases",tot(pu)); L("    Less: closing stock",-closing);
+  const cogs=opening+tot(pu)-closing; L("Cost of sales",cogs,1); const gross=net-cogs; L("GROSS PROFIT",gross,1);
+  H("EXPENSES"); const ex=part(9,-1); ex.forEach(e=>L("    "+e[0],e[1])); L("Total expenses",tot(ex),1);
+  const np=gross-tot(ex); rows.push([np>=0?"NET PROFIT":"NET LOSS",rN(np)]); bold.push(rows.length-1);
+  return {tiles:[["Net sales","Rs "+rN(net)],["Gross profit","Rs "+rN(gross)],[np>=0?"Net profit":"Net loss","Rs "+rN(Math.abs(np))]], blocks:[{cols:["Particulars","Amount"],rows,bold,al:["l","r"]}],
+    note:"Closing stock = the stock of the Stock Report as of the last update. "+rOld(ctx)}; };
+const rBS = () => {
+  const ga=SNAP.ga||[], sid=ga.find(x=>x[0].trim().toUpperCase()==="STOCK IN HAND"); let pls=0, stb=0; const A={}, Lb={};
+  ga.forEach(x=>{ const b=x[5]; if(!b) return; if([6,7,9,13].includes(x[2])){ pls+=b; return; } if(sid&&x===sid){ stb+=b; return; }
+    const k=[1,2,3,14].includes(x[2])?x[0]:x[3], side=b>0?A:Lb; side[k]=(side[k]||0)+Math.abs(b); });
+  const closing=rStockTotal(), profit=-pls+closing-stb, rows=[["ASSETS",""]], bold=[0]; let ta=0, tl=0;
+  Object.keys(A).sort().forEach(k=>{ rows.push(["    "+k,rN(A[k])]); ta+=A[k]; }); if(closing){ rows.push(["    Stock in hand (closing)",rN(closing)]); ta+=closing; }
+  rows.push(["TOTAL ASSETS",rN(ta)]); bold.push(rows.length-1); rows.push(["LIABILITIES AND CAPITAL",""]); bold.push(rows.length-1);
+  Object.keys(Lb).sort().forEach(k=>{ rows.push(["    "+k,rN(Lb[k])]); tl+=Lb[k]; }); if(profit){ rows.push(["    Profit / (loss) not yet closed",rN(profit)]); tl+=profit; }
+  rows.push(["TOTAL LIABILITIES AND CAPITAL",rN(tl)]); bold.push(rows.length-1); rows.push(["DIFFERENCE",rN(ta-tl)]);
+  return {tiles:[["Assets","Rs "+rN(ta)],["Liabilities and capital","Rs "+rN(tl)]], blocks:[{cols:["Particulars","Amount"],rows,bold,al:["l","r"]}], note:"As on the last update (today). Stock = quantity x last sale rate."}; };
+Object.assign(REALDOC, {
+  sv:{ctl:"range",gen:rVL(["SV"],"Sale vouchers")}, sr:{ctl:"range",gen:rVL(["SR"],"Sale return vouchers")}, pv:{ctl:"range",gen:rVL(["PV"],"Purchase vouchers")},
+  pr:{ctl:"range",gen:rVL(["PR"],"Purchase return vouchers")}, cr:{ctl:"range",gen:rVL(["CR"],"Cash received vouchers")}, cp:{ctl:"range",gen:rVL(["CP"],"Cash payment vouchers")},
+  jv:{ctl:"range",gen:rVL(["JV"],"Adjustment vouchers")}, wp:{ctl:"range",gen:rVL(["WP"],"Wheat purchase vouchers")}, wr:{ctl:"range",gen:rVL(["WR"],"Wheat return vouchers")},
+  plv:{ctl:"range",gen:rVL(["PL"],"P&L vouchers")}, vl:{ctl:"range",gen:rVL(null,"Vouchers")},
+  srr:{ctl:"range",gen:ctx=>{ const vs=rV(["SR"],ctx.from,ctx.to), d=rVL(["SR"],"Returns")(ctx); d.blocks.push(rItemBlock(vs,"By item")); return d; }},
+  wpr:{ctl:"range",gen:ctx=>{ const vs=rV(["WP"],ctx.from,ctx.to), d=rVL(["WP"],"Wheat purchases")(ctx); d.blocks.push(rItemBlock(vs,"By item")); return d; }},
+  ps:{ctl:"range",gen:ctx=>{ const vs=rV(["PV","WP"],ctx.from,ctx.to), bp={}; vs.forEach(v=>bp[v[3]||"-"]=(bp[v[3]||"-"]||0)+v[7]); const sp=Object.entries(bp).sort((a,b)=>b[1]-a[1]);
+    return {tiles:[["Purchase","Rs "+rN(rSum(vs,7))],["Vouchers",String(vs.length)]], blocks:[rItemBlock(vs,"By item"),{h:"By supplier",cols:["Supplier","Amount"],rows:sp.map(x=>[x[0],rN(x[1])]),tot:["Total",rN(rSum(vs,7))],al:["l","r"]}], note:rOld(ctx)}; }},
+  ss:{ctl:"range",gen:ctx=>{ const vs=rV(["SV"],ctx.from,ctx.to), bp={}; vs.forEach(v=>{ const o=bp[v[3]||"-"]||(bp[v[3]||"-"]={n:0,a:0}); o.n++; o.a+=v[7]; }); const sp=Object.entries(bp).sort((a,b)=>b[1].a-a[1].a);
+    return {tiles:[["Sale","Rs "+rN(rSum(vs,7))],["Vouchers",String(vs.length)]], blocks:[rItemBlock(vs,"By item"),{h:"By customer",cols:["Customer","Bills","Amount"],rows:sp.map(x=>[x[0],String(x[1].n),rN(x[1].a)]),tot:["Total",String(vs.length),rN(rSum(vs,7))],al:["l","r","r"]}], note:rOld(ctx)}; }},
+  sl:{ctl:"range",gen:ctx=>{ const vs=rV(["SV"],ctx.from,ctx.to), bp={}; vs.forEach(v=>{ const o=bp[v[3]||"-"]||(bp[v[3]||"-"]={n:0,q:0,a:0}); o.n++; o.a+=v[7]; (v[9]||[]).forEach(i=>o.q+=i[1]); });
+    const e=Object.entries(bp).sort((a,b)=>a[0].localeCompare(b[0])); return {tiles:[["Sale","Rs "+rN(rSum(vs,7))],["Customers",String(e.length)]], blocks:[{cols:["Customer","Bills","Qty","Amount"],rows:e.map(x=>[x[0],String(x[1].n),rN(x[1].q),rN(x[1].a)]),tot:["Total",String(vs.length),"",rN(rSum(vs,7))],al:["l","r","r","r"]}], note:rOld(ctx)}; }},
+  spw:{ctl:"range",gen:ctx=>{ const ds=rDays(ctx.from,ctx.to), g=k=>rKeep(SNAP[k],ds), S=g("sales"),R=g("sret"),P=g("purch"),Q=g("pret"),W=g("wpur"), sum=a=>a.reduce((x,y)=>x+y,0);
+    return {tiles:[["Sale","Rs "+rN(sum(S))],["Purchase","Rs "+rN(sum(P))],["Wheat","Rs "+rN(sum(W))]], blocks:[{cols:["Day","Sale","Sale ret.","Purchase","Purch. ret.","Wheat"],rows:ds.map((k,i)=>[rShow(k),rN(S[i]),rN(R[i]),rN(P[i]),rN(Q[i]),rN(W[i])]).reverse(),tot:["Total",rN(sum(S)),rN(sum(R)),rN(sum(P)),rN(sum(Q)),rN(sum(W))],al:["l","r","r","r","r","r"]}], note:rOld(ctx)}; }},
+  daily:{ctl:"day",gen:ctx=>{ const k=ctx.day, one=key=>+((SNAP[key]||{})[k]||0), vs=rV(null,k,k), cnt=t=>vs.filter(v=>v[1]===t).length;
+    const rows=[["Sale",rN(one("sales")),String(cnt("SV"))],["Sale return",rN(one("sret")),String(cnt("SR"))],["Purchase",rN(one("purch")-one("wpur")),String(cnt("PV"))],["Wheat purchase",rN(one("wpur")),String(cnt("WP"))],["Purchase return",rN(one("pret")),String(cnt("PR"))],["Cash received",rN(one("crec")),String(cnt("CR"))],["Cash paid",rN(one("cpaid")),String(cnt("CP"))]];
+    return {tiles:[["Sale","Rs "+rN(one("sales"))],["Cash in","Rs "+rN(one("crec"))],["Cash out","Rs "+rN(one("cpaid"))]], blocks:[{cols:["Head","Amount","Vouchers"],rows,al:["l","r","r"]}, rItemBlock(vs.filter(v=>v[1]==="SV"),"Items sold")], note:rOld({from:k})}; }},
+  coa:{ctl:"none",gen:()=>{ const ga=SNAP.ga||[]; return {tiles:[["Accounts",String(ga.length)]], blocks:[{cols:["Code","Account","Head","Balance"],rows:ga.map(x=>[x[1],x[0],x[3],(x[5]<0?"- ":"")+rN(Math.abs(x[5]))]),al:["l","l","l","r"]}]}; }},
+  cust:{ctl:"none",gen:()=>{ const c=(SNAP.ga||[]).filter(x=>x[2]===4); return {tiles:[["Customers",String(c.length)]], blocks:[{cols:["Customer","Mobile","City"],rows:c.map(x=>[x[0],x[6],x[7]]),al:["l","l","l"]}]}; }},
+  ll:{ctl:"none",gen:()=>{ const c=(SNAP.accounts||[]).filter(hasGeo); return {tiles:[["Shops with a location",String(c.length)]], blocks:[{cols:["Shopkeeper","Number","Lat","Long"],rows:c.map(x=>[x.n,x.ph||"",x.lat.toFixed(5),x.lng.toFixed(5)]),al:["l","l","r","r"]}]}; }},
+  stock:{ctl:"none",gen:()=>({tiles:[["Stock value","Rs "+rN(rStockTotal())],["Items",String((SNAP.stk||[]).length)]], blocks:[rStockBlock()], note:"As on the last update."})},
+  stk:{ctl:"none",gen:()=>({tiles:[["Closing stock","Rs "+rN(rStockTotal())]], blocks:[rStockBlock()], note:"Quantity x last sale rate, as on the last update."})},
+  pnl:{ctl:"range",gen:rPnl}, bs:{ctl:"none",gen:rBS},
+  fav:{ctl:"none",gen:()=>{ const pin=PINS||[]; const a=(SNAP.accounts||[]).filter(x=>pin.includes(x.n)); return {blocks:[{cols:["Account","Balance"],rows:a.map(x=>[x.n,(x.bal<0?"- ":"")+rN(Math.abs(x.bal))]),al:["l","r"]}], note:a.length?"":"No favourite accounts yet. Pin an account from its page."}; }},
+  st1:{ctl:"acct",gen:ctx=>{ const a=(SNAP.accounts||[]).find(x=>x.n===ctx.acct); if(!a) return {blocks:[],note:"No account."}; const tx=txnsOf(a); let bal=a._open||0; const F=new Date(ctx.from+"T00:00:00"), T=new Date(ctx.to+"T23:59:59");
+    tx.filter(x=>x.d<F).forEach(x=>bal+=x.dr-x.cr); const op=bal, rows=[["",rShow(ctx.from),"Opening balance","","",(bal<0?"- ":"")+rN(Math.abs(bal))]]; let dr=0,cr=0;
+    tx.filter(x=>x.d>=F&&x.d<=T).forEach(x=>{ bal+=x.dr-x.cr; dr+=x.dr; cr+=x.cr; rows.push([x.vno,rShow(iso(x.d)),(x.rem||"").slice(0,30),x.dr?rN(x.dr):"",x.cr?rN(x.cr):"",(bal<0?"- ":"")+rN(Math.abs(bal))]); });
+    return {tiles:[["Account",a.n],["Closing","Rs "+(bal<0?"- ":"")+rN(Math.abs(bal))]], blocks:[{cols:["Voucher","Date","Detail","Debit","Credit","Balance"],rows,tot:["Total","","",rN(dr),rN(cr),""],al:["l","l","l","r","r","r"]}]}; }},
+  sta:{ctl:"range",gen:ctx=>{ const F=new Date(ctx.from+"T00:00:00"), T=new Date(ctx.to+"T23:59:59"); const rows=[]; let to=0,td=0,tc=0,tcl=0;
+    (SNAP.accounts||[]).filter(a=>!a.z).sort((x,y)=>x.n.localeCompare(y.n)).forEach(a=>{ const tx=txnsOf(a); let o=a._open||0; tx.filter(x=>x.d<F).forEach(x=>o+=x.dr-x.cr); let d=0,c=0; tx.filter(x=>x.d>=F&&x.d<=T).forEach(x=>{ d+=x.dr; c+=x.cr; }); const cl=o+d-c;
+      to+=o; td+=d; tc+=c; tcl+=cl; rows.push([a.n,rN(o),rN(d),rN(c),(cl<0?"- ":"")+rN(Math.abs(cl))]); });
+    return {blocks:[{cols:["Account","Opening","Debit","Credit","Closing"],rows,tot:["Total",rN(to),rN(td),rN(tc),rN(tcl)],al:["l","r","r","r","r"]}]}; }},
+  g0:{ctl:"range",gen:ctx=>{ const ds=rDays(ctx.from,ctx.to).slice(-62); return rChart(ds,[{n:"Sale",c:"var(--blue)",v:rKeep(SNAP.sales,ds)},{n:"Purchase",c:"var(--warm)",v:rKeep(SNAP.purch,ds)}]); }},
+  g1:{ctl:"range",gen:ctx=>{ const ds=rDays(ctx.from,ctx.to).slice(-62); return rChart(ds,[{n:"Sale",c:"var(--blue)",v:rKeep(SNAP.sales,ds)}]); }},
+  g2:{ctl:"range",gen:ctx=>{ const ds=rDays(ctx.from,ctx.to).slice(-62); return rChart(ds,[{n:"Wheat bought",c:"#D9603B",v:rKeep(SNAP.wpur,ds)}]); }},
+  g3:{ctl:"range",gen:ctx=>{ const ds=rDays(ctx.from,ctx.to).slice(-62); return rChart(ds,[{n:"Sale return",c:"#9B6BD6",v:rKeep(SNAP.sret,ds)}]); }},
+  g4:{ctl:"range",gen:ctx=>{ const it=rItems(rV(["SV"],ctx.from,ctx.to)).sort((a,b)=>b[1]-a[1]).slice(0,10); return it.length?{blocks:[],chart:{labels:it.map(x=>x[0].split(" ").slice(0,2).join(" ")),series:[{n:"Qty sold",c:"var(--blue)",v:it.map(x=>Math.round(x[1]))}]}}:{blocks:[],note:"No sale items in this period."}; }},
+  g5:{ctl:"range",gen:ctx=>{ const vs=rV(["SV"],ctx.from,ctx.to), top=rItems(vs).sort((a,b)=>b[1]-a[1])[0]; if(!top) return {blocks:[],note:"No sale items in this period."};
+    const m={}; vs.forEach(v=>(v[9]||[]).forEach(i=>{ if(i[0]===top[0]&&i[1]){ const o=m[v[0]]||(m[v[0]]={q:0,a:0}); o.q+=i[1]; o.a+=i[3]; } })); const ds=Object.keys(m).sort();
+    return {blocks:[],note:"Average rate of "+top[0]+" (the most sold item).",chart:{labels:ds.map(k=>+k.slice(8)),type:"line",series:[{n:top[0],c:"var(--blue)",v:ds.map(k=>Math.round(m[k].a/m[k].q))}]}}; }}
+});
+
+/* ---- v0.27: employees, attendance, salary, orders, production, wheat, bags, net balance, private sheets */
+const rMon = ym => { const [y,m]=ym.split("-").map(Number); return {y,m,n:new Date(y,m,0).getDate()}; };
+const rLabel = ym => { const {y,m}=rMon(ym); return MONN[m-1].toUpperCase()+" "+y; };
+const rProdDay = k => (SNAP.prod||[]).find(x=>x[0]===k);
+const rNeedPC = what => ({blocks:[], note:what+" is not on the phone yet. Build the newest PC exe, run it once, then press Update now. (Needs PC 2.18.0 or newer.)"});
+const rProdBlocks = (d) => { const items=d[1].map(r=>[r[0],rN(r[2]),r[3]==null?"-":rN(r[3]),r[4]==null?"-":lB(r[4]),lB(r[1])]);
+  return [{h:rShow(d[0])+" - production",cols:["Item","Sold","Closing","Produced","Opening"],rows:items,al:["l","r","r","r","r"]},
+          {h:rShow(d[0])+" - ratio",cols:["Group","Kg","Percent"],rows:d[2].map(r=>[r[0],rN(r[1]),r[2]==null?"-":r[2]+"%"]),tot:["Grinding (Bori)",lB(d[3]),""],al:["l","r","r"]}]; };
+Object.assign(REALDOC, {
+  otb:{ctl:"none",gen:()=>{ const o=SNAP.open; if(!o) return rNeedPC("Opening balances"); const dr=o.filter(x=>x[1]>0).reduce((s,x)=>s+x[1],0), cr=-o.filter(x=>x[1]<0).reduce((s,x)=>s+x[1],0);
+    return {tiles:[["Debit","Rs "+rN(dr)],["Credit","Rs "+rN(cr)]],blocks:[{cols:["Account","Debit","Credit"],rows:o.map(x=>[x[0],x[1]>0?rN(x[1]):"",x[1]<0?rN(-x[1]):""]),tot:["Total",rN(dr),rN(cr)],al:["l","r","r"]}]}; }},
+  emp:{ctl:"none",gen:()=>{ const e=SNAP.emp; if(!e) return rNeedPC("Employees"); return {tiles:[["Employees",String(e.length)]],blocks:[{cols:["Employee","Father","CNIC","Mobile","Work","Joined","Left"],rows:e.map(x=>[x[0],x[1],x[2],x[3],x[4],x[5]?rShow(x[5]):"",x[6]?rShow(x[6]):""]),al:["l","l","l","l","l","l","l"]}]}; }},
+  att:{ctl:"day",gen:ctx=>{ const e=SNAP.emp; if(!e) return rNeedPC("Attendance"); const m={}; (SNAP.att||[]).filter(x=>x[0]===ctx.day).forEach(x=>m[x[1]]=x[2]);
+    const rows=e.filter(x=>!(x[6]&&x[6]<=ctx.day)&&!(x[5]&&x[5]>ctx.day)).map(x=>[x[0],m[x[0]]||"-"]); const p=rows.filter(r=>r[1]==="P").length, a=rows.filter(r=>r[1]==="A").length;
+    return {tiles:[["Present",String(p)],["Absent",String(a)],["Not marked",String(rows.length-p-a)]],blocks:[{cols:["Employee","Today"],rows,al:["l","r"]}],note:"The phone keeps the last 62 days of attendance."}; }},
+  ma:{ctl:"month",gen:ctx=>{ const e=SNAP.emp; if(!e) return rNeedPC("Attendance"); const {n}=rMon(ctx.month), m={}; (SNAP.att||[]).filter(x=>x[0].slice(0,7)===ctx.month).forEach(x=>(m[x[1]]=m[x[1]]||{})[+x[0].slice(8)]=x[2]);
+    const cols=["Name"].concat(Array.from({length:n},(_,i)=>String(i+1)),["P","A"]), rows=e.map(x=>{ const r=m[x[0]]||{}, c=Array.from({length:n},(_,i)=>r[i+1]||""); return [x[0]].concat(c,[String(c.filter(v=>v==="P").length),String(c.filter(v=>v==="A").length)]); });
+    return {blocks:[{cols,rows,pa:true}],note:"The phone keeps the last 62 days of attendance."}; }},
+  sal:{ctl:"month",gen:ctx=>{ if(!SNAP.sal) return rNeedPC("Salary"); const m={}; SNAP.sal.filter(x=>x[0].slice(0,7)===ctx.month).forEach(x=>m[x[1]]=(m[x[1]]||0)+x[2]); const rows=Object.entries(m).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>[k,rN(v)]), t=Object.values(m).reduce((s,x)=>s+x,0);
+    return {tiles:[["Employees paid",String(rows.length)],["Total","Rs "+rN(t)]],blocks:[{cols:["Employee","Salary"],rows,tot:["Total",rN(t)],al:["l","r"]}],note:"From the salary vouchers. The phone keeps the last 120 days."}; }},
+  ord:{ctl:"none",gen:()=>{ const o=SNAP.ord; if(!o) return rNeedPC("Orders"); const pend=o.filter(x=>String(x[4]).toUpperCase()==="PENDING"), need={}; pend.forEach(x=>x[7].forEach(l=>need[l[0]]=(need[l[0]]||0)+l[1]));
+    return {tiles:[["Orders",String(o.length)],["Pending",String(pend.length)]],blocks:[{cols:["Order","Date","Customer","Status","Items"],rows:o.map(x=>["OR-"+String(x[0]).padStart(4,"0"),rShow(x[1]),x[2],x[4],x[7].map(l=>l[0]+" x "+lB(l[1])).join(", ")]),al:["l","l","l","l","l"]},
+      {h:"To deliver (pending)",cols:["Item","Qty"],rows:Object.entries(need).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,lB(v)]),al:["l","r"]}]}; }},
+  chani:{ctl:"none",gen:()=>{ const c=SNAP.chani; if(!c) return rNeedPC("Chani Khata"); return {blocks:[{cols:["Item","Qty","Rate","Amount"],rows:c.map(x=>[x[0],rN(x[1]),rN(x[2]),rN(x[3])]),tot:["Total",rN(c.reduce((s,x)=>s+x[1],0)),"",rN(c.reduce((s,x)=>s+x[3],0))],al:["l","r","r","r"]}]}; }},
+  psl:{ctl:"none",gen:()=>{ const sh=SNAP.sheets; if(!sh) return rNeedPC("Private sheets"); return {tiles:[["Sheets",String(sh.length)]],blocks:[{cols:["Sheet"],rows:sh.map(x=>[x[0]]),al:["l"]}],note:"Open a sheet from Extra Tools."}; }},
+  gain:{ctl:"none",gen:()=>{ const g=SNAP.gain; if(!g) return rNeedPC("Gain"); return {blocks:[{cols:["Date","No","Opening","Purchase","Jaam","Total","Grinding","Remaining","Actual","Gain","Gain %"],rows:g.map(x=>[rShow(x[0]),String(x[1]),lB(x[3]),lB(x[4]),lB(x[5]),lB(x[6]),lB(x[7]),lB(x[8]),lB(x[9]),lB(x[11]),x[12]==null?"":lB(x[12])+"%"]),al:["l","r","r","r","r","r","r","r","r","r","r"]}],note:"Wheat in bags of 100 kg. Saved Gain reports of the PC."}; }},
+  tg:{ctl:"range",gen:ctx=>{ if(!SNAP.prod) return rNeedPC("Grinding"); const ds=SNAP.prod.filter(d=>d[0]>=ctx.from&&d[0]<=ctx.to).sort((a,b)=>a[0]<b[0]?-1:1); let run=0;
+    const rows=ds.map(d=>{ run+=d[3]; return [rShow(d[0]),lB(d[5]),lB(d[3]),lB(run)]; }); return {tiles:[["Ground",lB(run)+" Bori"]],blocks:[{cols:["Date","Wheat bought","Ground","Running total"],rows,tot:["Total",lB(ds.reduce((s,d)=>s+d[5],0)),lB(run),""],al:["l","r","r","r"]}],note:"Bags of 100 kg. The phone keeps the last 31 days."}; }},
+  dpr:{ctl:"range",gen:ctx=>{ if(!SNAP.prod) return rNeedPC("Production"); const ds=SNAP.prod.filter(d=>d[0]>=ctx.from&&d[0]<=ctx.to).sort((a,b)=>a[0]<b[0]?-1:1); return {blocks:ds.flatMap(rProdBlocks),note:"The phone keeps the last 31 days."}; }},
+  prod:{ctl:"day",gen:ctx=>{ if(!SNAP.prod) return rNeedPC("Production"); const d=rProdDay(ctx.day); if(!d) return {blocks:[],note:"This day is not on the phone (the last 31 days are kept)."};
+    return {tiles:[["Grinding",lB(d[3])+" Bori"],["Wheat balance",d[6]==null?"-":lB(d[6])+" Bori"]],blocks:rProdBlocks(d)}; }},
+  mgr:{ctl:"month",gen:ctx=>{ if(!SNAP.mgr) return rNeedPC("Monthly grinding"); const g=SNAP.mgr.find(x=>x[0]===rLabel(ctx.month)); if(!g) return {blocks:[],note:"Only this month and the month before are on the phone."};
+    return {tiles:[["Opening",g[3]==null?"-":lB(g[3])],["Purchase",lB(g[4])],["Grinding",lB(g[2])],["Remaining",g[5]==null?"-":lB(g[5])]],blocks:[{cols:["Date","Grinding","Running total"],rows:g[1].map(x=>[rShow(x[0]),lB(x[1]),lB(x[2])]),tot:["Total",lB(g[2]),""],al:["l","r","r"]}],note:"Wheat in bags of 100 kg."}; }},
+  bar:{ctl:"none",gen:()=>{ const b=SNAP.bags&&SNAP.bags.bar; if(!b) return rNeedPC("Bardana stock"); return {tiles:[["Value","Rs "+rN(b.reduce((s,x)=>s+x[6],0))]],blocks:[{cols:["Bag","Opening","Bought","Used","Closing","Rate","Amount"],rows:b.map(x=>[x[0],rN(x[1]),rN(x[2]),rN(x[3]),rN(x[4]),rN(x[5]),rN(x[6])]),al:["l","r","r","r","r","r","r"]}],note:"This month, as on the last update."}; }},
+  wbp:{ctl:"none",gen:()=>{ const b=SNAP.bags&&SNAP.bags.wbp; if(!b) return rNeedPC("Wheat bag stock"); return {tiles:[["Value","Rs "+rN(b.reduce((s,x)=>s+x[6],0))]],blocks:[{cols:["Bag","Opening","Bought","Used","Closing","Rate","Amount"],rows:b.map(x=>[x[0],rN(x[1]),rN(x[2]),rN(x[3]),rN(x[4]),rN(x[5]),rN(x[6])]),al:["l","r","r","r","r","r","r"]}],note:"This month, as on the last update."}; }},
+  sa:{ctl:"range",gen:ctx=>{ const vs=rV(["SA"],ctx.from,ctx.to), d=rVL(["SA"],"Milling vouchers")(ctx); d.blocks.push(rItemBlock(vs,"Items made")); return d; }},
+  nb:{ctl:"none",gen:()=>{ const n=SNAP.nb; if(!n) return rNeedPC("Net balance"); const st=n.stock||[], stt=st.reduce((s,x)=>s+x[1],0);
+    return {tiles:[["Debit side","Rs "+rN(n.debit)],["Payable","Rs "+rN(-n.pay)],["Net","Rs "+rN(n.debit+n.pay)]],blocks:[{cols:["Particulars","Amount"],rows:[["Cash",rN(n.cash)],["Banks",rN(n.banks)]].concat(st.map(x=>[x[0],rN(x[1])]),[["Receivable",rN(n.recv)],["TOTAL (what the mill owns)",rN(n.debit)],["Payable (what the mill owes)",rN(-n.pay)],["NET",rN(n.debit+n.pay)]]),al:["l","r"]}],note:"As on the last update. Stock follows the Monthly Closing of the PC."}; }},
+  mc:{ctl:"month",gen:ctx=>{ const {n}=rMon(ctx.month), ds=Array.from({length:n},(_,i)=>ctx.month+"-"+String(i+1).padStart(2,"0")), g=k=>rKeep(SNAP[k],ds).reduce((x,y)=>x+y,0), cur=ctx.month===iso(d0(0)).slice(0,7), st=cur&&SNAP.nb?SNAP.nb.stock:[];
+    const rows=[["Total sale",rN(g("sales"))],["Sale returns",rN(g("sret"))],["Purchase",rN(g("purch"))],["Wheat purchase",rN(g("wpur"))],["Purchase returns",rN(g("pret"))],["Cash received",rN(g("crec"))],["Cash paid",rN(g("cpaid"))]].concat(st.map(x=>["Closing: "+x[0],rN(x[1])]));
+    return {tiles:[["Sale","Rs "+rN(g("sales"))],["Purchase","Rs "+rN(g("purch"))]],blocks:[{cols:["Detail","Amount"],rows,al:["l","r"]}],note:cur?"Closing stock is as on the last update.":"The closing stock of past months is on the PC (Monthly Closing)."}; }}
+});
+/* private sheets: the real ones replace the demo ones in the library */
+const DEMO_SHEETS = LIB.find(s=>s.id==="extra").items.filter(x=>/^ps\d+$/.test(x.id));
+function syncSheets(){ const ex=LIB.find(s=>s.id==="extra"); ex.items=ex.items.filter(x=>!/^ps\d+$/.test(x.id));
+  const list = LIVEMODE() ? (SNAP.sheets||[]).map((sh,i)=>({id:"ps"+i,t:"Sheet: "+sh[0],s:"Private sheet",ctl:"none",gen:()=>({blocks:[{cols:sh[1],rows:sh[2],al:sh[1].map((_,j)=>j?"r":"l")}]})})) : DEMO_SHEETS;
+  ex.items.splice(1,0,...list); list.forEach(it=>LIBMAP[it.id]=it);
+  if(LIVEMODE()) (SNAP.sheets||[]).forEach((sh,i)=>{ REALDOC["ps"+i]={ctl:"none",gen:LIBMAP["ps"+i].gen}; }); }
+
+/* ---- v0.28: Food Record sheets, settings, bills, old month closing */
+const rFlat = fl => fl.map(b => b[0]==="t" ? {h:b[1],cols:[],rows:[]} : {cols:b[1][0],rows:b[1].slice(1),al:b[1][0].map((_,i)=>i?"r":"l")});
+const rFood = (kind,label) => ({ctl:"day",gen:ctx=>{ if(!SNAP.food) return rNeedPC(label); const e=(SNAP.food[kind]||[]).find(d=>d[0]===ctx.day);
+  if(!e) return {blocks:[],note:"No "+label+" was saved for this day. The phone keeps the last 10 days."};
+  const heads=e[1].filter(b=>b[0]==="t").map(b=>b[1]).slice(0,3).join(" - "), grids=e[1].filter(b=>b[0]==="g").map(b=>({cols:b[1][0],rows:b[1].slice(1),al:b[1][0].map((_,i)=>i?"r":"l")}));
+  return {blocks:grids,note:heads}; }});
+Object.assign(REALDOC, {
+  ad:rFood("ad","Advance Daily"), a1:rFood("a1","Apendix 1"), a2:rFood("a2","Apendix 2"), a3:rFood("a3","Apendix 3"),
+  fset:{ctl:"none",gen:()=>{ if(!SNAP.food||!SNAP.food.set) return rNeedPC("Food Record Settings"); return {blocks:[{cols:["Packing","Bori size (kg)","Group","In use"],rows:SNAP.food.set.map(x=>[x[0],x[1],x[2],x[3]?"Hidden":"Yes"]),al:["l","r","l","l"]}]}; }}
+});
+const MCL_NAMES = {chani:"CHANI KHATA",wheat:"WHEAT STOCK",atta:"ATTA+F,S,M+CHOKER STOCK",govt:"PP 50 KG BAGS STOCK",bori:"WHEAT 100 KG BORI STOCK",bard:"FRESH BARDANA & THREAD STOCK",sale:"TOTAL SALE",ret:"SALE RETURNS"};
+const _mcOld = REALDOC.mc.gen;
+REALDOC.mc.gen = ctx => { const r=_mcOld(ctx), cl=(SNAP.mcl||[]).filter(x=>x[0].slice(0,7)===ctx.month).sort((a,b)=>a[0]<b[0]?1:-1)[0];
+  if(cl && ctx.month!==iso(d0(0)).slice(0,7)){ r.blocks.push({h:"Saved closing of "+rShow(cl[0]),cols:["Detail","Amount"],rows:Object.entries(cl[1]).filter(([k])=>MCL_NAMES[k]).map(([k,v])=>[MCL_NAMES[k],v]),al:["l","r"]}); r.note="The closing stock is the Monthly Closing saved on the PC."; }
+  return r; };
+
+/* ---- v0.29: gate day check and reconcile (the guard's DG1 SUMMARY text pasted on the phone) */
+const gClean = (t,l) => { let x=String(t||"").replace(/[|;=~\r\n\t]/g," ").trim().toUpperCase().split(/\s+/).join(" "); return l?x.slice(0,l):x; };
+const gKind = {SV:"S",SR:"R",WP:"W"}, gTyp = {S:"SV",R:"SR",W:"WP"};
+const gOffice = day => { const o={}; rV(["SV","SR","WP"],day,day).forEach(v=>{ const items={}; if(v[1]!=="WP") (v[9]||[]).forEach(i=>{ const n=gClean(i[0],24); items[n]=(items[n]||0)+i[1]; });
+  o[v[1]+":"+(v[2]*100+(+day.slice(2,4)))]={type:v[1],no:v[2],rev:v[10]||1,vehicle:gClean(v[4]),items,party:v[3]}; }); return o; };
+const gParse = text => { const out={date:null,entries:[]}; text.split(/\r?\n/).forEach(raw=>{ const line=raw.trim(), m=/^DATE\s*:\s*(\d{4}-\d{2}-\d{2})/i.exec(line); if(m){ out.date=m[1]; return; } if(!line.startsWith("#")) return;
+  const p=line.slice(1).split("|").map(x=>x.trim()); if(p.length<8) return; const k=/^([SRW])(\d+)$/i.exec(p[0]); if(!k) return; const items={};
+  p[7].split(";").forEach(it=>{ const i=it.indexOf("="); if(i>0){ const q=parseFloat(it.slice(i+1).split("~")[0]); if(!isNaN(q)) items[gClean(it.slice(0,i))]=q; } });
+  const note=p[8]||"", rs=/RESCANNED\s+(\d+)x/i.exec(note); out.entries.push({kind:k[1].toUpperCase(),no:+k[2],vehicle:gClean(p[1]),rev:parseInt(p[5])||1,items,rescans:rs?+rs[1]:0}); }); return out; };
+const gCompare = (day,ph) => { const off=gOffice(day), rows=[], seen=new Set(); const yy=(+day.slice(2,4));
+  ph.entries.forEach(e=>{ const typ=gTyp[e.kind], key=typ+":"+e.no, label=e.kind+e.no; seen.add(key); const o=off[key];
+    if(!o){ rows.push(["BAD",label,e.vehicle,"Scanned on the phone but there is no such bill in the office that day (deleted, cancelled or wrong date)"]); return; }
+    const pr=[]; if(o.rev!==e.rev) pr.push("bill was changed after the scan: guard has revision "+e.rev+", office "+o.rev);
+    if(typ!=="WP"){ const names=[...new Set([...Object.keys(o.items),...Object.keys(e.items)])], diff=names.filter(n=>Math.abs((o.items[n]||0)-(e.items[n]||0))>0.0005||((n in o.items)!==(n in e.items))).map(n=>n+": office "+(n in o.items?lB(o.items[n]):"-")+" / guard "+(n in e.items?lB(e.items[n]):"-")); if(diff.length) pr.push("items differ ("+diff.join("; ")+")"); }
+    if(o.vehicle&&e.vehicle&&o.vehicle!==e.vehicle) pr.push("vehicle differs: office "+o.vehicle+" / guard "+e.vehicle);
+    rows.push(pr.length?["BAD",label,e.vehicle,pr.join("; ")]:e.rescans?["WARN",label,e.vehicle,"Matches, but the slip was scanned again "+e.rescans+" time(s)"]:["OK",label,e.vehicle,"Matches"]); });
+  Object.entries(off).sort().forEach(([key,o])=>{ if(!seen.has(key)) rows.push(["BAD",gKind[o.type]+(o.no*100+yy),o.vehicle,"Made in the office but NOT scanned by the guard (did the goods leave?)"]); });
+  return {rows,office:Object.keys(off).length,phone:ph.entries.length,bad:rows.filter(r=>r[0]==="BAD").length,warn:rows.filter(r=>r[0]==="WARN").length}; };
+Object.assign(REALDOC, {
+  gate:{ctl:"day",gen:ctx=>{ const vs=rV(["SV","SR","WP"],ctx.day,ctx.day).sort((a,b)=>("SRW".indexOf(gKind[a[1]])-"SRW".indexOf(gKind[b[1]]))||(a[2]-b[2])), c={S:0,R:0,W:0}; vs.forEach(v=>c[gKind[v[1]]]++);
+    const g=(SNAP.gate||[]).find(x=>x[0]===ctx.day), yy=+ctx.day.slice(2,4);
+    return {tiles:[["Sale bills (S)",String(c.S)],["Returns (R)",String(c.R)],["Wheat (W)",String(c.W)]].concat(g?[["Day check code",g[1]]]:[]),
+      blocks:[{cols:["Bill","Vehicle","Party","Amount"],rows:vs.map(v=>[gKind[v[1]]+(v[2]*100+yy),v[4]||"-",v[3]||"-",rN(v[7])]),al:["l","l","l","r"]}],
+      note:"The bills the office made that day, in the order the guard's phone uses."+(g?" If the guard's phone shows the same day check code, every bill went through the gate.":"")}; }},
+  grec:{ctl:"day",gen:ctx=>{ const txt=DOC.gtxt||"", pre=`<div class="dctl" style="display:block"><label style="display:block">Paste the guard's gate summary (the text that starts with DG1 SUMMARY)<textarea id="grTxt" rows="5" style="width:100%;margin-top:6px;border-radius:12px;padding:10px;font:12px monospace;box-sizing:border-box">${txt.replace(/</g,"&lt;")}</textarea></label><div class="cta" style="margin:8px 0 0"><button class="btn" id="grGo">Compare with the office bills</button></div></div>`;
+    if(!txt.trim()) return {pre,blocks:[],note:"Ask the guard to send the day's summary (WhatsApp), copy it and paste it here."};
+    const ph=gParse(txt), day=ph.date||ctx.day, r=gCompare(day,ph); if(!ph.entries.length) return {pre,blocks:[],note:"No scanned bills were found in the pasted text."};
+    return {pre,tiles:[["Office bills",String(r.office)],["Guard scans",String(r.phone)],["Problems",String(r.bad)],["Warnings",String(r.warn)]],blocks:[{cols:["Result","Bill","Vehicle","Detail"],rows:r.rows,al:["l","l","l","l"]}],note:"Compared for "+rShow(day)+"."}; }}
+});
+const realDoc = id => LIVEMODE() ? REALDOC[id] : null;
+function openDoc(id){ syncSheets(); const it=LIBMAP[id]; if(!it) return; if(LIVEMODE() && !REALDOC[id]){ toast("This report is not connected to your real data yet"); return; } DOC={id,from:LIVEMODE()?iso(d0(0)).slice(0,8)+"01":iso(d0(6)),to:iso(d0(0)),day:iso(d0(0)),month:iso(d0(0)).slice(0,7),acct:((SNAP.accounts||[])[0]||{n:LD.parties[0]}).n}; renderDoc(); $("#p-doc").classList.add("on"); }
 function closeDoc(){ $("#p-doc").classList.remove("on"); }
 function renderDoc(){
-  const it=LIBMAP[DOC.id], ctl=it.ctl, res=it.gen(DOC), td=iso(d0(0));
+  const it=LIBMAP[DOC.id], rr=realDoc(DOC.id), ctl=rr?rr.ctl:it.ctl, res=(rr?rr.gen:it.gen)(DOC), td=iso(d0(0));
   const ctlHTML = ctl==="range"?`<div class="dctl"><label>From<button type="button" class="dpick" id="dcF">${dtxt(DOC.from)}</button></label><label>To<button type="button" class="dpick" id="dcT">${dtxt(DOC.to)}</button></label></div>`
     : ctl==="day"?`<div class="dctl"><label>Date<button type="button" class="dpick" id="dcD">${dtxt(DOC.day)}</button></label></div>`
     : ctl==="asof"?`<div class="dctl"><label>As of<button type="button" class="dpick" id="dcD">${dtxt(DOC.day)}</button></label></div>`
@@ -2362,13 +2687,14 @@ function renderDoc(){
     : ctl==="acct"?`<div class="dctl"><label>Account<select id="dcA">${((SNAP.accounts||[]).map(a=>a.n)).map(n=>`<option ${n===DOC.acct?"selected":""}>${n}</option>`).join("")}</select></label></div><div class="dctl"><label>From<button type="button" class="dpick" id="dcF">${dtxt(DOC.from)}</button></label><label>To<button type="button" class="dpick" id="dcT">${dtxt(DOC.to)}</button></label></div>`:"";
   const tiles=(res.tiles||[]).length?`<div class="pair">${res.tiles.map(([l,v])=>`<div class="tile"><small>${l}</small><strong>${v}</strong></div>`).join("")}</div>`:"";
   $("#p-doc").innerHTML=`<div class="subbar"><button class="bk" id="dcBack" aria-label="Back">${ICON.back}</button><span class="tc t-${(LIB.find(z=>z.items.includes(it))||{}).c||"b"} dic">${itIc(it.id)}</span><h2 style="font-size:18px">${it.t}</h2><button class="tiny" id="dcShare" aria-label="Share">${ICON.share}</button></div>
-  <div class="subbody">${ctlHTML}${tiles}${res.chart?chartSVG(res.chart):""}${(res.blocks||[]).map(b=>(b.h?`<div class="dh">${b.h}</div>`:"")+tblHTML(b)).join("")}${res.note?`<div class="dnote">${res.note}</div>`:""}<div class="dnote">Demo figures. The real figures will come from the PC through the server.</div>
+  <div class="subbody">${ctlHTML}${res.pre||""}${tiles}${res.chart?chartSVG(res.chart):""}${(res.blocks||[]).map(b=>(b.h?`<div class="dh">${b.h}</div>`:"")+tblHTML(b)).join("")}${res.note?`<div class="dnote">${res.note}</div>`:""}${LIVEMODE()?"":`<div class="dnote">Demo figures. The real figures will come from the PC through the server.</div>`}
   <div class="cta" style="margin-top:14px"><button class="btn" id="dcShare2">${ICON.share}Share this report</button></div></div>`;
   $("#dcBack").onclick=closeDoc; $("#dcShare").onclick=$("#dcShare2").onclick=()=>shareText(docText(it,res));
   const keep=()=>{ const sc=document.querySelector("#p-doc .subbody"), y=sc?sc.scrollTop:0; renderDoc(); const s2=document.querySelector("#p-doc .subbody"); if(s2) s2.scrollTop=y; };
   const f=$("#dcF"), t=$("#dcT"); if(f) f.onclick=()=>pickDate(DOC.from,v=>{ DOC.from=v; if(DOC.to<v) DOC.to=v; keep(); }); if(t) t.onclick=()=>pickDate(DOC.to,v=>{ DOC.to=v; if(DOC.from>v) DOC.from=v; keep(); });
   const dd=$("#dcD"); if(dd) dd.onclick=()=>pickDate(DOC.day,v=>{ DOC.day=v; keep(); });
   const mm=$("#dcM"); if(mm) mm.onclick=()=>pickMonth(DOC.month,v=>{ DOC.month=v; keep(); });
+  const gg=$("#grGo"); if(gg) gg.onclick=()=>{ DOC.gtxt=$("#grTxt").value; keep(); };
   const aa=$("#dcA"); if(aa) aa.onchange=()=>{ DOC.acct=aa.value; keep(); }; }
 
 /* ====================================================================== v0.16  Reports home + Party file + Recovery */
@@ -2408,28 +2734,41 @@ function repHome(){
   <div class="sec">Sale and purchase day by day</div>`; }
 /* ---- party file ---- */
 let PARTY={n:null,tab:"bills"};
+function addClear(inp, fn){
+  if(!inp || inp._xc) return; inp._xc = 1; const b = document.createElement("button"); b.type="button"; b.className="xclr"; b.setAttribute("aria-label","Clear"); b.textContent="×";
+  inp.parentNode.appendChild(b); const sync = () => { b.style.display = inp.value ? "grid" : "none"; }; inp.addEventListener("input", sync);
+  b.onclick = () => { inp.value = ""; fn(); const n = inp.isConnected ? inp : document.getElementById(inp.id); if(n){ n.focus(); } sync(); }; sync();
+}
 function openParty(name){ try{ closeSearch(); }catch(e){} PARTY={n:name,tab:"bills"}; renderParty(); $("#p-party").classList.add("on"); }
 function closeParty(){ $("#p-party").classList.remove("on"); }
 function dmyTxt(d){ return dmy(d); }
-function txBill(a,x){ return {no:x.vno,kind:x.vno.split("/")[1],date:dmy(x.d),party:a.n,total:x.dr||x.cr,lines:x.qty?[[x.rem,x.qty,x.rate,x.qty*x.rate]]:[[x.rem,1,x.dr||x.cr,x.dr||x.cr]],veh:x.veh}; }
+function txBill(a,x){
+  if(LIVEMODE()){ const [no,ty]=x.vno.split("/"), k=iso(x.d), vv=(SNAP.vch||[]).find(v=>String(v[2])===no&&v[1]===ty&&v[0]===k&&(v[3]===a.n||!v[3]));
+    const tx=txnsOf(a), i=tx.indexOf(x); let bal=a._open||0; for(let j=0;j<i;j++) bal+=tx[j].dr-tx[j].cr; const prev=bal, net=bal+(x.dr-x.cr);
+    const lines=vv&&vv[9]&&vv[9].length?vv[9].map(t=>[t[0],t[1],t[2],t[3]]):[[x.rem||ty,x.qty||1,x.rate||(x.dr||x.cr),x.qty?x.qty*x.rate:(x.dr||x.cr)]];
+    return {no:x.vno,kind:ty,date:dmy(x.d),party:a.n,total:x.dr||x.cr,lines,veh:x.veh,gp:x.gp,live:1,prev,net}; }
+  return {no:x.vno,kind:x.vno.split("/")[1],date:dmy(x.d),party:a.n,total:x.dr||x.cr,lines:x.qty?[[x.rem,x.qty,x.rate,x.qty*x.rate]]:[[x.rem,1,x.dr||x.cr,x.dr||x.cr]],veh:x.veh}; }
 function renderParty(){
   const a=SNAP.accounts.find(x=>x.n===PARTY.n); if(!a) return; const tx=txnsOf(a), sup=a.t==="S", cls=a.bal>0?"pos":a.bal<0?"neg":"";
   const bills=tx.filter(x=>x.rank===0).slice().reverse(), pays=tx.filter(x=>x.rank===1).slice().reverse(), cut=d0(29);
   const m30=bills.filter(x=>x.d>=cut).reduce((s,x)=>s+(x.dr||x.cr),0), lb=bills[0], lp=pays[0];
-  const T=PARTY.tab, S=stmtData(a,iso(d0(59)),iso(d0(0)));
+  const T=PARTY.tab, firstD=tx.length?iso(tx[0].d):iso(d0(0)), R=PARTY.rng||(LIVEMODE()?"all":"60"), toD=(R==="custom"&&PARTY.to)||iso(d0(0)),
+    fromD=R==="all"?firstD:R==="custom"?(PARTY.from||iso(d0(29))):iso(d0(+R-1)), S=stmtData(a,fromD,toD);
   let body="";
   if(T==="bills") body=bills.length?`<div class="rows">${bills.slice(0,40).map((x,i)=>`<button class="prow" data-i="${i}" data-k="b"><div><b>${x.vno.split("/")[1]} ${x.vno.split("/")[0]}</b><small>${dmy(x.d)} · ${x.rem}${x.qty?" · "+x.qty+" × "+fmt(x.rate):""}</small></div><strong>${rsN(x.dr||x.cr)}</strong></button>`).join("")}</div>`:`<div class="empty">No bills yet.</div>`;
   else if(T==="pays") body=pays.length?`<div class="rows">${pays.slice(0,40).map((x,i)=>`<button class="prow" data-i="${i}" data-k="p"><div><b>${x.rem}</b><small>${dmy(x.d)} · ${x.vno.split("/")[0]}</small></div><strong class="pos">${rsN(x.dr||x.cr)}</strong></button>`).join("")}</div>`:`<div class="empty">No payments in the last 75 days.</div>`;
-  else body=tblHTML({cols:["Date","Detail","Debit","Credit","Balance"],al:["l","l","r","r","r"],rows:[["",'<i>Opening</i>',"","",balTxt(S.opening)],...S.rows.map(r=>[dmy(r.d),r.rem,r.dr?fmt(r.dr):"",r.cr?fmt(r.cr):"",balTxt(r.bal)])],tot:["Closing","","","",balTxt(S.closing)]});
+  else body=`<div class="rng" id="pyRng">${[["30","30 days"],["90","90 days"],["all","All ledger"],["custom","From / To"]].map(([k,l])=>`<button data-r="${k}" class="${R===k||(R==="60"&&k==="30"&&false)?"on":""}">${l}</button>`).join("")}</div>`+(R==="custom"?`<div class="dr"><label><span>From</span><input type="date" id="pyFrom" value="${fromD}" max="${iso(d0(0))}"></label><label><span>To</span><input type="date" id="pyTo" value="${toD}" max="${iso(d0(0))}"></label></div>`:"")+tblHTML({cols:["Date","Detail","Debit","Credit","Balance"],al:["l","l","r","r","r"],rows:[["",'<i>Opening</i>',"","",balTxt(S.opening)],...S.rows.map(r=>[dmy(r.d),r.rem,r.dr?fmt(r.dr):"",r.cr?fmt(r.cr):"",balTxt(r.bal)])],tot:["Closing","","","",balTxt(S.closing)]});
   $("#p-party").innerHTML=`<div class="subbar"><button class="bk" id="pyBack" aria-label="Back">${ICON.back}</button><div class="av" style="width:36px;height:36px;font-size:13px">${initials(a.n)}</div><h2 style="font-size:17px">${a.n}</h2><button class="tiny ${PINS.includes(a.n)?"on":""}" id="pyStar" aria-label="Pin">${ICON.star}</button></div>
   <div class="subbody"><div class="phead"><small>${a.bal>0?"To receive":a.bal<0?"To pay":"Settled"}${a.days?" · "+a.days+" days":""}</small><div class="big ${cls}">${rsN(a.bal)}</div>${a.code?"":""}</div>
-  <div class="pair"><div class="tile"><small>Last 30 days</small><strong>${rsN(m30)}</strong></div><div class="tile"><small>${sup?"Last purchase":"Last bill"}</small><strong>${lb?rsN(lb.dr||lb.cr):"-"}</strong><em>${lb?dmy(lb.d):""}</em></div><div class="tile"><small>${sup?"Last paid":"Last payment"}</small><strong>${lp?rsN(lp.dr||lp.cr):"-"}</strong><em>${lp?dmy(lp.d):"none lately"}</em></div><div class="tile"><small>Bills (75 days)</small><strong>${bills.length}</strong></div></div>
+  <div class="pair"><div class="tile"><small>Last 30 days</small><strong>${rsN(m30)}</strong></div><div class="tile"><small>${sup?"Last purchase":"Last bill"}</small><strong>${lb?rsN(lb.dr||lb.cr):"-"}</strong><em>${lb?dmy(lb.d):""}</em></div><div class="tile"><small>${sup?"Last paid":"Last payment"}</small><strong>${lp?rsN(lp.dr||lp.cr):"-"}</strong><em>${lp?dmy(lp.d):"none lately"}</em></div><div class="tile"><small>${LIVEMODE()?"All bills":"Bills (75 days)"}</small><strong>${bills.length}</strong></div></div>
   ${contactRow(a)}<div class="cta" style="margin-top:10px"><button class="btn alt" id="pyStm">${ICON.share}Statement (PDF / picture)</button></div>
   <div class="seg" id="pySeg" style="margin-top:16px">${[["bills",sup?"Purchases":"Bills"],["pays","Payments"],["led","Ledger"]].map(([k,l])=>`<button data-k="${k}" class="${T===k?"on":""}">${l}</button>`).join("")}</div>${body}</div>`;
   $("#pyBack").onclick=closeParty;
   $("#pyStar").onclick=()=>{ PINS=PINS.includes(a.n)?PINS.filter(x=>x!==a.n):[...PINS,a.n]; savePins(); renderParty(); toast(PINS.includes(a.n)?"Pinned to Home":"Unpinned"); renderHome(); };
   $("#pyStm").onclick=()=>stmtSheet(a);
   $("#pySeg").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; const sc=document.querySelector("#p-party .subbody"), y=sc?sc.scrollTop:0; PARTY.tab=b.dataset.k; renderParty(); const s2=document.querySelector("#p-party .subbody"); if(s2) s2.scrollTop=y; };
+  const rg=$("#pyRng"); if(rg) rg.onclick=e=>{ const b=e.target.closest("button"); if(!b) return; PARTY.rng=b.dataset.r; renderParty(); };
+  const pf=$("#pyFrom"), pt=$("#pyTo"); if(pf&&pt) pf.onchange=pt.onchange=()=>{ let f=pf.value, t=pt.value; if(!f||!t) return; if(f>t) [f,t]=[t,f]; PARTY.from=f; PARTY.to=t; renderParty(); };
   document.querySelectorAll("#p-party .prow").forEach(b=>b.onclick=()=>{ const x=(b.dataset.k==="b"?bills:pays)[+b.dataset.i]; openBill(txBill(a,x)); }); }
 /* ---- recovery list ---- */
 function recHTML(){
@@ -2464,7 +2803,7 @@ const dtxt = k => lDate(new Date(k+"T00:00:00"));
 /* ---- Home: big cards that move like the small ones ---- */
 function heroRail(){
   try{
-    const n=RANGE, days=[]; for(let i=n-1;i>=0;i--) days.push(i);
+    const n=RN(), days=[]; for(let i=n-1;i>=0;i--) days.push(i);
     const S=SNAP.sales, P=SNAP.purch, fS=i=>S[iso(d0(i))]||0, fP=i=>P[iso(d0(i))]||0;
     const M=[
      {k:"sale",l:"Today's sale",f:fS,go:"rep",c:["#16307F","#0B1B4D"]},
@@ -2484,7 +2823,7 @@ function heroRail(){
         <span class="delta ${df>=0?"up":"down"}">${df>=0?"▲":"▼"} ${m.unit?lB(Math.abs(df))+" "+m.unit:num(fmt(Math.round(Math.abs(df))))} ${t("vsYest")}</span>
         <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="${d} L${lp[0]},${H} L3,${H} Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="${lp[0]}" cy="${lp[1]}" r="4.5" fill="#E3AA3A" stroke="#fff" stroke-width="2"/></svg>
         <div class="hx"><span>${fm(d0(n-1))}</span><span>${fm(d0(0))}</span></div></button>`; };
-    return `<div class="hhead"><span>Today</span><div class="range" id="range">${[7,14,30].map(k=>`<button data-n="${k}" class="${k===RANGE?"on":""}">${k}d</button>`).join("")}</div></div><div class="rail hrail" data-sp="18"><div class="track">${M.map(card).join("")}</div></div>`;
+    return `<div class="hhead"><span>Today</span><div class="range" id="range">${[[0,"Month"],[7,"7d"],[14,"14d"],[30,"30d"]].map(([k,l])=>`<button data-n="${k}" class="${k===RANGE?"on":""}">${l}</button>`).join("")}</div></div><div class="rail hrail" data-sp="18"><div class="track">${M.map(card).join("")}</div></div>`;
   }catch(e){ return `<div class="hhead"><span>Today</span><div class="range" id="range"></div></div>`; }
 }
 try{ renderHome(false); }catch(e){}
@@ -2591,6 +2930,202 @@ async function routeLaunch(){ const nb=NB(); if(!nb) return; try{ const r=await 
 setTimeout(routeLaunch,1200);
 (function(){ const ap=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App; if(ap&&ap.addListener) ap.addListener("appStateChange",st=>{ if(st&&st.isActive) setTimeout(routeLaunch,300); }); })();
 try{ scheduleDigests(); }catch(e){}
+
+/* ====================================================================== v0.30  DRIVER MODE (same app; the QR code decides: owner or driver) */
+const DRV = { get(){ try{ return JSON.parse(localStorage.getItem("mp_drv")||"null"); }catch(e){ return null; } },
+              set(o){ try{ if(o) localStorage.setItem("mp_drv", JSON.stringify(o)); else localStorage.removeItem("mp_drv"); }catch(e){} } };
+const DSTO = { get(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)||"null"); return v==null?d:v; }catch(e){ return d; } }, set(k,v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+async function sealCopy(obj, keyB64){          // the same format the PC uses: JSON -> deflate -> AES-GCM -> base64 (12-byte start = nonce)
+  const key = await crypto.subtle.importKey("raw", b64bytes(keyB64), "AES-GCM", false, ["encrypt"]), iv = crypto.getRandomValues(new Uint8Array(12));
+  const zip = await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer();
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM", iv, additionalData:new TextEncoder().encode("millpro")}, key, zip));
+  const out = new Uint8Array(12+ct.length); out.set(iv,0); out.set(ct,12);
+  let bin = ""; for(let i=0;i<out.length;i+=0x8000) bin += String.fromCharCode.apply(null, out.subarray(i,i+0x8000)); return btoa(bin);
+}
+const fsBase = L => "https://firestore.googleapis.com/v1/projects/"+L.web.projectId+"/databases/(default)/documents/mills/"+L.mill+"/";
+async function pairDriver(p){
+  if(!p.tok || !p.key || !p.mill || !p.web || !p.drv) throw new Error("This driver code is incomplete");
+  const s = await liveSignIn(p);
+  DRV.set({web:p.web, mill:p.mill, key:p.key, dev:p.dev, drv:p.drv, mn:p.mn||"", ...s}); DSTO.set("mp_djobs", null); DSTO.set("mp_trip", null); DSTO.set("mp_ddone", []);
+  startDriver();
+}
+async function drvJobs(){
+  const D = DRV.get(); if(!D) return null; if(D.demo) return DSTO.get("mp_djobs", null);
+  const tk = await liveToken(D, DRV.set), r = await fetch(fsBase(D)+"drv/"+D.drv.id, {headers:{Authorization:"Bearer "+tk}});
+  if(r.status===404) return {n:D.drv.n, veh:D.drv.veh, jobs:[], t:null, none:1};
+  if(!r.ok) throw new Error("Could not read ("+r.status+")");
+  const j = await r.json(), obj = await openCopy(j.fields.d.stringValue, D.key); DSTO.set("mp_djobs", obj); return obj;
+}
+let TRIP = null, LASTFIX = null, LASTSEND = 0, SENDING = false, WATCH = null, TK_ON = false, DRV_TIMER = null, DRV_MSG = "";
+const TB = () => window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TrackBridge;
+const fmtDur = ms => { const m=Math.max(0,Math.round(ms/60000)); return m>=60 ? Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min" : m+" min"; };
+async function sendPos(force){
+  const D = DRV.get(); if(!D || !LASTFIX || SENDING) return; if(D.demo){ LASTSEND = Date.now(); return; }
+  if(!force && Date.now()-LASTSEND < 14000) return; SENDING = true;
+  try{
+    const f = LASTFIX, done = DSTO.get("mp_ddone", []).slice(-10);
+    const body = {lat:+f.lat.toFixed(6), lng:+f.lng.toFixed(6), acc:Math.round(f.acc||0), sp:Math.round((f.speed||0)*3.6), t:Date.now(),
+      trip: TRIP ? {id:TRIP.id, job:TRIP.job?TRIP.job.id:"", n:TRIP.n, lat:TRIP.lat||null, lng:TRIP.lng||null, s:TRIP.s, km:+TRIP.km.toFixed(2), k:TRIP.k||0, stops:(TRIP.stops||[]).map((j,i)=>({n:j.p,lat:j.lat||null,lng:j.lng||null,ok:(TRIP.ok||[])[i]||0}))} : null,
+      trail: TRIP ? TRIP.trail.slice(-40) : [], done};
+    const tk = await liveToken(D, DRV.set);
+    const r = await fetch(fsBase(D)+"loc/"+D.drv.id+"?updateMask.fieldPaths=d&updateMask.fieldPaths=t", {method:"PATCH", headers:{Authorization:"Bearer "+tk,"Content-Type":"application/json"},
+      body:JSON.stringify({fields:{d:{stringValue:await sealCopy(body, D.key)}, t:{integerValue:String(Math.floor(Date.now()/1000))}}})});
+    if(r.ok){ LASTSEND = Date.now(); DRV_MSG = ""; } else DRV_MSG = r.status===401||r.status===403 ? "The office has cut this phone off." : "Could not send the position ("+r.status+")";
+  }catch(e){ DRV_MSG = navigator.onLine===false ? "No internet. The position will be sent when it is back." : "Could not send the position."; }
+  SENDING = false; drvStatusLine();
+}
+function onFix(f){
+  if(!f || typeof f.lat!=="number") return; const prev = LASTFIX; LASTFIX = {lat:f.lat, lng:f.lng, acc:f.acc||0, speed:f.speed||0, t:Date.now()};
+  if(!TRIP) return;
+  const moved = prev ? hav(prev, LASTFIX)*1000 : 999;
+  if((f.acc||0) > 150) return;
+  if(prev && moved > 20 && moved < 3000) TRIP.km += moved/1000;
+  const last = TRIP.trail[TRIP.trail.length-1];
+  if(!last || Date.now()-last[2] > 12000 || hav({lat:last[0],lng:last[1]}, LASTFIX)*1000 > 25){ TRIP.trail.push([+f.lat.toFixed(5), +f.lng.toFixed(5), Date.now()]); if(TRIP.trail.length>80) TRIP.trail.shift(); DSTO.set("mp_trip", TRIP); }
+  const sinceSend = Date.now()-LASTSEND;
+  if(sinceSend >= 15000 && (moved >= 15 || sinceSend >= 60000)) sendPos(false);
+  drvStatusLine();
+}
+function beginTracking(){
+  const tb = TB();
+  if(tb){ if(!TK_ON){ TK_ON = true; try{ tb.addListener("loc", e => onFix({lat:e.lat, lng:e.lng, acc:e.acc, speed:e.speed})); }catch(e){} } tb.start({text:"Trip: "+(TRIP&&TRIP.n||"running")}).catch(()=>{}); }
+  if(WATCH==null && navigator.geolocation) WATCH = navigator.geolocation.watchPosition(p=>onFix({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,speed:p.coords.speed||0}), ()=>{}, {enableHighAccuracy:true, maximumAge:3000, timeout:30000});
+  if(!DRV_TIMER) DRV_TIMER = setInterval(()=>{ if(TRIP){ if(Date.now()-LASTSEND >= 60000) sendPos(true); drvStatusLine(); } }, 15000);
+}
+function stopTracking(){ const tb=TB(); if(tb) tb.stop().catch(()=>{}); if(WATCH!=null){ try{ navigator.geolocation.clearWatch(WATCH); }catch(e){} WATCH=null; } if(DRV_TIMER){ clearInterval(DRV_TIMER); DRV_TIMER=null; } }
+function drvStatusLine(){ const el=$("#drvSt"); if(!el||!TRIP) return; const f=LASTFIX;
+  el.innerHTML = `<div><small>Time</small><strong>${fmtDur(Date.now()-TRIP.s)}</strong></div><div><small>Distance</small><strong>${TRIP.km.toFixed(1)} km</strong></div><div><small>Speed</small><strong>${f?Math.round((f.speed||0)*3.6):0} km/h</strong></div>`;
+  const m=$("#drvMsg"); if(m) m.textContent = DRV_MSG || (LASTSEND ? "Position sent "+Math.max(0,Math.round((Date.now()-LASTSEND)/1000))+" s ago." : "Finding your position…"); }
+function getPos(){ return new Promise((res,rej)=>{ if(!navigator.geolocation){ rej(new Error("Location is not available on this phone.")); return; } navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy||30,speed:p.coords.speed||0}), e=>rej(new Error(e&&e.code===1?"Location is off for MillPro. Phone Settings > Apps > MillPro > Permissions > Location > Allow.":"Could not find your position. Go outside or switch GPS on.")), {enableHighAccuracy:true, timeout:20000, maximumAge:5000}); }); }
+function tripCur(T){ const st=T.stops||[], j=st[T.k||0]||null; T.job=j; T.n=j?j.p:"Trip without a bill"; T.lat=j&&j.lat||null; T.lng=j&&j.lng||null; }
+let PICK = [];
+async function startTrip(ids){
+  if(TRIP) return; const D = DRV.get(), all=(DSTO.get("mp_djobs",{})||{}).jobs||[], stops=(ids||[]).map(i=>all.find(j=>j.id===i)).filter(Boolean);
+  try{ if(!D.demo){ DRV_MSG="Finding your position…"; drvRender(); const p = await getPos(); LASTFIX = {lat:p.lat,lng:p.lng,acc:p.acc,speed:p.speed,t:Date.now()}; } else LASTFIX = {lat:31.5204,lng:74.3587,acc:12,speed:0,t:Date.now()}; }
+  catch(e){ DRV_MSG=""; toast(String(e.message||e)); drvRender(); return; }
+  TRIP = {id:"t"+Date.now().toString(36), stops, k:0, ok:[], kmAt:0, s:Date.now(), km:0, trail:[[+LASTFIX.lat.toFixed(5),+LASTFIX.lng.toFixed(5),Date.now()]]}; tripCur(TRIP); PICK=[];
+  DSTO.set("mp_trip", TRIP); beginTracking(); await sendPos(true); drvRender();
+}
+async function stopArrived(){
+  if(!TRIP) return; const st=TRIP.stops||[]; if(!st.length || TRIP.k>=st.length-1){ return endTrip(true); }
+  const j=TRIP.job, d=DSTO.get("mp_ddone",[]); d.push({job:j.id, d:j.d, n:j.p, s:TRIP.s, e:Date.now(), km:+(TRIP.km-(TRIP.kmAt||0)).toFixed(1)}); DSTO.set("mp_ddone", d.slice(-30));
+  TRIP.ok[TRIP.k]=Date.now(); TRIP.kmAt=TRIP.km; TRIP.k++; tripCur(TRIP); DSTO.set("mp_trip", TRIP); SENDING=false; await sendPos(true); drvRender(); toast("Next: stop "+(TRIP.k+1)+" - "+TRIP.n);
+}
+async function suggestOrder(){
+  const all=(DSTO.get("mp_djobs",{})||{}).jobs||[]; let cur=LASTFIX; if(!cur){ try{ cur=await getPos(); }catch(e){ cur=null; } }
+  const left=PICK.map(i=>all.find(j=>j.id===i)).filter(Boolean), geo=left.filter(j=>j.lat), nog=left.filter(j=>!j.lat), out=[];
+  while(geo.length){ let bi=0,bd=1e9; geo.forEach((j,x)=>{ const dd=cur?hav(cur,j):x; if(dd<bd){ bd=dd; bi=x; } }); const j=geo.splice(bi,1)[0]; out.push(j); cur=j; }
+  PICK=out.concat(nog).map(j=>j.id); drvRender(); toast("Order set by nearest place first. You can change it.");
+}
+async function endTrip(ok){
+  if(!TRIP) return; if(ok){ const d = DSTO.get("mp_ddone", []); d.push({job:TRIP.job?TRIP.job.id:"", d:TRIP.job?TRIP.job.d:"", n:TRIP.n, s:TRIP.s, e:Date.now(), km:+(TRIP.km-(TRIP.kmAt||0)).toFixed(1)}); DSTO.set("mp_ddone", d.slice(-30)); }
+  const t = TRIP; stopTracking(); TRIP = null; DSTO.set("mp_trip", null); SENDING = false; await sendPos(true); DRV_MSG=""; drvRender(); toast(ok ? "Trip finished" : "Trip cancelled"); return t;
+}
+function drvRoute(jobId){ const jobs=(DSTO.get("mp_djobs",{})||{}).jobs||[], j=jobs.find(x=>x.id===jobId); if(!j||!j.lat) { toast("This customer's place is not on the map yet."); return; }
+  document.body.classList.add("drvmap"); $("#drv").classList.add("hide"); startRouteTo({n:j.p, lat:j.lat, lng:j.lng}); }
+function drvBackFromMap(){ document.body.classList.remove("drvmap"); $("#drv").classList.remove("hide"); RT=null; drvRender(); }
+function drvRender(){
+  const D = DRV.get(), el = $("#drv"); if(!D){ el.classList.remove("on"); return; }
+  const J = DSTO.get("mp_djobs", null), jobs = (J&&J.jobs)||[], today = iso(d0(0)), done = DSTO.get("mp_ddone", []).filter(x=>iso(new Date(x.e))===today).reverse();
+  const first = D.drv.n.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
+  PICK = PICK.filter(x=>jobs.some(j=>j.id===x));
+  const jobCard = j => { const n=PICK.indexOf(j.id)+1; return `<div class="jb${n?" picked":""}"><div class="t1"><b>${n?`<span class="sn">${n}</span>`:""}${j.p||"-"}</b><strong>Rs ${Math.round(j.amt).toLocaleString("en-US")}</strong></div><div class="ad">${j.ad||"No address written"}${j.d!==today?" · "+rShow(j.d):""} · Bill ${j.id}</div>
+      <div class="its">${(j.its||[]).map(i=>i[0]+" × "+lB(i[1])).join(", ")||"-"}</div>
+      <div class="bt"><button class="btn${n?"":" alt"}" data-dpk="${j.id}">${n?"Stop "+n+" - remove":"Add to trip"}</button>${j.lat?`<button class="btn alt" data-drt="${j.id}">Directions</button>`:`<span class="tag">Place not on the map</span>`}${j.ph?`<a class="btn alt" href="tel:${j.ph}">Call</a>`:""}</div></div>`; };
+  let body = "";
+  if(TRIP){
+    const j = TRIP.job, st = TRIP.stops||[], last = !st.length || TRIP.k>=st.length-1;
+    body = `<div class="trip"><small>${st.length>1?"Stop "+(TRIP.k+1)+" of "+st.length:"Trip is running"}</small><h2>${TRIP.n}</h2><small>${j?(j.ad||""):"No bill chosen"}</small>
+      ${st.length>1?`<div class="stl">${st.map((x,i)=>`<div class="stp ${i<TRIP.k?"dn":i===TRIP.k?"cur":""}"><b>${i<TRIP.k?"✓":i+1}</b><span>${x.p}</span></div>`).join("")}</div>`:""}
+      <div class="g3" id="drvSt"></div>
+      <div class="bt2">${j&&j.lat?`<button class="btn alt" data-drt="${j.id}">Directions to stop ${TRIP.k+1}</button>`:""}<button class="btn go" id="drvEnd">${last?"I have arrived - finish the trip":"Arrived at stop "+(TRIP.k+1)+" - go to next"}</button><button class="btn alt" id="drvCancel">Cancel the trip</button></div>
+      <p class="drvhint" style="color:rgba(255,255,255,.7);margin:12px 0 0" id="drvMsg"></p></div>`;
+  } else {
+    body = (D.demo?`<div class="drvhint">Sample screen - nothing is sent. Scan the driver QR from the office to use it for real.</div>`:"")+
+      `<div class="sec" style="margin:4px 0 0">${jobs.length?"Bills for "+D.drv.veh:"Bills"}</div>`+
+      (jobs.length ? jobs.map(jobCard).join("") : `<div class="jb"><b>No bills for ${D.drv.veh} yet</b><div class="ad">When the office makes a sale bill with this vehicle number, it appears here. Pull the refresh button above to check again.</div></div>`)+
+      (PICK.length?`<div class="pkbar"><button class="btn go" id="drvStart" style="width:100%">Start trip with ${PICK.length} stop${PICK.length>1?"s":""}</button>${PICK.length>1?`<button class="btn alt" id="drvSug" style="width:100%">Suggest the best order</button>`:""}<small>Tap "Add to trip" in the order the vehicle will visit: 1, 2, 3, 4.</small></div>`:`<button class="btn alt" id="drvFree" style="width:100%">Start a trip without a bill</button><p class="drvhint">Several customers in one vehicle? Tap "Add to trip" on each bill in the order of visit (1, 2, 3, 4), then start.</p>`)+
+      (done.length?`<div class="sec" style="margin:8px 0 0">Finished today</div><div class="dvl">${done.map(x=>`<div class="dvc"><div class="r1"><b>${x.n}</b><span>${x.km} km</span></div><small>${new Date(x.s).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})} - ${new Date(x.e).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})} · ${fmtDur(x.e-x.s)}</small></div>`).join("")}</div>`:"")+
+      `<p class="drvhint">The position is sent only while a trip is running. For the best result keep GPS on and set the phone's battery for MillPro to "No restriction".</p>`;
+  }
+  el.innerHTML = `<div class="dh"><div class="av2">${ICON.truck}</div><div class="grow"><b>${D.drv.n}</b><small><span class="dot ${navigator.onLine===false?"off":""}"></span>${D.drv.veh}${D.mn?" · "+D.mn:""}</small></div><button id="drvRef" aria-label="Refresh">${ICON.auto}</button><button id="drvMenu" aria-label="Menu">${ICON.set}</button></div><div class="dbody">${body}</div>`;
+  el.classList.add("on"); drvStatusLine();
+  el.querySelectorAll("[data-dpk]").forEach(b=>b.onclick=()=>{ const id=b.dataset.dpk, k=PICK.indexOf(id); if(k<0) PICK.push(id); else PICK.splice(k,1); drvRender(); }); el.querySelectorAll("[data-drt]").forEach(b=>b.onclick=()=>drvRoute(b.dataset.drt));
+  const f=$("#drvFree"); if(f) f.onclick=()=>startTrip(null); const sb=$("#drvStart"); if(sb) sb.onclick=()=>startTrip(PICK.slice()); const sg=$("#drvSug"); if(sg) sg.onclick=suggestOrder; const e1=$("#drvEnd"); if(e1) e1.onclick=()=>{ const st=(TRIP&&TRIP.stops)||[]; if(st.length && TRIP.k<st.length-1) stopArrived(); else if(confirm("Finish this trip?")) stopArrived(); }; const c1=$("#drvCancel"); if(c1) c1.onclick=()=>{ if(confirm("Cancel this trip? It will not be counted.")) endTrip(false); };
+  $("#drvRef").onclick=async()=>{ try{ await drvJobs(); toast("Updated"); }catch(e){ toast(navigator.onLine===false?"No internet":String(e.message||e)); } drvRender(); };
+  $("#drvMenu").onclick=()=>{ if(confirm("Disconnect this phone from the mill?\n\n"+(TRIP?"The running trip will be stopped.\n":"")+"You will need a new driver QR code from the office.")){ if(TRIP) endTrip(false); stopTracking(); DRV.set(null); DSTO.set("mp_djobs",null); $("#drv").classList.remove("on"); showWelcome(); } };
+}
+function startDriver(){
+  hideWelcome(); try{ $("#lock").classList.remove("on"); }catch(e){}
+  TRIP = DSTO.get("mp_trip", null); if(TRIP){ TRIP.ok=TRIP.ok||[]; TRIP.stops=TRIP.stops||[]; } drvRender();
+  if(TRIP){ beginTracking(); }
+  drvJobs().then(()=>drvRender()).catch(e=>{ DRV_MSG = ""; });
+  setInterval(()=>{ if(DRV.get() && !TRIP && !document.hidden) drvJobs().then(()=>{ if(!TRIP) drvRender(); }).catch(()=>{}); }, 120000);
+}
+const DEMO_JOBS = () => { const t=iso(d0(0)); return {n:"Ali Raza", veh:"LEA 1234", jobs:[
+  {id:"10412/SV", d:t, p:"AL-NOOR TRADERS", ph:"03001234567", ad:"Main Bazaar, Sheikhupura", its:[["ATTA 20 KG",120],["BRAN 20 KG",30]], amt:318500, lat:31.7131, lng:73.9783},
+  {id:"10413/SV", d:t, p:"MUSHTAQ GENERAL STORE", ph:"03217654321", ad:"Chowk Faizabad, Lahore", its:[["ATTA 10 KG",200]], amt:152000, lat:31.5497, lng:74.3436},
+  {id:"10398/SV", d:iso(d0(1)), p:"BISMILLAH FLOUR DEPOT", ph:"", ad:"", its:[["MAIDA 80 KG",25]], amt:211000, lat:31.4180, lng:73.0790}]}; };
+function demoDriver(){ DRV.set({demo:true, mill:"demo", web:{apiKey:"x",projectId:"x"}, drv:{id:"rdemo",n:"Ali Raza",veh:"LEA 1234"}, mn:"Sample Flour Mill", key:""}); DSTO.set("mp_djobs", DEMO_JOBS()); DSTO.set("mp_trip", null); startDriver(); }
+
+/* ---- the first screen of a fresh install: scan (or paste) decides owner or driver */
+function hideWelcome(){ const w=$("#welcome"); if(w) w.classList.remove("on"); }
+function showWelcome(){
+  let w = $("#welcome"); if(!w){ w = document.createElement("div"); w.id="welcome"; document.body.appendChild(w); }
+  w.innerHTML = `<div class="wlc"><div class="mk">${ICON.wheat}</div><h1>Welcome to MillPro</h1><p>Open MillPro on the office computer, choose Phone link, and scan the QR code shown there. The code decides what opens on this phone: the owner's app or the driver's app.</p>
+    <div class="two"><button class="btn" id="wlScan">Scan QR code</button></div>
+    <textarea id="wlTxt" rows="3" placeholder="Or paste the code here"></textarea><button class="btn alt" id="wlGo" style="width:100%;margin-top:8px">Connect with the pasted code</button>
+    <p class="msg" id="wlMsg"></p><button class="lk" id="wlSample">Look at the sample owner app first</button><button class="lk" id="wlDrv">See the driver screen (sample)</button></div>`;
+  w.classList.add("on");
+  const msg = t_ => { $("#wlMsg").textContent = t_; };
+  const after = () => { hideWelcome(); if(DRV.get()) return; SNAP = loadSnapshot(); refreshAll(); lockUI(); toast("Connected"); };
+  $("#wlScan").onclick = async () => { const SB = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.ScanBridge; if(!SB){ msg("Scanning works in the phone app. Here, paste the code instead."); return; }
+    $("#wlScan").disabled = true; msg("Point the camera at the QR code…");
+    try{ const r = await SB.scan(); msg("Connecting…"); await pairLive(r.text); after(); }catch(e){ const m=String((e&&e.message)||e); msg(/cancel/i.test(m)?"":m); $("#wlScan").disabled=false; } };
+  $("#wlGo").onclick = async () => { $("#wlGo").disabled=true; msg("Connecting…"); try{ await pairLive($("#wlTxt").value); after(); }catch(e){ msg(String(e.message||e)); $("#wlGo").disabled=false; } };
+  $("#wlSample").onclick = () => { store.set("welcomed","1"); hideWelcome(); };
+  $("#wlDrv").onclick = demoDriver;
+}
+
+/* ---- owner side: where the drivers are */
+let LOCS = {}, LOCERR = "";
+async function fetchLocs(){
+  const L = LIVE.get(); if(!L || !SNAP || !SNAP.drivers || !SNAP.drivers.length) return;
+  try{
+    const tk = await liveToken(L), r = await fetch(fsBase(L)+"loc?pageSize=60", {headers:{Authorization:"Bearer "+tk}});
+    if(!r.ok){ LOCERR = r.status===403 ? "The map rules are not published yet (see the README: Firebase rules)." : "Could not read the positions ("+r.status+")"; drvBox(); return; }
+    const j = await r.json(), next = {};
+    for(const d of (j.documents||[])){ const id = d.name.split("/").pop(), dv = SNAP.drivers.find(x=>x.id===id); if(!dv||!d.fields||!d.fields.d) continue;
+      try{ const o = await openCopy(d.fields.d.stringValue, dv.key); o.rx = Date.now(); next[id] = o; }catch(e){} }
+    LOCS = next; LOCERR = "";
+  }catch(e){ LOCERR = navigator.onLine===false ? "No internet." : ""; }
+  drvBox(); if(TAB==="fleet"){ drawOverlay(); }
+}
+const ageTxt = ms => { const s=Math.max(0,Math.round(ms/1000)); return s<90 ? s+" s ago" : s<5400 ? Math.round(s/60)+" min ago" : Math.round(s/3600)+" h ago"; };
+function drvBox(){
+  const b = $("#drvBox"); if(!b) return; const ds = (SNAP && SNAP.drivers) || [];
+  if(!LIVEMODE() || !ds.length){ b.innerHTML = `<div class="sec">Vehicles</div><div class="empty">No vehicle is being tracked yet. In the PC choose Phone link, Add a driver, and let the driver scan the QR code with this app.</div>`; return; }
+  b.innerHTML = `<div class="sec">Vehicles</div>${LOCERR?`<p class="note">${LOCERR}</p>`:""}<div class="dvl">${ds.map(d=>{ const o = LOCS[d.id], age = o ? Date.now()-o.t : 0, live = o && age < 180000;
+    const ts=o&&o.trip&&o.trip.stops||[], st = !o ? "Not seen yet" : o.trip ? (ts.length>1 ? "Stop "+((o.trip.k||0)+1)+" of "+ts.length+": "+o.trip.n : "On trip to "+o.trip.n)+" · "+Math.round(o.trip.km*10)/10+" km · "+fmtDur(o.t-o.trip.s) : "No trip running";
+    const dn = (o && o.done || []).filter(x=>iso(new Date(x.e))===iso(d0(0))).length;
+    return `<div class="dvc"><div class="r1"><b><i class="dt2 ${!o||!live?"old":o.trip?"trip":""}"></i>${d.n} · ${d.veh}</b>${o?`<button data-fd="${d.id}">Show</button>`:""}</div><small>${st}</small>${ts.length>1?`<small>${ts.map((x,i)=>(x.ok?"✓ ":(i+1)+". ")+x.n).join("  →  ")}</small>`:""}<small>${o?"Seen "+ageTxt(age)+(o.sp?" · "+o.sp+" km/h":"")+(dn?" · "+dn+" trip"+(dn>1?"s":"")+" finished today":""):"The driver has not started a trip yet."}</small></div>`; }).join("")}</div>`;
+  b.querySelectorAll("[data-fd]").forEach(x=>x.onclick=()=>focusDriver(x.dataset.fd));
+}
+function focusDriver(id){ const o=LOCS[id]; if(!o) return; SEL=null; MP.z=15; MP.lat=o.lat; MP.lng=o.lng; drawMap(); if(!PANEL) setPanel(false); }
+function driversOverlay(){ let h = ""; const ds=(SNAP&&SNAP.drivers)||[];
+  if(DRV.get() && TRIP && TRIP.stops) TRIP.stops.forEach((x,i)=>{ if(x.lat) h += marker(x.lat,x.lng,"dest",(i<TRIP.k?"✓ ":(i+1)+" ")+String(x.p).split(" ").slice(0,2).join(" ")); });
+  ds.forEach(d=>{ const o=LOCS[d.id]; if(!o) return; const live = Date.now()-o.t < 180000;
+    if(o.trail && o.trail.length>1){ const pts=o.trail.map(p=>({lat:p[0],lng:p[1]})); h += `<path d="${pathD(pts)}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="${pathD(pts)}" fill="none" stroke="${live?BL():"#8A93A8"}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`; }
+    if(o.trip && o.trip.stops && o.trip.stops.length){ o.trip.stops.forEach((x,i)=>{ if(x.lat) h += marker(x.lat,x.lng,"dest",(x.ok?"✓ ":(i+1)+" ")+String(x.n).split(" ").slice(0,2).join(" ")); }); } else if(o.trip && o.trip.lat) h += marker(o.trip.lat,o.trip.lng,"dest",String(o.trip.n).split(" ").slice(0,2).join(" "));
+    h += marker(o.lat,o.lng,"veh",d.veh,"drv:"+d.id,!live); });
+  return h; }
+function driversFit(){ const pts=[]; Object.values(LOCS).forEach(o=>pts.push({lat:o.lat,lng:o.lng})); return pts; }
+setInterval(()=>{ if(TAB==="fleet" && !document.hidden && LIVE.get() && !DRV.get()) fetchLocs(); }, 20000);
+
+/* ---- start */
+if(!$("#drv")){ const d=document.createElement("div"); d.id="drv"; document.body.appendChild(d); }
+if(!$("#drvBackBtn")){ const b=document.createElement("button"); b.id="drvBackBtn"; b.textContent="‹ Back to trip"; b.onclick=drvBackFromMap; document.body.appendChild(b); }
+if(DRV.get()) startDriver(); else if(!LIVE.get() && store.get("welcomed","0")!=="1") showWelcome();
 </script>
 </body>
 </html>
