@@ -8,6 +8,8 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(WidgetBridgePlugin.class);
         registerPlugin(NoteBridgePlugin.class);
+        registerPlugin(BiometricBridgePlugin.class);
+        registerPlugin(ScanBridgePlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

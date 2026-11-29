@@ -2,8 +2,8 @@ MillPro Admin Mobile App
 ========================
 
 The admin phone app for MillPro (owner's view: sales, purchases, accounts, reminders, map).
-Current version: 0.21.0
-Works together with MillPro on the PC (2.11.0).
+Current version: 0.22.0
+Works together with MillPro on the PC (2.12.0).
 
 HOW TO BUILD THE APK
 --------------------
@@ -13,6 +13,9 @@ HOW TO BUILD THE APK
 4. After 5-10 minutes download MillPro-Mobile-APK from Artifacts; app-debug.apk is inside.
 
 VERSION HISTORY
+
+0.22.0
+    ADMIN PASSWORD LOCK, FIRST-TIME MILL CHECK, FINGERPRINT, QR SCAN, DIRECTIONS. When linked to real data the lock is the same Admin password as on the PC (the demo PIN is only used with sample data). First time after pairing the phone asks once for the mill name, mill phone, user name and Admin password; only if they match THIS mill are its records shown (5 wrong tries disconnect the phone). After that: password, or fingerprint if switched on in Settings (password once, then fingerprint). 5 wrong passwords = 30 second wait. Checks are salted PBKDF2 verifiers made on the PC; the password itself never leaves the PC. It is a screen lock, not extra encryption. Settings > Mill data has a Scan QR button (Google code scanner; needs Google Play services; otherwise paste the code). New Directions pin for parties that have Latitude/Longitude on the PC (opens Google Maps route, distance and time); parties without coordinates show nothing. New Android code: BiometricBridgePlugin.java, ScanBridgePlugin.java, gradle libraries androidx.biometric and play-services-code-scanner, USE_BIOMETRIC permission (rebuild the APK). Needs PC 2.12.0 (Add a phone asks the Admin password). If the Admin password is changed on the PC, add the phone again. NOT tested on a real phone: fingerprint, QR scan and the APK build.
 
 0.21.0
     REAL DATA LINK (first step). Settings > Mill data: paste the code made by the PC (PC menu Settings > Phone link > Add a phone) and the phone reads the mill's real figures from Firestore, opened with the mill key on the phone (AES-256, Google only sees scrambled text). Home, Accounts (balances, recovery days), 7-day sale/purchase, cash and reminders then use real figures. Update now and the top Sync button fetch a fresh copy. Disconnect goes back to sample data. The phone only reads. NOT connected yet (sample figures, so they are switched off while real data is on): the full report library (73 reports), bills, account statements, wheat stock details. Scanning the QR code with the camera is not in this version: paste the code. Needs the PC build 2.11.0 and your Firebase key file. Not tested on a real phone or with the real Firebase project.

@@ -211,6 +211,16 @@ nav button.on::before{content:"";position:absolute;top:0;width:26px;height:3px;b
 .lock .mark{width:64px;height:64px;border-radius:20px;font-size:32px}
 .lock h2{margin:6px 0 0;font-size:21px}
 .lock p{margin:0;opacity:.7;font-size:13px}
+.lpw{display:none;flex-direction:column;align-items:center;gap:12px;width:min(320px,86vw)}
+.lock.pw .lpw{display:flex}.lock.pw .dots,.lock.pw .pad{display:none}
+.lock.cf #cfm{display:flex}.lock.cf .dots,.lock.cf .pad{display:none}
+.lpw input{width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;font-size:17px;padding:0 14px;text-align:center}
+.lpw input::placeholder{color:rgba(255,255,255,.55)}
+.lpw button{width:100%;height:48px;border-radius:14px;border:0;font-size:16px;font-weight:700;background:#fff;color:var(--ink)}
+.lpw button.fp{background:rgba(255,255,255,.14);color:#fff;display:none}.lpw button.fp.on{display:block}
+.lpw.bad input{animation:shake .35s;border-color:#ff8a8a}
+.dirb{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--blue);flex:none}
+.dirb svg{width:18px;height:18px}
 .dots{display:flex;gap:14px;margin:8px 0 10px;direction:ltr}
 .dots i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.55)}
 .dots i.f{background:#fff;border-color:#fff}
@@ -689,6 +699,8 @@ nav button{border-radius:26px}
   <p id="lockP"></p>
   <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
   <div class="pad" id="pad"></div>
+  <div class="lpw" id="lpw"><input id="lpwIn" type="password" autocomplete="off" placeholder="Admin password" aria-label="Admin password"><button id="lpwGo">Unlock</button><button class="fp" id="lpwFp">Use fingerprint</button></div>
+  <div class="lpw" id="cfm"></div>
 </div>
 
 <script>
@@ -701,7 +713,7 @@ const d0 = n => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate
 const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function hash(s){ let h = 7; for(const c of s) h = (h*31 + c.charCodeAt(0)) >>> 0; return h; }
 
-const APP_VERSION = "0.21.0";
+const APP_VERSION = "0.22.0";
 function remDemo(){
   const at = (k,h,m)=>{ const d=new Date(); d.setDate(d.getDate()+k); d.setHours(h,m,0,0); return d.toISOString(); };
   return [ {id:1,text:"Collect cheque from Mushtaq Traders",at:at(-1,16,0),acc:"MUSHTAQ TRADERS"},
@@ -723,6 +735,7 @@ function makeDemo(){
   ];
   accounts.forEach(a=>{ a.days = (a.t==="C" && a.bal>0) ? 4 + hash(a.n)%85 : 0; });
   accounts.forEach(a=>{ a.ph = "03"+(10+hash(a.n)%40)+"-"+String(1000000+hash(a.n)%8999999); });
+  [["A ONE SHOP",33.1251,72.7116],["ALI TRADERS",33.14,72.73],["MUSHTAQ TRADERS",33.08,72.69],["GOVT. WHEAT SUPPLIER",33.2,72.8]].forEach(([n,la,ln])=>{ const a=accounts.find(x=>x.n===n); if(a){ a.lat=la; a.lng=ln; } });   // sample places; the real app shows the Directions button only for parties that have a place written on the PC
   accounts.forEach(a=>{                                   // a made-up ledger that ends exactly at the balance
     const h = hash(a.n), kinds = a.t==="S" ? ["Wheat purchase","Payment"] : ["Sale","Cash received","Sale"];
     let run = a.bal; a.led = [];
@@ -1403,8 +1416,10 @@ function accList(){
   $("#accList").innerHTML = list.length ? `<div class="rows">${list.map(a=>`
     <button class="acc" data-n="${a.n}"><div class="av">${initials(a.n)}</div>
       <div class="nm"><b>${a.n}</b><i><u style="width:${Math.round(Math.abs(a.bal)/mx*100)}%"></u></i></div>
+      ${hasGeo(a)?`<span class="dirb" role="button" tabindex="0" data-nav="${a.n}" aria-label="Directions to ${a.n}">${ICON.pin}</span>`:""}
       <div class="amt"><b class="${a.bal>0?"pos":a.bal<0?"neg":""}">${rsN(a.bal)}</b><small>${a.bal>0?t("toRecv")+(a.days?" · "+a.days+" d":""):a.bal<0?t("toPay"):t("settled")}</small></div></button>`).join("")}</div>` : `<div class="empty">${t("none")}</div>`;
   document.querySelectorAll("#accList .acc").forEach(b => b.onclick = () => openAcc(b.dataset.n));
+  document.querySelectorAll("#accList .dirb").forEach(d => d.onclick = e => { e.stopPropagation(); const a = SNAP.accounts.find(x=>x.n===d.dataset.nav); if(hasGeo(a)) window.open(dirUrl(a), "_blank"); });
 }
 function renderAcc(){
   $("#p-acc").innerHTML = accHTML();
@@ -1559,11 +1574,14 @@ function stmtSheet(a){
   $("#stPdf").onclick = () => { toast("Preparing PDF…"); setTimeout(()=>shareFiles([{name:nm()+".pdf", blob:makePDF(drawStatement(a, STM.from, STM.to))}], "Statement - "+a.n), 30); };
   $("#stBack").onclick = closeSheet;
 }
+const hasGeo = a => !!a && typeof a.lat==="number" && typeof a.lng==="number" && Math.abs(a.lat)<=90 && Math.abs(a.lng)<=180 && !(a.lat===0&&a.lng===0);
+const dirUrl = a => "https://www.google.com/maps/dir/?api=1&destination="+a.lat+","+a.lng+"&travelmode=driving";
+function dirBtn(a, cls){ return hasGeo(a) ? `<a class="btn alt${cls||""}" target="_blank" rel="noopener" href="${dirUrl(a)}">${ICON.pin}Directions</a>` : ""; }
 function contactRow(a){
-  if(!a.ph) return "";
+  if(!a.ph) return hasGeo(a) ? `<div class="cta" style="margin-top:10px">${dirBtn(a)}</div>` : "";
   const dg = a.ph.replace(/\D/g,""), intl = dg.startsWith("0") ? "92"+dg.slice(1) : dg;
   const msg = a.bal>0 ? "Assalam o Alaikum. Your balance with "+SNAP.mill+" is Rs "+fmt(a.bal)+". Please arrange the payment." : "";
-  return `<div class="cta" style="margin-top:10px"><a class="btn alt" href="tel:${a.ph}">${ICON.phone}Call ${a.ph}</a><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${intl}${msg?"?text="+encodeURIComponent(msg):""}">${ICON.chat}${a.bal>0?"WhatsApp reminder":"WhatsApp"}</a></div>`;
+  return `<div class="cta" style="margin-top:10px"><a class="btn alt" href="tel:${a.ph}">${ICON.phone}Call ${a.ph}</a><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${intl}${msg?"?text="+encodeURIComponent(msg):""}">${ICON.chat}${a.bal>0?"WhatsApp reminder":"WhatsApp"}</a></div>${hasGeo(a)?`<div class="cta" style="margin-top:8px">${dirBtn(a)}</div>`:""}`;
 }
 function closeSheet(){ $("#veil").classList.remove("on"); $("#sheet").classList.remove("on"); }
 $("#veil").onclick = closeSheet;
@@ -1759,7 +1777,7 @@ function setHTML(){
   <div class="rows"><div class="opt"><p><small style="font-size:13.5px;color:var(--text)">${t("dataFlowS")}</small></p></div>
     <div class="opt"><p><b>${t("readOnly")}</b><small>${t("readOnlyS")}</small></p></div></div>
 
-  ${liveHTML()}
+  ${bioRow()}${liveHTML()}
   <div class="sec">About</div>
   <div class="panel">
     <div class="vrow"><span>App version</span><b>${APP_VERSION}</b></div>
@@ -1903,7 +1921,66 @@ function go(tab){
 
 /* ------------------------------------------------------------------ PIN lock (sample: 1234) */
 let PIN = "";
+let LK_FAIL = 0, LK_WAIT = 0;
+async function checkLockPw(pw, lk){
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.toLowerCase()), "PBKDF2", false, ["deriveBits"]);
+  const got = new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt:b64bytes(lk.s), iterations:lk.i}, key, 256)), want = b64bytes(lk.h);
+  let d = got.length ^ want.length; for(let i=0;i<want.length;i++) d |= got[i] ^ want[i]; return d === 0;
+}
+const BIO = () => window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BiometricBridge;
+let BIO_OK = false;
+async function bioInit(){ try{ const b = BIO(); if(b){ const r = await b.available(); BIO_OK = !!(r && r.ok); } }catch(e){ BIO_OK = false; } try{ renderSet(); }catch(e){} }
+const BIO_ON = () => BIO_OK && store.get("bio","0")==="1";
+async function bioUnlock(){
+  try{ const r = await BIO().authenticate({title:"MillPro", subtitle:"Touch the fingerprint sensor"}); if(r && r.ok){ unlockNow(); return true; } }catch(e){}
+  return false;
+}
+function unlockNow(){ $("#lock").classList.remove("on"); PIN = ""; LK_FAIL = 0; const i=$("#lpwIn"); if(i) i.value=""; }
+const lfNorm = (k, v) => { v = String(v||"").trim().toLowerCase(); return k==="phone" ? v.replace(/\D/g,"").slice(-10) : v.split(/\s+/).filter(Boolean).join(" "); };
+async function checkFull(vals, pw, lf){
+  const text = lf.need.map(k=>lfNorm(k, vals[k])).concat([pw.toLowerCase()]).join("|");
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(text), "PBKDF2", false, ["deriveBits"]);
+  const got = new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt:b64bytes(lf.s), iterations:lf.i}, key, 256)), want = b64bytes(lf.h);
+  let d = got.length ^ want.length; for(let i=0;i<want.length;i++) d |= got[i] ^ want[i]; return d === 0;
+}
+function confirmUI(L0){
+  const lab = {name:"Mill name (as written on the PC)", phone:"Phone number of the mill", user:"User name (for example Admin)"};
+  $("#lock").classList.remove("pw"); $("#lock").classList.add("cf", "on");
+  $("#lockT").textContent = "Open this mill's records"; $("#lockP").textContent = "Fill these in once. Next time only the password is asked.";
+  $("#cfm").innerHTML = L0.lf.need.map(k=>`<input data-k="${k}" type="${k==="phone"?"tel":"text"}" autocomplete="off" placeholder="${lab[k]}" aria-label="${lab[k]}">`).join("") +
+    `<input id="cfPw" type="password" autocomplete="off" placeholder="Admin password" aria-label="Admin password"><button id="cfGo">Open</button><button class="fp on" id="cfNo">Cancel</button>`;
+  $("#cfGo").onclick = async () => {
+    const vals = {}; document.querySelectorAll("#cfm input[data-k]").forEach(i=>{ vals[i.dataset.k] = i.value; });
+    let ok = false; try{ ok = await checkFull(vals, $("#cfPw").value, L0.lf); }catch(e){ ok = false; }
+    if(ok){ LIVE.set({...L0, ok:true}); $("#lock").classList.remove("cf"); unlockNow(); lockUI(); $("#lock").classList.remove("on"); return; }
+    LK_FAIL++; const box=$("#cfm"); box.classList.add("bad"); setTimeout(()=>box.classList.remove("bad"), 400);
+    if(LK_FAIL>=5){ unpairLive(); LK_FAIL=0; SNAP=loadSnapshot(); $("#lock").classList.remove("cf"); refreshAll(); lockUI(); toast("Too many wrong tries. The phone was disconnected."); return; }
+    $("#lockP").textContent = "These details do not match this mill. Check them and try again."; $("#cfPw").value = "";
+  };
+  $("#cfNo").onclick = () => { unpairLive(); SNAP=loadSnapshot(); $("#lock").classList.remove("cf","pw"); refreshAll(); lockUI(); if(!LOCK_ON) $("#lock").classList.remove("on"); };
+}
 function lockUI(){
+  const L0 = LIVE.get();
+  if(L0 && L0.lf && !L0.ok){ confirmUI(L0); return; }
+  $("#lock").classList.remove("cf");
+  const pwMode = !!(L0 && L0.lk);
+  $("#lock").classList.toggle("pw", pwMode);
+  if(pwMode){
+    $("#lockT").textContent = t("lockT"); $("#lockP").textContent = "Enter your Admin password";
+    const fp = $("#lpwFp"); fp.classList.toggle("on", BIO_ON()); fp.onclick = bioUnlock;
+    const go = async () => {
+      const box = $("#lpw"), now = Date.now();
+      if(now < LK_WAIT){ $("#lockP").textContent = "Too many tries. Wait "+Math.ceil((LK_WAIT-now)/1000)+" seconds."; return; }
+      let ok = false; try{ ok = await checkLockPw($("#lpwIn").value, L0.lk); }catch(e){ ok = false; }
+      if(ok){ unlockNow(); return; }
+      LK_FAIL++; box.classList.add("bad"); setTimeout(()=>box.classList.remove("bad"), 400);
+      if(LK_FAIL>=5){ LK_WAIT = Date.now()+30000; LK_FAIL = 0; $("#lockP").textContent = "Too many tries. Wait 30 seconds."; } else $("#lockP").textContent = "Wrong password";
+      $("#lpwIn").value = "";
+    };
+    $("#lpwGo").onclick = go; $("#lpwIn").onkeydown = e => { if(e.key==="Enter") go(); };
+    if(BIO_ON() && $("#lock").classList.contains("on")) setTimeout(bioUnlock, 350);
+    return;
+  }
   $("#lockT").textContent = t("lockT"); $("#lockP").textContent = t("lockP");
   const keys = ["1","2","3","4","5","6","7","8","9","","0","⌫"];
   $("#pad").innerHTML = keys.map(k=>k===""?'<button class="blank" tabindex="-1"></button>':`<button data-k="${k}">${k}</button>`).join("");
@@ -1953,10 +2030,14 @@ async function pairLive(text){
   let p; try{ p = JSON.parse(text.trim()); }catch(e){ throw new Error("This is not a pairing code"); }
   if(!p.tok || !p.key || !p.mill || !p.web || !p.web.apiKey) throw new Error("This pairing code is incomplete");
   const s = await liveSignIn(p);
-  LIVE.set({web:p.web, mill:p.mill, key:p.key, dev:p.dev, role:p.role||"admin", ...s});
+  LIVE.set({web:p.web, mill:p.mill, key:p.key, dev:p.dev, role:p.role||"admin", lk:(p.lk&&p.lk.s&&p.lk.h&&p.lk.i)?p.lk:null, lf:(p.lf&&p.lf.s&&p.lf.h&&p.lf.i&&Array.isArray(p.lf.need))?p.lf:null, ok:!(p.lf), ...s});
   await fetchLive();
 }
-function unpairLive(){ LIVE.set(null); try{ localStorage.removeItem("mp_snap"); }catch(e){} }
+function unpairLive(){ store.set("bio","0"); LIVE.set(null); try{ localStorage.removeItem("mp_snap"); }catch(e){} }
+function bioRow(){
+  const L = LIVE.get(); if(!BIO_OK || !(L && L.lk)) return "";
+  return `<div class="sec">Fingerprint</div><div class="rows"><div class="opt"><span class="oi tc t-p">${ICON.lock}</span><p><b>Open with fingerprint</b><small>Use the password once, then the phone's fingerprint opens MillPro. The password always works too.</small></p><button class="switch ${BIO_ON()?"on":""}" id="swBio" aria-label="Open with fingerprint"></button></div></div>`;
+}
 function liveHTML(){
   const L = LIVE.get();
   return `<div class="sec">Mill data</div><div class="panel">
@@ -1964,16 +2045,27 @@ function liveHTML(){
     ${L ? `<div class="vrow"><span>Last copy</span><b>${ago(SNAP.savedAt)}</b></div>
     <p class="note">Home, Accounts, Reports (7 days) and Reminders use your real figures. Full reports, statements and bills still show sample data and are switched off until they are connected.</p>
     <div style="display:flex;gap:8px"><button class="btn" id="lvSync" style="flex:1">Update now</button><button class="btn alt" id="lvOff" style="flex:1">Disconnect</button></div>`
-    : `<p class="note">On the PC open MillPro, choose Phone link, press Add phone and copy the code. Paste it here.</p>
+    : `<p class="note">On the PC open MillPro, choose Settings, Phone link, Add a phone. Then scan the QR code on the PC screen, or paste the code.</p>
+    <button class="btn" id="lvScan" style="width:100%;margin-bottom:8px">Scan QR code</button>
     <textarea id="lvTxt" rows="3" placeholder="Paste the code from the PC" style="width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px;font:12px monospace"></textarea>
-    <button class="btn" id="lvGo" style="width:100%;margin-top:8px">Connect</button>`}
+    <button class="btn alt" id="lvGo" style="width:100%;margin-top:8px">Connect with pasted code</button>`}
     <p class="note" id="lvMsg"></p></div>`;
 }
 function bindLive(){
   const msg = t_ => { const m=$("#lvMsg"); if(m) m.textContent=t_; };
   const done = () => { SNAP = loadSnapshot(); refreshAll(); };
+  const sb=$("#swBio"); if(sb) sb.onclick = async () => {
+    if(BIO_ON()){ store.set("bio","0"); renderSet(); return; }
+    try{ const r = await BIO().authenticate({title:"MillPro", subtitle:"Touch the sensor to turn this on"}); if(r && r.ok){ store.set("bio","1"); toast("Fingerprint is on"); } else toast("Fingerprint was not confirmed"); }catch(e){ toast("Fingerprint is not available"); }
+    renderSet(); lockUI(); };
+  const sc=$("#lvScan"); if(sc) sc.onclick = async () => {
+    const SB = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.ScanBridge;
+    if(!SB){ msg("Scanning works in the phone app. Here, paste the code instead."); return; }
+    sc.disabled = true; msg("Point the camera at the QR code on the PC…");
+    try{ const r = await SB.scan(); msg("Connecting…"); await pairLive(r.text); done(); lockUI(); toast("Connected"); }
+    catch(e){ const m = String((e && e.message) || e); msg(/cancel/i.test(m) ? "" : m); sc.disabled = false; } };
   const go=$("#lvGo"); if(go) go.onclick = async () => { go.disabled=true; msg("Connecting…");
-    try{ await pairLive($("#lvTxt").value); done(); toast("Connected"); }catch(e){ msg(String(e.message||e)); go.disabled=false; } };
+    try{ await pairLive($("#lvTxt").value); done(); lockUI(); toast("Connected"); }catch(e){ msg(String(e.message||e)); go.disabled=false; } };
   const sy=$("#lvSync"); if(sy) sy.onclick = async () => { sy.disabled=true; msg("Updating…");
     try{ await fetchLive(); done(); toast("Updated"); }catch(e){ msg(String(e.message||e)+(navigator.onLine===false?" (no internet)":"")); sy.disabled=false; } };
   const of=$("#lvOff"); if(of) of.onclick = () => { if(confirm("Disconnect this phone from the mill data?")){ unpairLive(); done(); toast("Disconnected"); } };
@@ -1985,6 +2077,7 @@ THEME = store.get("theme","auto"); ACCENT = store.get("accent","green"); SPEAK =
 $("#orb").innerHTML = ICON.mic; $("#micBtn").innerHTML = ICON.mic; document.querySelector(".round.send").innerHTML = ICON.send;
 applyTheme(); loadFleet(); buildTrips(); applyLang(); lockUI(); bindSearch();
 if(LOCK_ON) $("#lock").classList.add("on");
+bioInit().then(()=>{ try{ lockUI(); }catch(e){} });
 scheduleReminders(); pushWidgets();
 setTimeout(()=>$("#splash").classList.add("gone"), 1000);
 /* Android back button: close what is open, else go to Home, and on Home press twice to close the app */
@@ -2346,7 +2439,7 @@ function recHTML(){
   const msg=a=>"Assalam o Alaikum. Your balance with "+SNAP.mill+" is Rs "+fmt(a.bal)+" ("+a.days+" days). Please arrange the payment. Thank you.";
   const wa=a=>{ const dg=(a.ph||"").replace(/\D/g,""), intl=dg.startsWith("0")?"92"+dg.slice(1):dg; return "https://wa.me/"+intl+"?text="+encodeURIComponent(msg(a)); };
   return `<div class="pair"><div class="tile"><small>To recover</small><strong>${rsN(tot)}</strong><em>${c.length} parties</em></div><div class="tile"><small>Over 30 days</small><strong class="neg">${rsN(od)}</strong><em>${Math.round(od/(tot||1)*100)}% of total</em></div></div>
-  ${G.map(([l,L,col])=>L.length?`<div class="sec" style="color:${col}">${l} · ${rsN(L.reduce((s,a)=>s+a.bal,0))}</div><div class="rows">${L.map(a=>`<div class="rec"><button class="acc" data-n="${a.n}" style="border:0"><div class="av">${initials(a.n)}</div><div class="nm"><b>${a.n}</b><small style="color:var(--mut)">${a.days} days</small></div><div class="amt"><b class="pos">${rsN(a.bal)}</b></div></button><div class="rb"><a class="btn alt" href="tel:${a.ph}">${ICON.phone}Call</a><a class="btn alt" target="_blank" rel="noopener" href="${wa(a)}">${ICON.chat}Remind</a></div></div>`).join("")}</div>`:"").join("")}`;
+  ${G.map(([l,L,col])=>L.length?`<div class="sec" style="color:${col}">${l} · ${rsN(L.reduce((s,a)=>s+a.bal,0))}</div><div class="rows">${L.map(a=>`<div class="rec"><button class="acc" data-n="${a.n}" style="border:0"><div class="av">${initials(a.n)}</div><div class="nm"><b>${a.n}</b><small style="color:var(--mut)">${a.days} days</small></div><div class="amt"><b class="pos">${rsN(a.bal)}</b></div></button><div class="rb"><a class="btn alt" href="tel:${a.ph}">${ICON.phone}Call</a><a class="btn alt" target="_blank" rel="noopener" href="${wa(a)}">${ICON.chat}Remind</a>${dirBtn(a)}</div></div>`).join("")}</div>`:"").join("")}`;
 }
 
 

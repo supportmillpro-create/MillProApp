@@ -1,7 +1,7 @@
 # Adds the notification permissions and the two home-screen widgets to the Android manifest.
 p = "android/app/src/main/AndroidManifest.xml"
 m = open(p, encoding="utf-8").read()
-perms = ["POST_NOTIFICATIONS", "SCHEDULE_EXACT_ALARM", "RECEIVE_BOOT_COMPLETED"]
+perms = ["POST_NOTIFICATIONS", "SCHEDULE_EXACT_ALARM", "RECEIVE_BOOT_COMPLETED", "USE_BIOMETRIC"]
 add = "".join('    <uses-permission android:name="android.permission.%s" />\n' % x for x in perms if x not in m)
 recv = """        <receiver android:name=".SummaryWidget" android:exported="true" android:label="MillPro - Sales">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
@@ -41,6 +41,8 @@ gen += """        <receiver android:name=".ClockWidgets$Analog" android:exported
 """
 if "SummaryWidget" not in m:
     m = m.replace("</application>", recv + gen + "    </application>")
+if "com.google.mlkit.vision.DEPENDENCIES" not in m:        # the Google QR scanner module is fetched in advance
+    m = m.replace("</application>", '        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="barcode_ui" />\n    </application>')
 m = m.replace("</manifest>", add + "</manifest>")
 open(p, "w", encoding="utf-8").write(m)
 print(m)
