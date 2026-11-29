@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="14dp" android:background="@drawable/widget_bg" android:gravity="center_vertical">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Today's sale" android:textColor="@color/w_mut" android:textSize="11sp"/>
+    <TextView android:id="@+id/w_sale" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="@color/w_text" android:textSize="20sp" android:textStyle="bold" android:maxLines="1"/>
+    <TextView android:id="@+id/w_delta" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:paddingLeft="8dp" android:paddingRight="8dp" android:paddingTop="2dp" android:paddingBottom="2dp"
+        android:background="@drawable/pill_green" android:textColor="@color/w_green" android:textSize="10sp" android:textStyle="bold" android:maxLines="1"/>
+    <ImageView android:id="@+id/w_chart" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="8dp" android:scaleType="fitCenter"/>
+</LinearLayout>

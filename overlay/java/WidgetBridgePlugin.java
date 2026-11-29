@@ -12,7 +12,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "WidgetBridge")
 public class WidgetBridgePlugin extends Plugin {
     static final String PREFS = "millpro_widget";
-    static final String[] KEYS = {"sale","delta","recv","pay","cash","stock","updated","r1","r2","r3"};
+    static final String[] KEYS = {"sale","delta","up","bars","recv","pay","cash","stock","updated","r1","r2","r3","r1w","r2w","r3w","rcount","wj"};
 
     @PluginMethod
     public void update(PluginCall call) {
@@ -22,6 +22,10 @@ public class WidgetBridgePlugin extends Plugin {
         ed.apply();
         SummaryWidget.refreshAll(c);
         RemindersWidget.refreshAll(c);
+        MoneyWidget.refreshAll(c);
+        TodayWidget.refreshAll(c);
+        GenWidget.refreshAll(c);
+        ClockWidgets.refreshAll(c);
         call.resolve(new JSObject());
     }
 }
