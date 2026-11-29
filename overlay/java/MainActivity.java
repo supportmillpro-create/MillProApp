@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(NoteBridgePlugin.class);
         registerPlugin(BiometricBridgePlugin.class);
         registerPlugin(ScanBridgePlugin.class);
+        registerPlugin(TrackBridgePlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
