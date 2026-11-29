@@ -1,7 +1,7 @@
 # Adds the notification permissions and the two home-screen widgets to the Android manifest.
 p = "android/app/src/main/AndroidManifest.xml"
 m = open(p, encoding="utf-8").read()
-perms = ["POST_NOTIFICATIONS", "SCHEDULE_EXACT_ALARM", "RECEIVE_BOOT_COMPLETED", "USE_BIOMETRIC"]
+perms = ["POST_NOTIFICATIONS", "SCHEDULE_EXACT_ALARM", "RECEIVE_BOOT_COMPLETED", "USE_BIOMETRIC", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_LOCATION", "WAKE_LOCK"]
 add = "".join('    <uses-permission android:name="android.permission.%s" />\n' % x for x in perms if x not in m)
 recv = """        <receiver android:name=".SummaryWidget" android:exported="true" android:label="MillPro - Sales">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
@@ -41,6 +41,8 @@ gen += """        <receiver android:name=".ClockWidgets$Analog" android:exported
 """
 if "SummaryWidget" not in m:
     m = m.replace("</application>", recv + gen + "    </application>")
+if "TrackService" not in m:                                 # the driver's trip: a foreground service that keeps the position coming
+    m = m.replace("</application>", '        <service android:name=".TrackService" android:exported="false" android:foregroundServiceType="location" />\n    </application>')
 if "com.google.mlkit.vision.DEPENDENCIES" not in m:        # the Google QR scanner module is fetched in advance
     m = m.replace("</application>", '        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="barcode_ui" />\n    </application>')
 m = m.replace("</manifest>", add + "</manifest>")
