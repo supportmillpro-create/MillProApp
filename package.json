@@ -1,0 +1,16 @@
+{
+  "name": "millpro-mobile",
+  "version": "0.38.2",
+  "private": true,
+  "description": "MillPro Mobile - read-only questions and dashboard for the mill",
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/core": "^6.1.0",
+    "@capacitor-community/speech-recognition": "^6.0.0",
+    "@capacitor/local-notifications": "^6.1.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/share": "^6.0.0",
+    "@capacitor/filesystem": "^6.0.0"
+  }
+}
