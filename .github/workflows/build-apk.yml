@@ -20,8 +20,18 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Find the app folder
+        run: |
+          P=$(find . -name package.json -not -path "*/node_modules/*" | head -1)
+          if [ -z "$P" ]; then
+            echo "::error title=package.json is missing::The upload is incomplete: package.json was not found anywhere in the repository. Upload the whole folder again (package.json, capacitor.config.json, www, overlay, .github)."
+            echo "Files in the repository:"; ls -la; exit 1
+          fi
+          D=$(dirname "$P"); echo "App folder: $D"; echo "APPDIR=$D" >> "$GITHUB_ENV"
+
       - name: Install packages
         run: |
+          cd "$APPDIR"
           npm install
           if [ -f google-services.json ]; then
             echo "google-services.json found: push notifications are ON"
@@ -32,12 +42,14 @@ jobs:
 
       - name: Create the Android project
         run: |
+          cd "$APPDIR"
           npx cap add android
           npx cap sync android
           if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; fi
 
       - name: Add widgets, notifications and version
         run: |
+          cd "$APPDIR"
           set -e
           trap 'echo "::error title=Setup step failed::line $LINENO: $BASH_COMMAND"' ERR
           SRC=android/app/src/main
@@ -53,16 +65,18 @@ jobs:
 
       - name: Add the fingerprint and QR-scanner libraries
         run: |
+          cd "$APPDIR"
           python3 overlay/patch_gradle.py
 
       - name: Allow the microphone (voice questions)
         run: |
+          cd "$APPDIR"
           MANIFEST=android/app/src/main/AndroidManifest.xml
           grep -q RECORD_AUDIO "$MANIFEST" || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n</manifest>#' "$MANIFEST"
           grep -n "RECORD_AUDIO" "$MANIFEST"
 
       - name: Build the APK
-        working-directory: android
+        working-directory: ${{ env.APPDIR }}/android
         run: |
           chmod +x gradlew
           set -o pipefail
@@ -71,6 +85,7 @@ jobs:
       - name: Show the reason if the build failed
         if: failure()
         run: |
+          cd "${APPDIR:-.}"
           if [ -f build.log ]; then
             R=$(grep -E "error:|error: |What went wrong|Could not|FAILED|Execution failed" -A3 build.log | head -25 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
             echo "::error title=Why the build failed::$R"
@@ -82,4 +97,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MillPro-Mobile-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ env.APPDIR }}/android/app/build/outputs/apk/debug/app-debug.apk
