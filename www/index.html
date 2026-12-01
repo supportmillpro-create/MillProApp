@@ -131,6 +131,16 @@ main{flex:1;min-height:0;position:relative}
 .zv .zt{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:linear-gradient(#000c,#0000);color:#fff;z-index:2;font-size:14px;pointer-events:none}
 .zv .zt button{pointer-events:auto;background:#ffffff26;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700}
 .stprev{cursor:zoom-in}
+.alist{max-height:220px;overflow:auto;margin-top:6px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}.alist:empty{display:none}.alist button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 14px;font-size:14px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line)}.alist .dnote{padding:10px 14px}
+.sl{margin-top:12px !important;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 12px}
+.sl .sd{background:#E4EFE8;color:var(--ink);font-weight:800;font-size:13px;padding:9px 12px;display:flex;justify-content:space-between}
+.sl .sb{padding:9px 12px;border-top:1px solid var(--line)}
+.sl .sh{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:14px}
+.sl .sh span:first-child{min-width:0;overflow-wrap:anywhere}
+.sl .si{color:var(--mut);font-size:12px;margin:2px 0 5px;overflow-wrap:anywhere}
+.sl .it{display:grid;grid-template-columns:1fr auto auto auto;gap:2px 12px;font-size:13px;align-items:baseline}
+.sl .it i{font-style:normal;color:var(--mut);font-size:11px;font-weight:700}.sl .it b{font-weight:600}.sl .it .n{text-align:right;font-variant-numeric:tabular-nums}
+.sl .tt{display:flex;justify-content:flex-end;gap:14px;font-weight:800;font-size:13px;margin-top:5px;padding-top:4px;border-top:1px dashed var(--line)}
 .ledger{margin-top:14px;border-top:1px solid var(--line)}
 .ledger>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .ledger span{color:var(--mut);font-size:12.5px;display:block}
@@ -822,7 +832,7 @@ const d0 = n => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate
 const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function hash(s){ let h = 7; for(const c of s) h = (h*31 + c.charCodeAt(0)) >>> 0; return h; }
 
-const APP_VERSION = "0.38.14";
+const APP_VERSION = "0.38.15";
 function remDemo(){
   const at = (k,h,m)=>{ const d=new Date(); d.setDate(d.getDate()+k); d.setHours(h,m,0,0); return d.toISOString(); };
   return [ {id:1,text:"Collect cheque from Mushtaq Traders",at:at(-1,16,0),acc:"MUSHTAQ TRADERS"},
@@ -2582,10 +2592,11 @@ function chartSVG(c){
   const step=Math.ceil(n/10); c.labels.forEach((l,i)=>{ if(i%step===0) g+=`<text x="${pl+cw*(i+.5)}" y="${H-5}" font-size="8.5" text-anchor="middle" fill="var(--mut)">${l}</text>`; });
   return `<div class="cht"><svg viewBox="0 0 ${W} ${H}">${g}</svg><div class="lg">${c.series.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join("")}</div></div>`; }
 function tblHTML(b){
+  if(b.html) return b.html;
   const al=b.al||b.cols.map((c,i)=>(!i||/^(Party|Account|Item|Detail|Customer|Supplier|Employee|Name|Particulars|Address|Date|Status|Sheet|Bill|Vehicle|Result|Shopkeeper|Hour|Wheat|Order|Voucher|Head|Type|Packing|Group|Bag|Commodity|Work|Joined|Father|Mobile|City|CNIC|License|Since)/.test(c))?"l":"r");
   const cell=(v,i,r)=> b.pa&&i>0&&i<r.length-(b.cols.length>3?2:0)&&(v==="P"||v==="A")?`<td class="pa ${v}">${v}</td>`:`<td class="${al[i]||"r"}${b.cols[i]==="Date"?" nw":""}">${v==null?"":v}</td>`;
   return `<div class="dtw"><table class="dt${b.cols.length>=7?" wide":""}${b.cols.length>20?" xw":""}"><thead><tr>${b.cols.map((c,i)=>`<th class="${al[i]||"r"}">${c}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,ri)=>`<tr${b.bold&&b.bold.includes(ri)?' class="bd"':""}>${r.map((v,i)=>cell(v,i,r)).join("")}</tr>`).join("")||`<tr><td colspan="${b.cols.length}" class="c" style="color:var(--mut);padding:18px">Nothing in this period.</td></tr>`}</tbody>${b.tot?`<tfoot><tr>${b.tot.map((v,i)=>`<td class="${al[i]||"r"}${i===0?" nw":""}">${v}</td>`).join("")}</tr></tfoot>`:""}</table></div>`; }
-function docText(it,res){ let t="MillPro - "+SNAP.mill+"\n"+it.t+"\n"; (res.tiles||[]).forEach(x=>t+=x[0]+": "+x[1]+"\n"); (res.blocks||[]).forEach(b=>{ if(b.h) t+="\n"+b.h+"\n"; t+=b.cols.join(" | ")+"\n"+b.rows.map(r=>r.join(" | ").replace(/<[^>]+>/g,"")).join("\n")+"\n"+(b.tot?b.tot.join(" | ")+"\n":""); }); return t; }
+function docText(it,res){ let t="MillPro - "+SNAP.mill+"\n"+it.t+"\n"; (res.tiles||[]).forEach(x=>t+=x[0]+": "+x[1]+"\n"); (res.blocks||[]).forEach(b=>{ if(b.html){ t+="\n"+(b.text||"")+"\n"; return; } if(b.h) t+="\n"+b.h+"\n"; t+=b.cols.join(" | ")+"\n"+b.rows.map(r=>r.join(" | ").replace(/<[^>]+>/g,"")).join("\n")+"\n"+(b.tot?b.tot.join(" | ")+"\n":""); }); return t; }
 function billLines(v){
   if(v.lines) return v.lines;
   if(v.bags) return [["Wheat (100 kg Bori)",v.bags,v.rate,v.bags*v.rate]];
@@ -2631,8 +2642,29 @@ const rDays = (a,b) => { const out=[], z=new Date(b+"T00:00:00"); for(let d=new 
 const rShow = k => { const d=new Date(k+"T00:00:00"); return d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}); };
 const rOld = ctx => { const first=iso(d0(119)); return ctx.from && ctx.from<first ? "The phone keeps the last 120 days of daily figures, so days before "+rShow(first)+" show 0." : ""; };
 const rKeep = (src,ds) => ds.map(k=>+((src||{})[k]||0));
+
+/* Sale / Sale return report in the PC layout: DATE band, then every bill (number, name, driver, vehicle, GP#), its items, "Total :", the day total, and Cash / Credit / Total at the end */
+const rSaleDoc = (type, word) => ctx => {
+  const vs=rV([type],ctx.from,ctx.to).slice().sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[2]-b[2]), amt=v=>(v[9]&&v[9].length)?v[9].reduce((s,i)=>s+i[3],0):(+v[7]||0);
+  const days=[]; vs.forEach(v=>{ let g=days[days.length-1]; if(!g||g.d!==v[0]) days.push(g={d:v[0],v:[]}); g.v.push(v); });
+  const dm=d=>d.slice(8)+"-"+d.slice(5,7)+"-"+d.slice(0,4); let txt="";
+  const html=days.map(g=>{ let dayT=0; txt+="\nDATE: "+dm(g.d)+"\n";
+    const bills=g.v.map(v=>{ const a=amt(v); dayT+=a; const info=[(v[11]||"").trim()?"Driver: "+v[11].trim():"",(v[4]||"").trim()?"Vehicle: "+v[4].trim():"",(v[5]||"").trim()?"GP#: "+v[5].trim():""].filter(Boolean).join("   ");
+      txt+=v[2]+"/"+v[1]+"  "+(v[3]||"CASH")+(info?"  ("+info+")":"")+"\n"+(v[9]||[]).map(i=>"   "+i[0]+"  "+rN(i[2])+" x "+rN(i[1])+" = "+rN(i[3])).join("\n")+"\n   Total : "+rN(a)+"\n";
+      return `<div class="sb"><div class="sh"><span>${esc(v[2]+"/"+v[1])}  ${esc(v[3]||"CASH")}</span></div>${info?`<div class="si">${esc(info)}</div>`:""}
+        <div class="it"><i>Item Description</i><i class="n">Rate</i><i class="n">Qty</i><i class="n">Amount</i>${(v[9]||[]).map(i=>`<b>${esc(i[0])}</b><span class="n">${rN(i[2])}</span><span class="n">${rN(i[1])}</span><span class="n">${rN(i[3])}</span>`).join("")}</div>
+        <div class="tt"><span>Total :</span><span>${rN(a)}</span></div></div>`; }).join("");
+    txt+="Day Total : "+rN(dayT)+"\n";
+    return `<div class="sl"><div class="sd"><span>DATE: ${dm(g.d)}</span><span>${rN(dayT)}</span></div>${bills}</div>`; }).join("");
+  const cash=vs.filter(v=>v[8]).reduce((s,v)=>s+amt(v),0), cr=vs.filter(v=>!v[8]).reduce((s,v)=>s+amt(v),0), W=word.toUpperCase().slice(0,1)+word.toLowerCase().slice(1);
+  txt+="\nCash "+W+" Total : "+rN(cash)+"\nCr "+W+" Total : "+rN(cr)+"\nTotal "+W+" : "+rN(cash+cr)+"\n";
+  return {blocks:[
+    {html: vs.length?html:`<div class="dnote">No ${word.toLowerCase()} bills in these days.</div>`, text:txt},
+    {cols:["Total","Amount"],rows:[["Cash "+W+" Total :",rN(cash)],["Cr "+W+" Total :",rN(cr)]],tot:["Total "+W+" :",rN(cash+cr)],al:["l","r"]},
+    ...(vs.length?[rItemBlock(vs,"ITEM WISE "+word.toUpperCase()+"   (Rate = average rate)")]:[])],
+    note:rOld(ctx)}; };
 const REALDOC = {
-  srep:{ ctl:"range", gen:ctx=>{ const ds=rDays(ctx.from,ctx.to), s=rKeep(SNAP.sales,ds), r=rKeep(SNAP.sret,ds), sum=a=>a.reduce((x,y)=>x+y,0);
+  srep:{ ctl:"range", gen:ctx=>{ if((SNAP.vch||[]).length) return rSaleDoc("SV","Sale")(ctx); const ds=rDays(ctx.from,ctx.to), s=rKeep(SNAP.sales,ds), r=rKeep(SNAP.sret,ds), sum=a=>a.reduce((x,y)=>x+y,0);
     const rows=ds.map((k,i)=>[rShow(k),rN(s[i]),rN(r[i]),rN(s[i]-r[i])]).reverse();
     return {tiles:[["Sale","Rs "+rN(sum(s))],["Sale return","Rs "+rN(sum(r))],["Net sale","Rs "+rN(sum(s)-sum(r))]],
       chart:ds.length>1&&ds.length<=62?{labels:ds.map(k=>+k.slice(8)),series:[{n:"Sale",c:"var(--blue)",v:s}]}:null,
@@ -2707,7 +2739,7 @@ Object.assign(REALDOC, {
   pr:{ctl:"range",gen:rVL(["PR"],"Purchase return vouchers")}, cr:{ctl:"range",gen:rVL(["CR"],"Cash received vouchers")}, cp:{ctl:"range",gen:rVL(["CP"],"Cash payment vouchers")},
   jv:{ctl:"range",gen:rVL(["JV"],"Adjustment vouchers")}, wp:{ctl:"range",gen:rVL(["WP"],"Wheat purchase vouchers")}, wr:{ctl:"range",gen:rVL(["WR"],"Wheat return vouchers")},
   plv:{ctl:"range",gen:rVL(["PL"],"P&L vouchers")}, vl:{ctl:"range",gen:rVL(null,"Vouchers")},
-  srr:{ctl:"range",gen:ctx=>{ const vs=rV(["SR"],ctx.from,ctx.to), d=rVL(["SR"],"Returns")(ctx); d.blocks.push(rItemBlock(vs,"By item")); return d; }},
+  srr:{ctl:"range",gen:ctx=>{ if((SNAP.vch||[]).length) return rSaleDoc("SR","Return")(ctx); const vs=rV(["SR"],ctx.from,ctx.to), d=rVL(["SR"],"Returns")(ctx); d.blocks.push(rItemBlock(vs,"By item")); return d; }},
   wpr:{ctl:"range",gen:ctx=>{ const vs=rV(["WP"],ctx.from,ctx.to), d=rVL(["WP"],"Wheat purchases")(ctx); d.blocks.push(rItemBlock(vs,"By item")); return d; }},
   ps:{ctl:"range",gen:ctx=>{ const vs=rV(["PV","WP"],ctx.from,ctx.to), bp={}; vs.forEach(v=>bp[v[3]||"-"]=(bp[v[3]||"-"]||0)+v[7]); const sp=Object.entries(bp).sort((a,b)=>b[1]-a[1]);
     return {tiles:[["Purchase","Rs "+rN(rSum(vs,7))],["Vouchers",String(vs.length)]], blocks:[rItemBlock(vs,"By item"),{h:"By supplier",cols:["Supplier","Amount"],rows:sp.map(x=>[x[0],rN(x[1])]),tot:["Total",rN(rSum(vs,7))],al:["l","r"]}], note:rOld(ctx)}; }},
@@ -2727,7 +2759,7 @@ Object.assign(REALDOC, {
   stk:{ctl:"none",gen:()=>({tiles:[["Closing stock","Rs "+rN(rStockTotal())]], blocks:[rStockBlock()], note:"Quantity x last sale rate, as on the last update."})},
   pnl:{ctl:"range",gen:rPnl}, bs:{ctl:"none",gen:rBS},
   fav:{ctl:"none",gen:()=>{ const pin=PINS||[]; const a=(SNAP.accounts||[]).filter(x=>pin.includes(x.n)); return {blocks:[{cols:["Account","Balance"],rows:a.map(x=>[x.n,(x.bal<0?"- ":"")+rN(Math.abs(x.bal))]),al:["l","r"]}], note:a.length?"":"No favourite accounts yet. Pin an account from its page."}; }},
-  st1:{ctl:"acct",gen:ctx=>{ const a=(SNAP.accounts||[]).find(x=>x.n===ctx.acct); if(!a) return {blocks:[],note:"No account."}; const tx=txnsOf(a); let bal=a._open||0; const F=new Date(ctx.from+"T00:00:00"), T=new Date(ctx.to+"T23:59:59");
+  st1:{ctl:"acct",gen:ctx=>{ const a=(SNAP.accounts||[]).find(x=>x.n===ctx.acct); if(!a) return {blocks:[],note:"Type the account name above and tap it to see its statement."}; const tx=txnsOf(a); let bal=a._open||0; const F=new Date(ctx.from+"T00:00:00"), T=new Date(ctx.to+"T23:59:59");
     tx.filter(x=>x.d<F).forEach(x=>bal+=x.dr-x.cr); const op=bal, rows=[["",rShow(ctx.from),"Opening balance","","",(bal<0?"- ":"")+rN(Math.abs(bal))]]; let dr=0,cr=0;
     tx.filter(x=>x.d>=F&&x.d<=T).forEach(x=>{ bal+=x.dr-x.cr; dr+=x.dr; cr+=x.cr; rows.push([x.vno,rShow(iso(x.d)),(x.rem||"").slice(0,30),x.dr?rN(x.dr):"",x.cr?rN(x.cr):"",(bal<0?"- ":"")+rN(Math.abs(bal))]); });
     return {tiles:[["Account",a.n],["Closing","Rs "+(bal<0?"- ":"")+rN(Math.abs(bal))]], blocks:[{cols:["Voucher","Date","Detail","Debit","Credit","Balance"],rows,tot:["Total","","",rN(dr),rN(cr),""],al:["l","l","l","r","r","r"]}]}; }},
@@ -2875,7 +2907,7 @@ Object.assign(REALDOC, {
     return {pre,tiles:[["Office bills",String(r.office)],["Guard scans",String(r.phone)],["Problems",String(r.bad)],["Warnings",String(r.warn)]],blocks:[{cols:["Result","Bill","Vehicle","Detail"],rows:r.rows,al:["l","l","l","l"]}],note:"Compared for "+rShow(day)+"."}; }}
 });
 const realDoc = id => LIVEMODE() ? REALDOC[id] : null;
-function openDoc(id){ syncSheets(); const it=LIBMAP[id]; if(!it) return; if(LIVEMODE() && !REALDOC[id]){ toast("This report is not connected to your real data yet"); return; } DOC={id,from:LIVEMODE()?iso(d0(0)).slice(0,8)+"01":iso(d0(6)),to:iso(d0(0)),day:iso(d0(0)),month:iso(d0(0)).slice(0,7),acct:((SNAP.accounts||[])[0]||{n:LD.parties[0]}).n}; renderDoc(); $("#p-doc").classList.add("on"); }
+function openDoc(id){ syncSheets(); const it=LIBMAP[id]; if(!it) return; if(LIVEMODE() && !REALDOC[id]){ toast("This report is not connected to your real data yet"); return; } DOC={id,from:LIVEMODE()?iso(d0(0)).slice(0,8)+"01":iso(d0(6)),to:iso(d0(0)),day:iso(d0(0)),month:iso(d0(0)).slice(0,7),acct:LIVEMODE()?"":((SNAP.accounts||[])[0]||{n:LD.parties[0]}).n}; renderDoc(); $("#p-doc").classList.add("on"); }
 function closeDoc(){ $("#p-doc").classList.remove("on"); }
 function renderDoc(){
   const it=LIBMAP[DOC.id], rr=realDoc(DOC.id), ctl=rr?rr.ctl:it.ctl, res=(rr?rr.gen:it.gen)(DOC), td=iso(d0(0));
@@ -2883,7 +2915,7 @@ function renderDoc(){
     : ctl==="day"?`<div class="dctl"><label>Date<button type="button" class="dpick" id="dcD">${dtxt(DOC.day)}</button></label></div>`
     : ctl==="asof"?`<div class="dctl"><label>As of<button type="button" class="dpick" id="dcD">${dtxt(DOC.day)}</button></label></div>`
     : ctl==="month"?`<div class="dctl"><label>Month<button type="button" class="dpick" id="dcM">${MONN[+DOC.month.slice(5)-1]} ${DOC.month.slice(0,4)}</button></label></div>`
-    : ctl==="acct"?`<div class="dctl"><label>Account<select id="dcA">${((SNAP.accounts||[]).map(a=>a.n)).map(n=>`<option ${n===DOC.acct?"selected":""}>${n}</option>`).join("")}</select></label></div><div class="dctl"><label>From<button type="button" class="dpick" id="dcF">${dtxt(DOC.from)}</button></label><label>To<button type="button" class="dpick" id="dcT">${dtxt(DOC.to)}</button></label></div>`:"";
+    : ctl==="acct"?`<div class="dctl" style="display:block;flex:0 0 100%;width:100%"><label>Account<input id="dcA" type="search" autocomplete="off" autocapitalize="characters" placeholder="Type the account name" value="${esc(DOC.acct||"").replace(/"/g,"&quot;")}"></label><div id="dcAL" class="alist"></div></div><div class="dctl"><label>From<button type="button" class="dpick" id="dcF">${dtxt(DOC.from)}</button></label><label>To<button type="button" class="dpick" id="dcT">${dtxt(DOC.to)}</button></label></div>`:"";
   const tiles=(res.tiles||[]).length?`<div class="pair">${res.tiles.map(([l,v])=>`<div class="tile"><small>${l}</small><strong>${v}</strong></div>`).join("")}</div>`:"";
   $("#p-doc").innerHTML=`<div class="subbar"><button class="bk" id="dcBack" aria-label="Back">${ICON.back}</button><span class="tc t-${(LIB.find(z=>z.items.includes(it))||{}).c||"b"} dic">${itIc(it.id)}</span><h2 style="font-size:18px">${it.t}</h2><button class="tiny" id="dcShare" aria-label="Share">${ICON.share}</button></div>
   <div class="subbody">${ctlHTML}${res.pre||""}${tiles}${res.chart?chartSVG(res.chart):""}${(res.blocks||[]).map(b=>(b.h?`<div class="dh">${b.h}</div>`:"")+tblHTML(b)).join("")}${res.note?`<div class="dnote">${res.note}</div>`:""}${LIVEMODE()?"":`<div class="dnote">Demo figures. The real figures will come from the PC through the server.</div>`}
@@ -2894,7 +2926,13 @@ function renderDoc(){
   const dd=$("#dcD"); if(dd) dd.onclick=()=>pickDate(DOC.day,v=>{ DOC.day=v; keep(); });
   const mm=$("#dcM"); if(mm) mm.onclick=()=>pickMonth(DOC.month,v=>{ DOC.month=v; keep(); });
   const gg=$("#grGo"); if(gg) gg.onclick=()=>{ DOC.gtxt=$("#grTxt").value; keep(); };
-  const aa=$("#dcA"); if(aa) aa.onchange=()=>{ DOC.acct=aa.value; keep(); }; }
+  const aa=$("#dcA"); if(aa){ const L=$("#dcAL"), pick=n=>{ DOC.acct=n; keep(); };
+    const show=()=>{ const q=aa.value.trim().toLowerCase(); if(!q||q===(DOC.acct||"").toLowerCase()){ L.innerHTML=""; return; }
+      const m=(SNAP.accounts||[]).filter(a=>a.n.toLowerCase().includes(q)||(translit(q).length>=2&&a.n.toLowerCase().includes(translit(q).toLowerCase()))).slice(0,30);
+      L.innerHTML=m.length?m.map(a=>`<button type="button" data-n="${esc(a.n).replace(/"/g,"&quot;")}">${esc(a.n)}</button>`).join(""):`<div class="dnote">No account with this name.</div>`; };
+    aa.oninput=show; aa.onfocus=()=>{ if(DOC.acct&&aa.value===DOC.acct) aa.select(); };
+    L.onclick=e=>{ const b=e.target.closest("button"); if(b) pick(b.dataset.n); };
+    aa.onkeydown=e=>{ if(e.key==="Enter"){ const b=L.querySelector("button"); if(b) pick(b.dataset.n); } }; } }
 
 /* ====================================================================== v0.16  Reports home + Party file + Recovery */
 const cashOf = x => Math.round(x*0.72/1000)*1000;
