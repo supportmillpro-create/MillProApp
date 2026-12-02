@@ -768,6 +768,7 @@ body.drvmap #drvBackBtn{display:block}body.drvmap nav,body.drvmap #orb,body.drvm
 <div class="bar">
   <div class="who"><h1 id="mill">—</h1><small id="sub"></small></div>
   <button class="ibtn" id="sbtn" aria-label="Search"></button>
+  <button class="ibtn" id="obtn" aria-label="Orders"></button>
   <button class="ibtn" id="rbtn" aria-label="Reminders"></button>
   <div class="sync" id="sync" style="display:none"><i></i><span id="syncT">—</span></div>
 </div>
@@ -832,7 +833,7 @@ const d0 = n => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate
 const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function hash(s){ let h = 7; for(const c of s) h = (h*31 + c.charCodeAt(0)) >>> 0; return h; }
 
-const APP_VERSION = "0.38.15";
+const APP_VERSION = "0.38.20";
 function remDemo(){
   const at = (k,h,m)=>{ const d=new Date(); d.setDate(d.getDate()+k); d.setHours(h,m,0,0); return d.toISOString(); };
   return [ {id:1,text:"Collect cheque from Mushtaq Traders",at:at(-1,16,0),acc:"MUSHTAQ TRADERS"},
@@ -879,7 +880,7 @@ function makeDemo(){
 let SNAP = null;
 const LIVEMODE = () => !!(SNAP && SNAP.real === true);
 function cachedReal(){ try{ const o = JSON.parse(localStorage.getItem("mp_snap")||"null"); if(!o || !o.sales) return null;
-  o.real = true; o.accounts = (o.accounts||[]).map(a=>({led:[], days:0, ph:"", ...a})); o.reminders = o.reminders||[]; o.wheat = o.wheat||{bags:0,kg:0};
+  o.real = true; o.accounts = (o.accounts||[]).map(a=>({led:[], days:0, ph:"", ...a})); o.reminders = o.reminders||[]; o.orders = o.orders||[]; o.wheat = o.wheat||{bags:0,kg:0};
   ["sret","pret","wpur","crec","cpaid","purch"].forEach(k=>{ o[k]=o[k]||{}; }); return o; }catch(e){ return null; } }
 const loadSnapshot = () => cachedReal() || makeDemo();
 
@@ -966,7 +967,7 @@ const ICON = {
 ICON.lock = sv('<rect class="f" x="5" y="10.500" width="14" height="10" rx="2.500"/><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>');
 ICON.star = sv('<path class="f" d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.800L12 16.800l-5.200 2.800 1-5.800-4.300-4.100 5.900-.8z"/><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.800L12 16.800l-5.200 2.800 1-5.800-4.300-4.100 5.900-.8z"/>');
 ICON.chev = sv('<path d="M6 14l6-6 6 6" stroke-width="2.4"/>');
-ICON.fleet = ICON.map; ICON.rem = ICON.bell; ICON.ask = ICON.chat; ICON.bag = ICON.wheat;
+ICON.fleet = ICON.map; ICON.rem = ICON.bell; ICON.ask = ICON.chat; ICON.bag = ICON.wheat; ICON.ord = sv('<path d="M12 3 20 7.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500 12 12l8-4.500M12 12v9"/><path d="M8 5.200l8 4.600"/>');
 
 const shN = n => { const a=Math.abs(n), sg=n<0?"−":""; return sg+(a>=1e6 ? (a/1e6).toFixed(2)+"M" : a>=1e3 ? Math.round(a/1e3)+"K" : String(Math.round(a))); };
 const greetAt = h => h>=5&&h<12?"Good morning":h>=12&&h<17?"Good afternoon":h>=17&&h<21?"Good evening":"Good night";
@@ -1138,7 +1139,8 @@ function searchPick(k,v){
 function bindSearch(){
   $("#sbtn").innerHTML = ICON.search; $("#sback").innerHTML = ICON.back;
   $("#srep").innerHTML = ICON.trend+"Reports"; $("#srep").onclick = () => { closeSearch(); openReport(); };
-  $("#rbtn").onclick = () => go("rem");
+  $("#rbtn").onclick = () => { REMTAB="rem"; go("rem"); };
+  $("#obtn").onclick = () => { REMTAB="ord"; go("rem"); };
   $("#sbtn").onclick = openSearch; $("#sback").onclick = closeSearch;
   $("#sq").oninput = e => renderSearch(e.target.value);
   $("#sclr").onclick = () => { $("#sq").value=""; renderSearch(""); $("#sq").focus(); };
@@ -1215,8 +1217,34 @@ function remHTML(){
     ${grp("Overdue",over,"over")}${grp("Today",tod)}${grp("Tomorrow",tom)}${grp("Later",later)}
     ${all.length?"":`<div class="empty">No reminders. Add them in MillPro on the PC.</div>`}`;
 }
+let REMTAB = "rem";
+const ordDue = o => o.at && !o.done && new Date(o.at) < Date.now();
+function ordRow(o){
+  const its = (o.items||[]).map(i=>`${esc(i[0])} × ${fmt(i[1])}`).join(", ");
+  const tot = (o.items||[]).reduce((a,i)=>a+(i[1]*i[2]||0),0);
+  return `<div class="rem ${ordDue(o)?"over":""}"><div class="rb">${ICON.ord}</div><div class="rt"><b dir="auto">${o.code} · ${esc(o.party)}</b>
+    <small dir="auto">${its||"—"}${o.rem?" · "+esc(o.rem):""}</small>
+    <small>${o.at?when(o.at)+" · <em>"+rel(o.at)+"</em>":"No delivery time · ordered "+o.date}${tot?" · Rs "+fmt(tot):""}</small>
+    <button class="lnk" data-n="${esc(o.party)}">${esc(o.party)}</button></div></div>`;
+}
+function ordHTML(){
+  const all = [...(SNAP.orders||[])].sort((a,b)=>(a.at||"9").localeCompare(b.at||"9")), due = all.filter(ordDue), rest = all.filter(o=>!ordDue(o));
+  return `<div class="sec" style="margin-top:12px">Orders<span>pending, from MillPro on the PC</span></div>
+    <div class="stat3"><div class="o"><small>Due now</small><strong>${due.length}</strong></div><div><small>Pending</small><strong>${all.length}</strong></div><div><small>With time</small><strong>${all.filter(o=>o.at).length}</strong></div></div>
+    ${due.length?`<div class="rgroup over">Due<b>${due.length}</b></div><div class="rows">${due.map(ordRow).join("")}</div>`:""}
+    ${rest.length?`<div class="rgroup">Coming<b>${rest.length}</b></div><div class="rows">${rest.map(ordRow).join("")}</div>`:""}
+    ${all.length?"":`<div class="empty">No pending orders. Add them in MillPro on the PC.</div>`}`;
+}
 function renderRem(){
-  $("#p-rem").innerHTML = remHTML();
+  const tabs = `<div class="seg" style="margin:14px 0 0"><button data-rt="rem" class="${REMTAB==="rem"?"on":""}">Reminders (${SNAP.reminders.length})</button><button data-rt="ord" class="${REMTAB==="ord"?"on":""}">Orders (${(SNAP.orders||[]).length})</button></div>`;
+  if(REMTAB==="ord"){
+    $("#p-rem").innerHTML = tabs + ordHTML();
+    $("#p-rem").querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{ REMTAB=b.dataset.rt; renderRem(); });
+    $("#p-rem").querySelectorAll(".lnk").forEach(b=>b.onclick=()=>openAcc(b.dataset.n));
+    return;
+  }
+  $("#p-rem").innerHTML = tabs + remHTML();
+  $("#p-rem").querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{ REMTAB=b.dataset.rt; renderRem(); });
   $("#p-rem").querySelectorAll(".lnk").forEach(b=>b.onclick=()=>openAcc(b.dataset.n));
   $("#remTest").onclick = testNotify;
 }
@@ -1256,13 +1284,13 @@ async function noteSetup(ln){
     if(x.type==="alert"){ if(a!=="ok") go("fleet"); return; }
     if(a==="done"){ const d=DONE_IDS(); if(x.rid!==undefined && !d.includes(x.rid)){ d.push(x.rid); store.set("done",JSON.stringify(d.slice(-200))); } try{ await ln.cancel({notifications:[{id:n.id}]}); }catch(e){} toast("Reminder done"); return; }
     if(a==="snooze"){ const r = {id:x.rid, text:x.text||n.title, at:x.at||new Date().toISOString(), acc:x.acc}; try{ await ln.schedule({notifications:[mkNote(800000+(+x.rid||0), r, Date.now()+10*60000, 0)]}); }catch(e){} }
-    else { go("rem"); }
+    else { REMTAB = (+x.rid>=500000)?"ord":"rem"; go("rem"); }
   }); }catch(e){}
 }
 async function scheduleReminders(){
   if(!NOTIF) return 0;
   const lead = REM_LEAD()*60000, now = Date.now();
-  const dn = DONE_IDS(), items = SNAP.reminders.filter(r=>!dn.includes(r.id)).map(r=>({r, at:new Date(r.at).getTime()-lead})).filter(x=>x.at>now).sort((a,b)=>a.at-b.at).slice(0,60);
+  const dn = DONE_IDS(), ordR = (SNAP.orders||[]).filter(o=>o.at&&!o.done).map(o=>({id:500000+o.no, text:"📦 Order "+o.code+" · "+o.party+" — "+(o.items||[]).map(i=>i[0]+" × "+fmt(i[1])).join(", "), at:o.at, acc:o.party, ord:1})), items = SNAP.reminders.concat(ordR).filter(r=>!dn.includes(r.id)).map(r=>({r, at:new Date(r.at).getTime()-lead})).filter(x=>x.at>now).sort((a,b)=>a.at-b.at).slice(0,60);
   const ln = LN(); if(!ln) return items.length;          // in a browser preview nothing is really scheduled
   try{
     const p = await ln.requestPermissions(); if(p.display!=="granted") return -1;
@@ -2056,7 +2084,8 @@ function applyTheme(){
 }
 try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ()=>applyTheme()); }catch(e){}
 function updateBar(){
-  { const rb=$("#rbtn"), od=SNAP.reminders.filter(isOver).length; if(rb) rb.innerHTML = ICON.bell + (od?`<i class="nb">${od}</i>`:""); }
+  { const rb=$("#rbtn"), od=SNAP.reminders.filter(isOver).length; if(rb) rb.innerHTML = ICON.bell + (od?`<i class="nb">${od}</i>`:"");
+    const ob=$("#obtn"), on=(SNAP.orders||[]).length, odue=(SNAP.orders||[]).filter(ordDue).length; if(ob) ob.innerHTML = ICON.ord + (on?`<i class="nb" style="${odue?"":"background:var(--blue)"}">${on}</i>`:""); }
   $("#mill").textContent = "MillPro"; $("#sub").textContent = dShort(new Date());
   const old = (Date.now()-new Date(SNAP.savedAt)) > 36*3600*1000, off = navigator.onLine===false;
   $("#sync").classList.toggle("old", old); $("#sync").classList.toggle("off", off);
@@ -2117,7 +2146,7 @@ function renderReport(){
     <div class="cta" style="margin-top:14px"><button class="btn" id="rpShare2">${ICON.share}Share this report</button></div>
   </div>`;
   const txt = () => "MillPro report - "+SNAP.mill+"\n"+kd.l+" - "+rangeTxt+" ("+n+" days)\n"+[...days].reverse().map(x=>dShort(x.d)+": "+(both?"sale "+fmt(x.s)+", purchase "+fmt(x.p):fmt(x.v))).join("\n")+"\n"+(both?"Total sale "+fmt(ts)+", purchase "+fmt(tp):"Total "+fmt(tv))+"\nAverage a day "+fmt(Math.round(T1/n));
-  $("#rpBack").onclick = closeReport; $("#rpShare").onclick = $("#rpShare2").onclick = () => shareText(txt());
+  $("#rpBack").onclick = closeReport; $("#rpShare").onclick = $("#rpShare2").onclick = () => sendReport(kd.l, rangeTxt+" ("+n+" days)", {tiles:[[both?"Total sale":kd.tot, rsN(T1)]].concat(both?[["Total purchase", rsN(tp)]]:[]), blocks:[{cols:both?["Day","Sale","Purchase"]:["Day",kd.l], rows:[...days].reverse().map(x=>both?[dShort(x.d),fmt(x.s),fmt(x.p)]:[dShort(x.d),fmt(x.v)]), tot:both?["Total",fmt(ts),fmt(tp)]:["Total",fmt(tv)], al:both?["l","r","r"]:["l","r"]}]}, txt);
   $("#rpSeg").onclick = e => { const b=e.target.closest("button"); if(b){ RPR=+b.dataset.n; rangeSet(RPR); renderReport(); } };
   const dchg = () => { let a=$("#rpFrom").value, z=$("#rpTo").value; if(!a||!z) return; if(a>z) [a,z]=[z,a]; if(z>iso(d0(0))) z=iso(d0(0)); RFROM=a; RTO=z; renderReport(); };
   $("#rpFrom").onclick = () => pickDate(RFROM, v => { RFROM=v; if(RTO<v) RTO=v; renderReport(); });
@@ -2146,7 +2175,7 @@ let TAB = "home";
 function markNav(){ const r=$("#p-report")&&$("#p-report").classList.contains("on"); document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", r?b.dataset.p==="rep":b.dataset.p===TAB)); }
 function go(tab){
   if(tab!=="acc" && AQ){ AQ=""; const i=$("#aq"); if(i) i.value=""; try{ accList(); }catch(e){} }      // the name searched in Accounts is cleared when the tab is left
-  TAB = tab; markNav(); try{ navigator.vibrate && navigator.vibrate(8); }catch(e){}
+  TAB = tab; markNav(); try{ chatFabUpdate(); }catch(e){} try{ navigator.vibrate && navigator.vibrate(8); }catch(e){}
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on", p.id==="p-"+tab));
   { const pg=$("#p-"+tab); pg.classList.remove("stag"); void pg.offsetWidth; pg.classList.add("stag"); clearTimeout(pg._st); pg._st=setTimeout(()=>pg.classList.remove("stag"),1000); }
   $("#orb").classList.toggle("hide", tab==="ask" || tab==="set" || tab==="fleet");
@@ -2597,6 +2626,101 @@ function tblHTML(b){
   const cell=(v,i,r)=> b.pa&&i>0&&i<r.length-(b.cols.length>3?2:0)&&(v==="P"||v==="A")?`<td class="pa ${v}">${v}</td>`:`<td class="${al[i]||"r"}${b.cols[i]==="Date"?" nw":""}">${v==null?"":v}</td>`;
   return `<div class="dtw"><table class="dt${b.cols.length>=7?" wide":""}${b.cols.length>20?" xw":""}"><thead><tr>${b.cols.map((c,i)=>`<th class="${al[i]||"r"}">${c}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,ri)=>`<tr${b.bold&&b.bold.includes(ri)?' class="bd"':""}>${r.map((v,i)=>cell(v,i,r)).join("")}</tr>`).join("")||`<tr><td colspan="${b.cols.length}" class="c" style="color:var(--mut);padding:18px">Nothing in this period.</td></tr>`}</tbody>${b.tot?`<tfoot><tr>${b.tot.map((v,i)=>`<td class="${al[i]||"r"}${i===0?" nw":""}">${v}</td>`).join("")}</tr></tfoot>`:""}</table></div>`; }
 function docText(it,res){ let t="MillPro - "+SNAP.mill+"\n"+it.t+"\n"; (res.tiles||[]).forEach(x=>t+=x[0]+": "+x[1]+"\n"); (res.blocks||[]).forEach(b=>{ if(b.html){ t+="\n"+(b.text||"")+"\n"; return; } if(b.h) t+="\n"+b.h+"\n"; t+=b.cols.join(" | ")+"\n"+b.rows.map(r=>r.join(" | ").replace(/<[^>]+>/g,"")).join("\n")+"\n"+(b.tot?b.tot.join(" | ")+"\n":""); }); return t; }
+/* ---- send a report as PDF / Excel / Picture / Text: the person is asked which one */
+const plain = v => v==null ? "" : String(v).replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+/g," ").trim();
+function docBlocks(res){ return (res.blocks||[]).map(b=> b.html ? {h:b.h, text:true, lines:String(b.text||plain(b.html)).split("\n")} : {h:b.h, cols:b.cols.map(plain), rows:b.rows.map(r=>r.map(plain)), tot:b.tot?b.tot.map(plain):null, al:b.al||b.cols.map((c,i)=>i?"r":"l")}); }
+function drawDoc(title, sub, res){
+  const bl = docBlocks(res), wide = bl.some(b=>b.cols && b.cols.length>7), W = wide?1754:1240, H = wide?1240:1754, M = 40, RH = 30, SANS = '"DM Sans","Segoe UI",Arial,sans-serif';
+  const out = []; let c, x, y, pg = 0;
+  const newPage = () => { c = document.createElement("canvas"); c.width = W; c.height = H; x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0,0,W,H); x.textBaseline = "alphabetic"; pg++; out.push(c);
+    x.fillStyle = "#1F3A93"; x.textAlign = "left"; x.font = "bold "+(pg===1?38:24)+"px "+SANS; x.fillText((SNAP.mill||"MillPro").toUpperCase()+(pg>1?" - "+title+" (continued)":""), M, pg===1?58:46);
+    y = pg===1?72:62;
+    if(pg===1){ x.fillStyle = "#1B7F4F"; x.font = "bold 30px "+SANS; x.fillText(title, M, y+34); y += 46; if(sub){ x.fillStyle = "#444"; x.font = "18px "+SANS; x.fillText(sub, M, y+22); y += 28; } }
+    x.fillStyle = "#1F3A93"; x.fillRect(M, y+6, W-2*M, 3); y += 20; };
+  const foot = () => { out.forEach((cv,i)=>{ const g = cv.getContext("2d"); g.fillStyle = "#777"; g.font = "15px "+SANS; g.textAlign = "right"; g.fillText("Page "+(i+1)+" of "+out.length+"   -   MillPro", W-M, H-18); }); };
+  newPage();
+  if((res.tiles||[]).length){ x.font = "bold 20px "+SANS; x.textAlign = "left";
+    let tx = M; res.tiles.forEach(([l,v])=>{ const a = plain(l)+": ", b = plain(v); x.font = "18px "+SANS; const wa = x.measureText(a).width; x.font = "bold 20px "+SANS; const wb = x.measureText(b).width;
+      if(tx+wa+wb>W-M){ tx = M; y += 30; } x.fillStyle = "#555"; x.font = "18px "+SANS; x.fillText(a, tx, y+22); x.fillStyle = "#111"; x.font = "bold 20px "+SANS; x.fillText(b, tx+wa, y+22); tx += wa+wb+36; });
+    y += 44; }
+  bl.forEach(b=>{
+    if(b.h){ if(y+RH*3>H-50) newPage(); x.fillStyle = "#1F3A93"; x.font = "bold 22px "+SANS; x.textAlign = "left"; x.fillText(b.h, M, y+22); y += 34; }
+    if(b.text){ x.font = "18px "+SANS; x.fillStyle = "#222"; x.textAlign = "left"; b.lines.forEach(t=>{ if(y+RH>H-50) newPage(); x.fillText(t, M, y+22); y += RH-4; }); y += 14; return; }
+    const n = b.cols.length, avail = W-2*M; x.font = "17px "+SANS;
+    const want = b.cols.map((cn,i)=>Math.min(360, Math.max(x.measureText(cn).width, ...b.rows.slice(0,200).map(r=>x.measureText(r[i]||"").width), b.tot?x.measureText(b.tot[i]||"").width:0)+22));
+    const sum = want.reduce((a,z)=>a+z,0), k = sum>avail ? avail/sum : 1, cw = want.map(z=>z*k), fs = k<0.8 ? 14 : 17, ex = k<1 ? 0 : (avail-sum)/n;
+    const cwf = cw.map(z=>z+ex), xs = []; cwf.reduce((a,z,i)=>(xs[i]=a, a+z), M);
+    const fit = (t, wmax) => { if(x.measureText(t).width<=wmax) return t; while(t.length>1 && x.measureText(t+"…").width>wmax) t = t.slice(0,-1); return t+"…"; };
+    const cell = (t, i, bold, col) => { x.font = (bold?"bold ":"")+fs+"px "+SANS; x.fillStyle = col||"#222"; const r = b.al[i]==="r"; x.textAlign = r?"right":"left"; x.fillText(fit(t, cwf[i]-14), r?xs[i]+cwf[i]-8:xs[i]+8, y+21); };
+    const head = () => { x.fillStyle = "#E8EEFB"; x.fillRect(M, y, W-2*M, RH); b.cols.forEach((cn,i)=>cell(cn,i,true,"#1F3A93")); y += RH; };
+    if(y+RH*3>H-50) newPage(); head();
+    b.rows.forEach((r,ri)=>{ if(y+RH>H-50){ newPage(); head(); } if(ri%2){ x.fillStyle = "#F6F8FC"; x.fillRect(M, y, W-2*M, RH); } r.forEach((t,i)=>cell(t,i,false)); x.fillStyle = "#E3E3E3"; x.fillRect(M, y+RH-1, W-2*M, 1); y += RH; });
+    if(b.tot){ if(y+RH>H-50){ newPage(); head(); } x.fillStyle = "#FFF3D6"; x.fillRect(M, y, W-2*M, RH); b.tot.forEach((t,i)=>cell(t,i,true,"#111")); y += RH; }
+    y += 22;
+  });
+  if((res.note)){ x.font = "16px "+SANS; x.fillStyle = "#666"; x.textAlign = "left"; String(plain(res.note)).match(/.{1,120}(\s|$)/g).forEach(t=>{ if(y+24>H-50) newPage(); x.fillText(t.trim(), M, y+18); y += 24; }); }
+  foot(); return out;
+}
+/* a small .xlsx writer: stored (uncompressed) zip, inline strings, real numbers where a cell is a number */
+const CRCT = (()=>{ const t = []; for(let n=0;n<256;n++){ let c = n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n] = c>>>0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for(let i=0;i<u.length;i++) c = CRCT[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; };
+function zipStore(files){                                   // files: [[name, string]]
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const u16 = n => [n&255,(n>>8)&255], u32 = n => [n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];
+  files.forEach(([name,str])=>{ const nb = enc.encode(name), db = enc.encode(str), cr = crc32(db);
+    const lh = new Uint8Array([0x50,0x4b,3,4, 20,0, 0,8, 0,0, 0,0, 33,0, ...u32(cr), ...u32(db.length), ...u32(db.length), ...u16(nb.length), 0,0]);
+    parts.push(lh, nb, db);
+    cen.push(new Uint8Array([0x50,0x4b,1,2, 20,0, 20,0, 0,8, 0,0, 0,0, 33,0, ...u32(cr), ...u32(db.length), ...u32(db.length), ...u16(nb.length), 0,0, 0,0, 0,0, 0,0, 0,0,0,0, ...u32(off)]), nb);
+    off += lh.length+nb.length+db.length; });
+  const cl = cen.reduce((a,z)=>a+z.length,0), n = files.length;
+  parts.push(...cen, new Uint8Array([0x50,0x4b,5,6, 0,0, 0,0, ...u16(n), ...u16(n), ...u32(cl), ...u32(off), 0,0]));
+  return new Blob(parts, {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+const colName = i => { let s = ""; i++; while(i>0){ const m = (i-1)%26; s = String.fromCharCode(65+m)+s; i = Math.floor((i-1)/26); } return s; };
+const xe = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
+function makeXLSX(title, sub, res){
+  const rows = []; rows.push([SNAP.mill||"MillPro"]); rows.push([title]); if(sub) rows.push([sub]);
+  (res.tiles||[]).forEach(([l,v])=>rows.push([plain(l), plain(v)])); rows.push([]);
+  docBlocks(res).forEach(b=>{ if(b.h) rows.push([b.h]); if(b.text){ b.lines.forEach(t=>rows.push([t])); } else { rows.push(b.cols); b.rows.forEach(r=>rows.push(r)); if(b.tot) rows.push(b.tot); } rows.push([]); });
+  if(res.note) rows.push([plain(res.note)]);
+  const isNum = t => /^-?\d{1,3}(,\d{3})*(\.\d+)?$|^-?\d+(\.\d+)?$/.test(t) && !/^0\d/.test(t);
+  const sd = rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((t,ci)=>{ const ref = colName(ci)+(ri+1); return isNum(t) ? `<c r="${ref}"><v>${t.replace(/,/g,"")}</v></c>` : `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xe(t)}</t></is></c>`; }).join("")+`</row>`).join("");
+  const wide = Math.max(1,...rows.map(r=>r.length)), cols = `<cols><col min="1" max="1" width="26" customWidth="1"/>${wide>1?`<col min="2" max="${wide}" width="16" customWidth="1"/>`:""}</cols>`;
+  const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return zipStore([
+    ["[Content_Types].xml", X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
+    ["_rels/.rels", X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ["xl/workbook.xml", X+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Report" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ["xl/_rels/workbook.xml.rels", X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],
+    ["xl/worksheets/sheet1.xml", X+'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+cols+'<sheetData>'+sd+'</sheetData></worksheet>']]);
+}
+function sendReport(title, sub, res, textFn){
+  const nm = title.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")+"_"+iso(d0(0));
+  openSheet(`<div class="shh"><h2>Send this report</h2></div><div style="color:var(--mut);margin:2px 0 12px">${esc(title)}${sub?" · "+esc(sub):""}<br>Which form do you want?</div>
+    <div class="cta"><button class="btn" id="sdPdf">PDF</button><button class="btn" id="sdXls">Excel</button></div>
+    <div class="cta" style="margin-top:10px"><button class="btn alt" id="sdPic">Picture</button><button class="btn alt" id="sdTxt">Text</button></div>
+    <div class="cta" style="margin-top:10px"><button class="btn alt" id="sdNo">Cancel</button></div>`);
+  const busy = m => toast(m);
+  $("#sdPdf").onclick = () => { closeSheet(); busy("Preparing PDF…"); setTimeout(()=>shareFiles([{name:nm+".pdf", blob:makePDF(drawDoc(title,sub,res))}], title), 30); };
+  $("#sdXls").onclick = () => { closeSheet(); busy("Preparing Excel…"); setTimeout(()=>shareFiles([{name:nm+".xlsx", blob:makeXLSX(title,sub,res)}], title), 30); };
+  $("#sdPic").onclick = async () => { closeSheet(); busy("Preparing picture…"); if(res.share){ res.share(); return; } const cv = drawDoc(title,sub,res), fl = []; for(let i=0;i<cv.length;i++) fl.push({name:nm+(cv.length>1?"_p"+(i+1):"")+".png", blob:await blobOf(cv[i])}); shareFiles(fl, title); };
+  $("#sdTxt").onclick = () => { closeSheet(); shareText(textFn()); };
+  $("#sdNo").onclick = closeSheet;
+}
+
+/* a private sheet with In / Out columns gets a running Balance column (as on the PC) */
+function psBal(h, rows){
+  const low = h.map(x=>String(x||"").trim().toLowerCase()), ci = low.indexOf("in"), co = low.indexOf("out");
+  const al = h.map((_,j)=>j?"r":"l");
+  if(ci<0 && co<0) return {cols:h, rows:rows, al:al};
+  const num = v => { const t = String(v==null?"":v).replace(/,/g,"").replace(/rs\.?|pkr/ig,"").replace(/\s/g,""); if(t==="") return null; const n = Number(t); return isFinite(n)?n:null; };
+  let run = 0, ti = 0, to = 0;
+  const out = rows.filter(r=>r.some(x=>String(x||"").trim())).map(r=>{ const a = ci>=0?num(r[ci]):null, b = co>=0?num(r[co]):null;
+    if(a==null && b==null) return r.concat([""]);
+    run += (a||0)-(b||0); ti += a||0; to += b||0; return r.concat([(run<0?"-":"")+fmt(Math.abs(run))]); });
+  const tot = h.map((_,j)=>j===0?"TOTAL":j===ci?fmt(ti):j===co?fmt(to):"").concat([(ti-to<0?"-":"")+fmt(Math.abs(ti-to))]);
+  return {cols:h.concat(["Balance"]), rows:out, tot:tot, al:al.concat(["r"])};
+}
 function billLines(v){
   if(v.lines) return v.lines;
   if(v.bags) return [["Wheat (100 kg Bori)",v.bags,v.rate,v.bags*v.rate]];
@@ -2822,7 +2946,7 @@ Object.assign(REALDOC, {
 /* private sheets: the real ones replace the demo ones in the library */
 const DEMO_SHEETS = LIB.find(s=>s.id==="extra").items.filter(x=>/^ps\d+$/.test(x.id));
 function syncSheets(){ const ex=LIB.find(s=>s.id==="extra"); ex.items=ex.items.filter(x=>!/^ps\d+$/.test(x.id));
-  const list = LIVEMODE() ? (SNAP.sheets||[]).map((sh,i)=>({id:"ps"+i,t:"Sheet: "+sh[0],s:"Private sheet",ctl:"none",gen:()=>({blocks:[{cols:sh[1],rows:sh[2],al:sh[1].map((_,j)=>j?"r":"l")}]})})) : DEMO_SHEETS;
+  const list = LIVEMODE() ? (SNAP.sheets||[]).map((sh,i)=>({id:"ps"+i,t:"Sheet: "+sh[0],s:"Private sheet",ctl:"none",gen:()=>({blocks:[psBal(sh[1],sh[2])]})})) : DEMO_SHEETS;
   ex.items.splice(1,0,...list); list.forEach(it=>LIBMAP[it.id]=it);
   if(LIVEMODE()) (SNAP.sheets||[]).forEach((sh,i)=>{ REALDOC["ps"+i]={ctl:"none",gen:LIBMAP["ps"+i].gen}; }); }
 
@@ -2908,6 +3032,7 @@ Object.assign(REALDOC, {
 });
 const realDoc = id => LIVEMODE() ? REALDOC[id] : null;
 function openDoc(id){ syncSheets(); const it=LIBMAP[id]; if(!it) return; if(LIVEMODE() && !REALDOC[id]){ toast("This report is not connected to your real data yet"); return; } DOC={id,from:LIVEMODE()?iso(d0(0)).slice(0,8)+"01":iso(d0(6)),to:iso(d0(0)),day:iso(d0(0)),month:iso(d0(0)).slice(0,7),acct:LIVEMODE()?"":((SNAP.accounts||[])[0]||{n:LD.parties[0]}).n}; renderDoc(); $("#p-doc").classList.add("on"); }
+function docSub(ctl){ return ctl==="range"?dtxt(DOC.from)+" to "+dtxt(DOC.to) : (ctl==="day"||ctl==="asof")?dtxt(DOC.day) : ctl==="month"?MONN[+DOC.month.slice(5)-1]+" "+DOC.month.slice(0,4) : (ctl==="acct"&&DOC.acct)?DOC.acct:""; }
 function closeDoc(){ $("#p-doc").classList.remove("on"); }
 function renderDoc(){
   const it=LIBMAP[DOC.id], rr=realDoc(DOC.id), ctl=rr?rr.ctl:it.ctl, res=(rr?rr.gen:it.gen)(DOC), td=iso(d0(0));
@@ -2920,7 +3045,7 @@ function renderDoc(){
   $("#p-doc").innerHTML=`<div class="subbar"><button class="bk" id="dcBack" aria-label="Back">${ICON.back}</button><span class="tc t-${(LIB.find(z=>z.items.includes(it))||{}).c||"b"} dic">${itIc(it.id)}</span><h2 style="font-size:18px">${it.t}</h2><button class="tiny" id="dcShare" aria-label="Share">${ICON.share}</button></div>
   <div class="subbody">${ctlHTML}${res.pre||""}${tiles}${res.chart?chartSVG(res.chart):""}${(res.blocks||[]).map(b=>(b.h?`<div class="dh">${b.h}</div>`:"")+tblHTML(b)).join("")}${res.note?`<div class="dnote">${res.note}</div>`:""}${LIVEMODE()?"":`<div class="dnote">Demo figures. The real figures will come from the PC through the server.</div>`}
   <div class="cta" style="margin-top:14px"><button class="btn" id="dcShare2">${ICON.share}Share this report</button></div></div>`;
-  $("#dcBack").onclick=closeDoc; $("#dcShare").onclick=$("#dcShare2").onclick=()=>res.share?res.share():shareText(docText(it,res));
+  $("#dcBack").onclick=closeDoc; $("#dcShare").onclick=$("#dcShare2").onclick=()=>sendReport(it.t, docSub(ctl), res, ()=>docText(it,res));
   const keep=()=>{ const sc=document.querySelector("#p-doc .subbody"), y=sc?sc.scrollTop:0; renderDoc(); const s2=document.querySelector("#p-doc .subbody"); if(s2) s2.scrollTop=y; };
   const f=$("#dcF"), t=$("#dcT"); if(f) f.onclick=()=>pickDate(DOC.from,v=>{ DOC.from=v; if(DOC.to<v) DOC.to=v; keep(); }); if(t) t.onclick=()=>pickDate(DOC.to,v=>{ DOC.to=v; if(DOC.from>v) DOC.from=v; keep(); });
   const dd=$("#dcD"); if(dd) dd.onclick=()=>pickDate(DOC.day,v=>{ DOC.day=v; keep(); });
@@ -3564,7 +3689,7 @@ function chatFabUpdate(){
   let f = $("#chatFab"); if(!f){ f = document.createElement("button"); f.id = "chatFab"; f.setAttribute("aria-label","Chat"); document.body.appendChild(f);
     f.onclick = () => { if(DRV.get()) openDriverChat(); else ownerChats(); }; }
   const drv = !!DRV.get(), own = !drv && !!LIVE.get(), n = drv ? dUnread() : own ? oUnreadAll() : 0;
-  const hid = document.body.classList.contains("drvmap") || (drv && TRIP && false);
+  const hid = document.body.classList.contains("drvmap") || (drv && TRIP && false) || (own && (typeof TAB!=="undefined" && TAB!=="home"));
   f.className = (drv?"drv":"own")+((drv||own)&&!hid?" on":""); f.innerHTML = ICON.chat+(n?`<i class="bdg2">${n}</i>`:"");
 }
 setInterval(chatFabUpdate, 4000);
