@@ -689,9 +689,9 @@ body:has(#p-report.on):not(:has(.sub.on:not(#p-report))) nav{z-index:26}
 .jb .t1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.jb .t1 b{font-size:16px}.jb .t1 strong{font-size:15px;white-space:nowrap}
 .jb .ad{color:var(--mut);font-size:13px;margin:3px 0 6px}.jb .its{font-size:13px;margin:0 0 10px;color:var(--text)}
 .jb .bt{display:flex;gap:8px;flex-wrap:wrap}.jb .bt .btn{flex:1 1 auto;min-width:96px;padding:11px 10px;font-size:14px}.jb .tag{font-size:11.5px;color:var(--mut)}
-.trip{background:var(--ink);color:#fff;border-radius:22px;padding:18px}.trip small{opacity:.75}.trip h2{margin:2px 0 4px;font-size:20px}
-.trip .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.trip .g3 div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px}.trip .g3 strong{display:block;font-size:19px;margin-top:2px}
-.trip .btn{background:#fff;color:var(--ink)}.trip .btn.go{background:#7BD88F;color:#0B2A12}.trip .btn.alt{background:rgba(255,255,255,.14);color:#fff}
+#drv .trip{background:var(--ink);color:#fff;border-radius:22px;padding:18px}#drv .trip small{opacity:.75}#drv .trip h2{margin:2px 0 4px;font-size:20px}
+#drv .trip .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}#drv .trip .g3 div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px}#drv .trip .g3 strong{display:block;font-size:19px;margin-top:2px}
+#drv .trip .btn{background:#fff;color:var(--ink)}#drv .trip .btn.go{background:#7BD88F;color:#0B2A12}#drv .trip .btn.alt{background:rgba(255,255,255,.14);color:#fff}
 .trip .bt2{display:grid;gap:8px}.drvhint{font-size:12.5px;color:var(--mut);line-height:1.45}
 #drvBackBtn{display:none;position:fixed;z-index:62;top:max(12px,env(safe-area-inset-top));left:12px;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:11px 16px;font-weight:700}
 body.drvmap #drvBackBtn{display:block}body.drvmap nav,body.drvmap #orb,body.drvmap .mdemo{display:none!important}
@@ -833,7 +833,7 @@ const d0 = n => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate
 const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function hash(s){ let h = 7; for(const c of s) h = (h*31 + c.charCodeAt(0)) >>> 0; return h; }
 
-const APP_VERSION = "0.38.20";
+const APP_VERSION = "0.38.23";
 function remDemo(){
   const at = (k,h,m)=>{ const d=new Date(); d.setDate(d.getDate()+k); d.setHours(h,m,0,0); return d.toISOString(); };
   return [ {id:1,text:"Collect cheque from Mushtaq Traders",at:at(-1,16,0),acc:"MUSHTAQ TRADERS"},
@@ -2732,6 +2732,32 @@ function billLines(v){
 function billText(v){ const L=billLines(v), w=32, ln="-".repeat(w), t=BILLT[v.kind||v.no.split("-")[0]];
   const k=v.kind||v.no.split("-")[0], prev=v.live?v.prev:lR("pb"+v.no,10,120)*1000, net=v.live?v.net:((k==="SV"||k==="WR"||k==="PR")?prev+v.total:prev-v.total);
   return {t,L,prev,net,k}; }
+function drawBillPic(v,b){
+  const W=600, S=2, M=36, mono='"Courier New",monospace', rows=[];
+  const R=(l,r,bold)=>rows.push({t:"r",l,r,bold}), H=()=>rows.push({t:"h"}), C=(x,bold,sz)=>rows.push({t:"c",x,bold,sz});
+  C(SNAP.mill,true,26); C("Flour Mill",false,20); H(); C(b.t,true,22); H();
+  R("No",v.no); R("Date",v.date); R("Party",v.party);
+  if(v.deliver){ R("Deliver on",v.deliver); R("Status",v.status); }
+  H(); rows.push({t:"th"});
+  b.L.forEach(r=>{ rows.push({t:"i",x:String(r[0])}); rows.push({t:"q",a:[r[1],lN(r[2]),lN(r[3])]}); });
+  H(); R("TOTAL",lN(v.total),true); H();
+  if(!v.deliver){ R("Previous balance",lN(b.prev)); R("Net balance",lN(b.net),true); H(); }
+  C("Thank you",false,18); if(!v.live) C("Demo bill - figures are not real",false,16);
+  const hOf=r=>r.t==="h"?26:r.t==="c"?(r.sz||20)+16:r.t==="th"?36:r.t==="i"?30:38;
+  const Ht=rows.reduce((a,r)=>a+hOf(r),0)+M*2;
+  const c=document.createElement("canvas"); c.width=W*S; c.height=Ht*S; const g=c.getContext("2d"); g.scale(S,S);
+  g.fillStyle="#fff"; g.fillRect(0,0,W,Ht); g.fillStyle="#111"; g.textBaseline="middle";
+  let y=M; const fnt=(sz,b)=>g.font=(b?"bold ":"")+sz+"px "+mono;
+  rows.forEach(r=>{ const h=hOf(r), cy=y+h/2;
+    if(r.t==="h"){ g.strokeStyle="#777"; g.setLineDash([5,4]); g.beginPath(); g.moveTo(M,cy); g.lineTo(W-M,cy); g.stroke(); g.setLineDash([]); }
+    else if(r.t==="c"){ fnt(r.sz||20,r.bold); g.textAlign="center"; g.fillText(r.x,W/2,cy); }
+    else if(r.t==="r"){ fnt(r.bold?22:20,r.bold); g.textAlign="left"; g.fillText(r.l,M,cy); g.textAlign="right"; g.fillText(String(r.r),W-M,cy); }
+    else if(r.t==="th"){ fnt(18,true); g.textAlign="left"; g.fillText("Item",M,cy); g.textAlign="right"; g.fillText("Qty",W-M-260,cy); g.fillText("Rate",W-M-130,cy); g.fillText("Amount",W-M,cy); g.strokeStyle="#111"; g.beginPath(); g.moveTo(M,y+h-3); g.lineTo(W-M,y+h-3); g.stroke(); }
+    else if(r.t==="i"){ fnt(20,false); g.textAlign="left"; g.fillText(r.x,M,cy); }
+    else if(r.t==="q"){ fnt(20,false); g.textAlign="right"; g.fillText(String(r.a[0]),W-M-260,cy); g.fillText(r.a[1],W-M-130,cy); g.fillText(r.a[2],W-M,cy); }
+    y+=h; });
+  return c;
+}
 function openBill(v){
   const b=billText(v), sale=b.k==="SV"||b.k==="PR"||b.k==="WR";
   $("#p-bill").innerHTML=`<div class="subbar"><button class="bk" id="blBack" aria-label="Back">${ICON.back}</button><h2 style="font-size:18px">${v.no}</h2><button class="tiny" id="blShare" aria-label="Share">${ICON.share}</button></div>
@@ -2744,7 +2770,7 @@ function openBill(v){
    ${v.deliver?"":`<div class="tr2"><span>Previous balance</span><b>${lN(b.prev)}</b></div><div class="tr2 big"><span>Net balance</span><b>${lN(b.net)}</b></div><hr>`}
    <div class="tc0" style="font-size:11px">Thank you${v.live?"":"<br>Demo bill - figures are not real"}</div></div></div>`;
   $("#blBack").onclick=closeBill;
-  $("#blShare").onclick=()=>shareText(SNAP.mill+"\n"+b.t+"\nNo: "+v.no+"\nDate: "+v.date+"\nParty: "+v.party+"\n"+b.L.map(r=>r[0]+"  "+r[1]+" x "+lN(r[2])+" = "+lN(r[3])).join("\n")+"\nTOTAL: "+lN(v.total)+"\nPrevious: "+lN(b.prev)+"\nNet: "+lN(b.net));
+  $("#blShare").onclick=async()=>{ toast("Preparing picture…"); try{ const cv=drawBillPic(v,b); await shareFiles([{name:"Bill_"+String(v.no).replace(/[^A-Za-z0-9]+/g,"_")+".png", blob:await blobOf(cv)}], "Bill "+v.no); }catch(e){ shareText(SNAP.mill+"\n"+b.t+"\nNo: "+v.no+"\nTOTAL: "+lN(v.total)); } };
   $("#p-bill").classList.add("on"); }
 function closeBill(){ $("#p-bill").classList.remove("on"); }
 document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("a.vlk"); if(a){ e.preventDefault(); try{ openBill(JSON.parse(decodeURIComponent(a.dataset.vk))); }catch(x){} } });
@@ -2937,8 +2963,10 @@ Object.assign(REALDOC, {
   bar:{ctl:"none",gen:()=>{ const b=SNAP.bags&&SNAP.bags.bar; if(!b) return rNeedPC("Bardana stock"); return {tiles:[["Value","Rs "+rN(b.reduce((s,x)=>s+x[6],0))]],blocks:[{cols:["Bag","Opening","Bought","Used","Closing","Rate","Amount"],rows:b.map(x=>[x[0],rN(x[1]),rN(x[2]),rN(x[3]),rN(x[4]),rN(x[5]),rN(x[6])]),al:["l","r","r","r","r","r","r"]}],note:"This month, as on the last update."}; }},
   wbp:{ctl:"none",gen:()=>{ const b=SNAP.bags&&SNAP.bags.wbp; if(!b) return rNeedPC("Wheat bag stock"); return {tiles:[["Value","Rs "+rN(b.reduce((s,x)=>s+x[6],0))]],blocks:[{cols:["Bag","Opening","Bought","Used","Closing","Rate","Amount"],rows:b.map(x=>[x[0],rN(x[1]),rN(x[2]),rN(x[3]),rN(x[4]),rN(x[5]),rN(x[6])]),al:["l","r","r","r","r","r","r"]}],note:"This month, as on the last update."}; }},
   sa:{ctl:"range",gen:ctx=>{ const vs=rV(["SA"],ctx.from,ctx.to), d=rVL(["SA"],"Milling vouchers")(ctx); d.blocks.push(rItemBlock(vs,"Items made")); return d; }},
-  nb:{ctl:"none",gen:()=>{ const n=SNAP.nb; if(!n) return rNeedPC("Net balance"); const st=n.stock||[], stt=st.reduce((s,x)=>s+x[1],0);
-    return {tiles:[["Debit side","Rs "+rN(n.debit)],["Payable","Rs "+rN(-n.pay)],["Net","Rs "+rN(n.debit+n.pay)]],blocks:[{cols:["Particulars","Amount"],rows:[["Cash",rN(n.cash)],["Banks",rN(n.banks)]].concat(st.map(x=>[x[0],rN(x[1])]),[["Receivable",rN(n.recv)],["TOTAL (what the mill owns)",rN(n.debit)],["Payable (what the mill owes)",rN(-n.pay)],["NET",rN(n.debit+n.pay)]]),al:["l","r"]}],note:"As on the last update. Stock follows the Monthly Closing of the PC."}; }},
+  nb:{ctl:"asof",gen:ctx=>{ let n=SNAP.nb; if(!n) return rNeedPC("Net balance"); const today=iso(d0(0)), past=ctx.day&&ctx.day<today;
+    if(past){ const h=(SNAP.nbd||[]).find(x=>x[0]===ctx.day); if(!h) return {blocks:[],note:"This date is not on the phone (the last 30 days are kept). Open it on the PC: Net Balance."}; n=h[1]; }
+    const st=n.stock||[], stt=st.reduce((s,x)=>s+x[1],0);
+    return {tiles:[["Debit side","Rs "+rN(n.debit)],["Payable","Rs "+rN(-n.pay)],["Net","Rs "+rN(n.debit+n.pay)]],blocks:[{cols:["Particulars","Amount"],rows:[["Cash",rN(n.cash)],["Banks",rN(n.banks)]].concat(st.map(x=>[x[0],rN(x[1])]),[["Receivable",rN(n.recv)],["TOTAL (what the mill owns)",rN(n.debit)],["Payable (what the mill owes)",rN(-n.pay)],["NET",rN(n.debit+n.pay)]]),al:["l","r"]}],note:past?"As on "+dtxt(ctx.day)+". Stock follows the Monthly Closing of the PC.":"As on the last update. Stock follows the Monthly Closing of the PC."}; }},
   mc:{ctl:"month",gen:ctx=>{ const {n}=rMon(ctx.month), ds=Array.from({length:n},(_,i)=>ctx.month+"-"+String(i+1).padStart(2,"0")), g=k=>rKeep(SNAP[k],ds).reduce((x,y)=>x+y,0), cur=ctx.month===iso(d0(0)).slice(0,7), st=cur&&SNAP.nb?SNAP.nb.stock:[];
     const rows=[["Total sale",rN(g("sales"))],["Sale returns",rN(g("sret"))],["Purchase",rN(g("purch"))],["Wheat purchase",rN(g("wpur"))],["Purchase returns",rN(g("pret"))],["Cash received",rN(g("crec"))],["Cash paid",rN(g("cpaid"))]].concat(st.map(x=>["Closing: "+x[0],rN(x[1])]));
     return {tiles:[["Sale","Rs "+rN(g("sales"))],["Purchase","Rs "+rN(g("purch"))]],blocks:[{cols:["Detail","Amount"],rows,al:["l","r"]}],note:cur?"Closing stock is as on the last update.":"The closing stock of past months is on the PC (Monthly Closing)."}; }}
