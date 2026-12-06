@@ -830,7 +830,7 @@ body.drvmap #drvBackBtn{display:block}body.drvmap nav,body.drvmap #orb,body.drvm
 </div>
 
 <script>
-/* v0.38.28 safety net: if something stops the start-up, the splash is removed after 4 seconds and the reason is shown on the screen (so it can be read and fixed) */
+/* v0.38.29 safety net: if something stops the start-up, the splash is removed after 4 seconds and the reason is shown on the screen (so it can be read and fixed) */
 (function(){ var E = []; window.__ERRS = E;
   window.addEventListener("error", function(e){ try{ E.push(String(e.message||e.error)+" @"+String(e.filename||"").split("/").pop()+":"+(e.lineno||"")+":"+(e.colno||"")); }catch(x){} });
   window.addEventListener("unhandledrejection", function(e){ try{ E.push("promise: "+String((e.reason&&e.reason.message)||e.reason)); }catch(x){} });
@@ -848,7 +848,7 @@ const d0 = n => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate
 const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function hash(s){ let h = 7; for(const c of s) h = (h*31 + c.charCodeAt(0)) >>> 0; return h; }
 
-const APP_VERSION = "0.38.28";
+const APP_VERSION = "0.38.29";
 function remDemo(){
   const at = (k,h,m)=>{ const d=new Date(); d.setDate(d.getDate()+k); d.setHours(h,m,0,0); return d.toISOString(); };
   return [ {id:1,text:"Collect cheque from Mushtaq Traders",at:at(-1,16,0),acc:"MUSHTAQ TRADERS"},
@@ -2411,15 +2411,6 @@ function linkPopup(auto){
   if(auto) setTimeout(scan, 250);
 }
 
-/* ------------------------------------------------------------------ start */
-SNAP = loadSnapshot();
-THEME = store.get("theme","auto"); ACCENT = store.get("accent","green"); SPEAK = store.get("speak","0")==="1"; LOCK_ON = store.get("lock","1")==="1"; LINKED = store.get("linked","1")==="1"; try{ PINS = JSON.parse(store.get("pins","[]")) || []; }catch(e){ PINS = []; } NOTIF = store.get("notif","1")==="1";
-$("#orb").innerHTML = ICON.mic; $("#micBtn").innerHTML = ICON.mic; document.querySelector(".round.send").innerHTML = ICON.send;
-applyTheme(); loadFleet(); buildTrips(); applyLang(); lockUI(); bindSearch();
-if(LOCK_ON && (DEVMODE || (LIVE.get() && LIVE.get().lk)) && !(LIVE.get() && LIVE.get().lk && store.get("remember","0")==="1")) $("#lock").classList.add("on");
-bioInit().then(()=>{ try{ lockUI(); }catch(e){} });
-scheduleReminders(); pushWidgets();
-window.__STARTED = 1; setTimeout(()=>$("#splash").classList.add("gone"), 1000);
 /* Android back button: close what is open, else go to Home, and on Home press twice to close the app */
 let LAST_BACK = 0;
 function onBack(){
@@ -3850,6 +3841,16 @@ setInterval(chatFabUpdate, 4000);
 /* ---- start */
 if(!$("#drv")){ const d=document.createElement("div"); d.id="drv"; document.body.appendChild(d); }
 if(!$("#drvBackBtn")){ const b=document.createElement("button"); b.id="drvBackBtn"; b.textContent="‹ Back"; b.onclick=drvBackFromMap; document.body.appendChild(b); }
+/* start-up: runs LAST, after every function and const of this file exists (v0.38.29: a saved snapshot with drivers made it touch a not-yet-defined const and stopped the app on the splash) */
+/* ------------------------------------------------------------------ start */
+SNAP = loadSnapshot();
+THEME = store.get("theme","auto"); ACCENT = store.get("accent","green"); SPEAK = store.get("speak","0")==="1"; LOCK_ON = store.get("lock","1")==="1"; LINKED = store.get("linked","1")==="1"; try{ PINS = JSON.parse(store.get("pins","[]")) || []; }catch(e){ PINS = []; } NOTIF = store.get("notif","1")==="1";
+$("#orb").innerHTML = ICON.mic; $("#micBtn").innerHTML = ICON.mic; document.querySelector(".round.send").innerHTML = ICON.send;
+applyTheme(); loadFleet(); buildTrips(); applyLang(); lockUI(); bindSearch();
+if(LOCK_ON && (DEVMODE || (LIVE.get() && LIVE.get().lk)) && !(LIVE.get() && LIVE.get().lk && store.get("remember","0")==="1")) $("#lock").classList.add("on");
+bioInit().then(()=>{ try{ lockUI(); }catch(e){} });
+scheduleReminders(); pushWidgets();
+window.__STARTED = 1; setTimeout(()=>$("#splash").classList.add("gone"), 1000);
 if(DRV.get()) startDriver(); else if(!LIVE.get() && (DEVMODE ? store.get("welcomed","0")!=="1" : true)) showWelcome();
 </script>
 </body>
