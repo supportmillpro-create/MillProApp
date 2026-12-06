@@ -75,6 +75,13 @@ jobs:
           grep -q RECORD_AUDIO "$MANIFEST" || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n</manifest>#' "$MANIFEST"
           grep -n "RECORD_AUDIO" "$MANIFEST"
 
+      - name: Sign with the same key every time (so a new APK installs over the old one)
+        run: |
+          cd "$APPDIR"
+          mkdir -p ~/.android
+          cp overlay/millpro-debug.keystore ~/.android/debug.keystore
+          keytool -list -keystore ~/.android/debug.keystore -storepass android | head -5
+
       - name: Build the APK
         working-directory: ${{ env.APPDIR }}/android
         run: |
