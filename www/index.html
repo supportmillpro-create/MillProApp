@@ -756,6 +756,12 @@ body.drvmap #drvBackBtn{display:block}body.drvmap nav,body.drvmap #orb,body.drvm
 .rnd{width:46px;height:46px;border-radius:50%;border:0;background:#1F7A4D;color:#fff;font-size:18px;display:grid;place-items:center;cursor:pointer;flex:none}.rnd svg{width:22px;height:22px}
 .rb{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border-radius:24px;padding:6px 6px 6px 14px;color:#1b1b1b}.rb .grow{flex:1;color:#777;font-size:13px}.rb button:not(.rnd){border:0;background:none;font-size:20px;cursor:pointer}
 .chrow .lt{color:var(--mut);font-size:11px;flex:none}
+.cb.fail{background:#fde8e8;border:1px solid #e57373;cursor:pointer}.cb.fail .ct{color:#b71c1c;white-space:normal;text-align:start}
+.ph2{display:block;position:relative;border:0;padding:0;background:#dfe8e2;border-radius:8px;min-width:150px;min-height:100px;cursor:pointer;overflow:hidden}.ph2 img{display:block;max-width:230px;max-height:260px;border-radius:8px}.ph2 .phl{position:absolute;inset:0;display:grid;place-items:center;color:#4a5f52;font-size:13px}.ph2.ok .phl{display:none}
+.fl2{display:flex;align-items:center;gap:10px;background:none;border:0;padding:2px;min-width:190px;color:inherit;text-align:start;cursor:pointer}.fl2 i{width:38px;height:38px;border-radius:10px;background:#1F7A4D;color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px;flex:none}.fl2 b{display:block;font-size:14px;word-break:break-all}.fl2 small{color:#6b7a70;font-size:12px}
+.clip{width:40px;height:46px;border:0;background:none;font-size:22px;cursor:pointer;flex:none;padding:0}
+#chMenu{position:absolute;left:10px;bottom:72px;z-index:5;display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 6px 22px rgba(0,0,0,.25);overflow:hidden}#chMenu.hide{display:none}#chMenu button{border:0;background:none;padding:13px 20px;font-size:15px;text-align:start;color:#1b1b1b;cursor:pointer}#chMenu button+button{border-top:1px solid #eee}
+#imgv{position:fixed;inset:0;z-index:90;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center}#imgv.on{display:flex}#imgv img{max-width:100%;max-height:100%;object-fit:contain}#imgv .ivb{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;z-index:2}#imgv .ivb button{border:0;border-radius:20px;background:rgba(255,255,255,.2);color:#fff;font-size:15px;padding:9px 16px;cursor:pointer}
 #chatFab{display:none;position:fixed;z-index:13;inset-inline-end:26px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1F7A4D;box-shadow:0 4px 14px rgba(0,0,0,.22);place-items:center;cursor:pointer}#chatFab.on{display:grid}#chatFab svg{width:23px;height:23px}
 #orb{display:none!important}
 #chatFab.own{inset-inline-end:16px;width:52px;height:52px;bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));background:linear-gradient(145deg,var(--blue),var(--ink-2));color:#fff;box-shadow:0 8px 18px -6px rgba(10,26,63,.55)}#chatFab.drv{z-index:58;inset-inline-end:18px;bottom:96px;width:54px;height:54px;background:var(--ink,#1F7A4D);color:#fff}
@@ -824,6 +830,15 @@ body.drvmap #drvBackBtn{display:block}body.drvmap nav,body.drvmap #orb,body.drvm
 </div>
 
 <script>
+/* v0.38.28 safety net: if something stops the start-up, the splash is removed after 4 seconds and the reason is shown on the screen (so it can be read and fixed) */
+(function(){ var E = []; window.__ERRS = E;
+  window.addEventListener("error", function(e){ try{ E.push(String(e.message||e.error)+" @"+String(e.filename||"").split("/").pop()+":"+(e.lineno||"")+":"+(e.colno||"")); }catch(x){} });
+  window.addEventListener("unhandledrejection", function(e){ try{ E.push("promise: "+String((e.reason&&e.reason.message)||e.reason)); }catch(x){} });
+  setTimeout(function(){ try{ var sp = document.getElementById("splash"); if(!window.__STARTED && sp){ sp.classList.add("gone");
+      var d = document.createElement("div"); d.style.cssText = "position:fixed;left:12px;right:12px;top:60px;z-index:9999;background:#fff;color:#b71c1c;border:2px solid #b71c1c;border-radius:12px;padding:14px;font:13px/1.5 system-ui,sans-serif;word-break:break-word";
+      d.textContent = "MillPro could not start. Please send a screenshot of this message: " + (E.slice(0,3).join(" | ") || "no error was reported (the start-up is stuck)"); document.body.appendChild(d); } }catch(x){} }, 4000); })();
+</script>
+<script>
 "use strict";
 /* ============================================================================================
    DATA.  The app shows one "snapshot".  The real app reads it from the mill's own Firebase
@@ -833,7 +848,7 @@ const d0 = n => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate
 const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function hash(s){ let h = 7; for(const c of s) h = (h*31 + c.charCodeAt(0)) >>> 0; return h; }
 
-const APP_VERSION = "0.38.26";
+const APP_VERSION = "0.38.28";
 function remDemo(){
   const at = (k,h,m)=>{ const d=new Date(); d.setDate(d.getDate()+k); d.setHours(h,m,0,0); return d.toISOString(); };
   return [ {id:1,text:"Collect cheque from Mushtaq Traders",at:at(-1,16,0),acc:"MUSHTAQ TRADERS"},
@@ -2185,6 +2200,7 @@ function applyLang(){
 let TAB = "home";
 function markNav(){ const r=$("#p-report")&&$("#p-report").classList.contains("on"); document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", r?b.dataset.p==="rep":b.dataset.p===TAB)); }
 function go(tab){
+  { let isDrv = false; try{ isDrv = !!DRV.get(); }catch(e){} if(isDrv && tab!=="fleet") return; }      // (DRV is declared further down: at start-up it does not exist yet)            // a driver phone never shows the owner's Home / Accounts / ... (only its own map)
   if(tab!=="acc" && AQ){ AQ=""; const i=$("#aq"); if(i) i.value=""; try{ accList(); }catch(e){} }      // the name searched in Accounts is cleared when the tab is left
   TAB = tab; markNav(); try{ chatFabUpdate(); }catch(e){} try{ navigator.vibrate && navigator.vibrate(8); }catch(e){}
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on", p.id==="p-"+tab));
@@ -2403,12 +2419,20 @@ applyTheme(); loadFleet(); buildTrips(); applyLang(); lockUI(); bindSearch();
 if(LOCK_ON && (DEVMODE || (LIVE.get() && LIVE.get().lk)) && !(LIVE.get() && LIVE.get().lk && store.get("remember","0")==="1")) $("#lock").classList.add("on");
 bioInit().then(()=>{ try{ lockUI(); }catch(e){} });
 scheduleReminders(); pushWidgets();
-setTimeout(()=>$("#splash").classList.add("gone"), 1000);
+window.__STARTED = 1; setTimeout(()=>$("#splash").classList.add("gone"), 1000);
 /* Android back button: close what is open, else go to Home, and on Home press twice to close the app */
 let LAST_BACK = 0;
 function onBack(){
   if($("#lock").classList.contains("on")) return;
+  if($("#imgv") && $("#imgv").classList.contains("on")){ $("#imgv").classList.remove("on"); return; }
   if($("#chatscr") && $("#chatscr").classList.contains("on")){ if(CH) chatClose(); else $("#chatscr").classList.remove("on"); return; }
+  if(DRV.get()){                                     // driver phone: map -> driver screen, then press twice to close
+    if(document.body.classList.contains("drvmap")){ drvBackFromMap(); return; }
+    if($("#sheet").classList.contains("on")){ closeSheet(); return; }
+    if(DTAB!=="bills"){ DTAB = "bills"; drvRender(); return; }
+    const nw = Date.now(); if(nw - LAST_BACK < 2000){ const ap = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if(ap && ap.exitApp) ap.exitApp(); else toast("The app would close now"); return; }
+    LAST_BACK = nw; toast("Press back again to close the app"); return;
+  }
   if($("#srch").classList.contains("on")){ closeSearch(); return; }
   if($("#listen").classList.contains("on")){ stopVoice(); return; }
   if($("#sheet").classList.contains("on") && $("#p-party").classList.contains("on")){ closeSheet(); return; }
@@ -2440,6 +2464,7 @@ function onBack(){
 let AWAY_AT = 0;
 function goneAway(){ if(!AWAY_AT) AWAY_AT = Date.now(); }
 function cameBack(){ const t0 = AWAY_AT; AWAY_AT = 0; if(!t0 || Date.now()-t0 < 2500) return;
+  if(DRV.get()){ try{ drvMsgs().catch(()=>{}); if(!document.body.classList.contains("drvmap")) drvRender(); }catch(e){} return; }   // driver: stay where he was, never jump to the owner Home
   closeSearch(); closeParty(); closeBill(); closeDoc(); closeLib(); if($("#p-report").classList.contains("on")) closeReport(); if($("#sheet").classList.contains("on")) closeSheet(); if($("#listen").classList.contains("on")) stopVoice();
   if(TAB!=="home") go("home"); else $("#p-home").scrollTop = 0; }
 document.addEventListener("visibilitychange", () => { document.hidden ? goneAway() : cameBack(); });
@@ -3369,17 +3394,17 @@ let TRIP = null, LASTFIX = null, LASTSEND = 0, SENDING = false, WATCH = null, TK
 const TB = () => window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TrackBridge;
 const fmtDur = ms => { const m=Math.max(0,Math.round(ms/60000)); return m>=60 ? Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min" : m+" min"; };
 async function sendPos(force){
-  const D = DRV.get(); if(!D || SENDING) return; if(!LASTFIX && !DSTO.get("mp_dnotes",[]).length) return; if(D.demo){ LASTSEND = Date.now(); return; }
+  const D = DRV.get(); if(!D || SENDING) return; if(!LASTFIX && !DSTO.get("mp_dnotes",[]).length && !DSTO.get("mp_dseen",0)) return; if(D.demo){ LASTSEND = Date.now(); return; }
   if(!force && Date.now()-LASTSEND < 14000) return; SENDING = true;
   try{
-    const f = LASTFIX || {lat:null,lng:null,acc:0,speed:0}, done = DSTO.get("mp_ddone", []).slice(-10);
-    const body = {lat:f.lat==null?null:+f.lat.toFixed(6), lng:f.lng==null?null:+f.lng.toFixed(6), notes:DSTO.get("mp_dnotes",[]).slice(-12), acc:Math.round(f.acc||0), sp:Math.round((f.speed||0)*3.6), t:Date.now(),
+    const f = LASTFIX || {lat:null,lng:null,acc:0,speed:0}, done = DSTO.get("mp_ddone", []).slice(-10), notesOut = DSTO.get("mp_dnotes",[]).slice(-12);
+    const body = {lat:f.lat==null?null:+f.lat.toFixed(6), lng:f.lng==null?null:+f.lng.toFixed(6), notes:notesOut, rs:DSTO.get("mp_dseen",0), acc:Math.round(f.acc||0), sp:Math.round((f.speed||0)*3.6), t:Date.now(),
       trip: TRIP ? {id:TRIP.id, job:TRIP.job?TRIP.job.id:"", n:TRIP.n, lat:TRIP.lat||null, lng:TRIP.lng||null, s:TRIP.s, km:+TRIP.km.toFixed(2), k:TRIP.k||0, stops:(TRIP.stops||[]).map((j,i)=>({n:j.p,lat:j.lat||null,lng:j.lng||null,ok:(TRIP.ok||[])[i]||0}))} : null,
       trail: TRIP ? TRIP.trail.slice(-40) : [], done};
     const tk = await liveToken(D, DRV.set);
     const r = await fetch(fsBase(D)+"loc/"+D.drv.id+"?updateMask.fieldPaths=d&updateMask.fieldPaths=t", {method:"PATCH", headers:{Authorization:"Bearer "+tk,"Content-Type":"application/json"},
       body:JSON.stringify({fields:{d:{stringValue:await sealCopy(body, D.key)}, t:{integerValue:String(Math.floor(Date.now()/1000))}}})});
-    if(r.ok){ LASTSEND = Date.now(); DRV_MSG = ""; } else DRV_MSG = r.status===401||r.status===403 ? "The office has cut this phone off." : "Could not send the position ("+r.status+")";
+    if(r.ok){ LASTSEND = Date.now(); DRV_MSG = ""; const ts = new Set(notesOut.map(x=>x.t)); if(ts.size) DSTO.set("mp_dnotes", DSTO.get("mp_dnotes",[]).map(x=>ts.has(x.t)?Object.assign({},x,{ok:1}):x)); } else DRV_MSG = r.status===401||r.status===403 ? "The office has cut this phone off." : "Could not send the position ("+r.status+")";
   }catch(e){ DRV_MSG = navigator.onLine===false ? "No internet. The position will be sent when it is back." : "Could not send the position."; }
   SENDING = false; drvStatusLine();
 }
@@ -3446,8 +3471,8 @@ async function dSendVoice(){
   toast("Sending voice message…"); try{ const id = await putVoice(D, D.drv.id, r.blob, D.key, DRV.set); await sendNote("", id, r.dur); toast("Voice message sent"); }catch(e){ toast(String(e.message||e)); } }
 const dCtx = () => { const D = DRV.get(); return {C:D, key:D.key, saver:DRV.set}; };
 function dUnread(){ const seen = DSTO.get("mp_dseen", 0); return dMsgs().filter(m=>m.t>seen).length; }
-async function sendNote(txt, v, dur){
-  txt = (txt||"").trim(); if(!txt && !v) return; const n = dNotes(); n.push(v ? {t:Date.now(), txt:"", v, dur} : {t:Date.now(), txt:txt.slice(0,300)}); DSTO.set("mp_dnotes", n.slice(-30)); SENDING = false; drvRender(); await sendPos(true); drvRender();
+async function sendNote(txt, v, dur, ex){
+  txt = (txt||"").trim(); if(!txt && !v && !ex) return; const n = dNotes(); n.push(ex ? Object.assign({t:Date.now(), txt:"", ok:0}, ex) : v ? {t:Date.now(), txt:"", v, dur, ok:0} : {t:Date.now(), txt:txt.slice(0,300), ok:0}); DSTO.set("mp_dnotes", n.slice(-30)); SENDING = false; drvRender(); await sendPos(true); drvRender();
 }
 function drvMap(){
   document.body.classList.add("drvmap"); $("#drv").classList.add("hide");
@@ -3488,7 +3513,7 @@ let PLAYING = null;
 function bindVP(root, getCtx){ root.querySelectorAll("[data-vp]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.vp, lab=b.innerHTML; if(PLAYING){ PLAYING.pause(); PLAYING=null; }
   try{ b.innerHTML="…"; const c=getCtx(), url=await voiceUrl(c.C,id,c.key,c.saver), a=new Audio(url); PLAYING=a; b.innerHTML="❚❚ Playing"; a.onended=a.onerror=()=>{ b.innerHTML=lab; PLAYING=null; }; await a.play(); }catch(e){ b.innerHTML=lab; toast(String(e.message||e)); } }); }
 const vBtn = m => `<button class="vp" data-vp="${m.v}">▶ Voice ${fmtS(m.dur||0)}</button>`;
-const bubBody = m => m.v ? vBtn(m) : `<span>${String(m.txt).replace(/</g,"&lt;")}</span>`;
+const bubBody = m => m.v ? vBtn(m) : `<span>${String(m.im||m.fl ? noteLab(m) : m.txt).replace(/</g,"&lt;")}</span>`;
 let DTAB = "bills";
 const hhmm = t => new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
 function drvRender(){
@@ -3566,7 +3591,9 @@ async function pushSetup(){
     const p = await PN.requestPermissions(); if(p && p.receive === "granted") await PN.register();
   }catch(e){}
 }
-function startDriver(){ setInterval(()=>{ if(DRV.get() && !document.hidden) drvMsgs().catch(()=>{}); }, 45000); setTimeout(()=>drvMsgs().catch(()=>{}), 3000);
+function startDriver(){ setInterval(()=>{ if(DRV.get() && !document.hidden) drvMsgs().catch(()=>{}); }, 45000);
+  setInterval(()=>{ const D = DRV.get(); if(D && !D.demo && DSTO.get("mp_dnotes",[]).slice(-12).some(x=>x.ok===0)) sendPos(true); }, 20000);      // a note that did not go is sent again, trip or not
+  addEventListener("online", ()=>{ const D = DRV.get(); if(D && !D.demo){ sendPos(true); drvMsgs().catch(()=>{}); } }); setTimeout(()=>drvMsgs().catch(()=>{}), 3000);
   hideWelcome(); try{ $("#lock").classList.remove("on"); }catch(e){} setTimeout(pushSetup, 2500);
   TRIP = DSTO.get("mp_trip", null); if(TRIP){ TRIP.ok=TRIP.ok||[]; TRIP.stops=TRIP.stops||[]; } drvRender();
   if(TRIP){ beginTracking(); }
@@ -3632,7 +3659,7 @@ function drvBox(){
   b.innerHTML = `<div class="sec">Vehicles</div>${LOCERR?`<p class="note">${LOCERR}</p>`:""}<div class="dvl">${ds.map(d=>{ const o = LOCS[d.id], age = o ? Date.now()-o.t : 0, live = o && age < 180000;
     const ts=o&&o.trip&&o.trip.stops||[], st = !o ? "Not seen yet" : o.trip ? (ts.length>1 ? "Stop "+((o.trip.k||0)+1)+" of "+ts.length+": "+o.trip.n : "On trip to "+o.trip.n)+" · "+Math.round(o.trip.km*10)/10+" km · "+fmtDur(o.t-o.trip.s) : "No trip running";
     const dn = (o && o.done || []).filter(x=>iso(new Date(x.e))===iso(d0(0))).length;
-    return `<div class="dvc"><div class="r1"><b><i class="dt2 ${!o||!live?"old":o.trip?"trip":""}"></i>${d.n} · ${d.veh}</b>${o&&o.lat!=null?`<button data-fd="${d.id}">Show</button>`:""}<button data-dm="${d.id}">Message</button></div><small>${st}</small>${ts.length>1?`<small>${ts.map((x,i)=>(x.ok?"✓ ":(i+1)+". ")+x.n).join("  →  ")}</small>`:""}${o&&o.notes&&o.notes.length?`<small>Note: ${o.notes[o.notes.length-1].v?"🎙 Voice message":String(o.notes[o.notes.length-1].txt).replace(/</g,"&lt;")} (${hhmm(o.notes[o.notes.length-1].t)})</small>`:""}<small>${o?"Seen "+ageTxt(age)+(o.sp?" · "+o.sp+" km/h":"")+(dn?" · "+dn+" trip"+(dn>1?"s":"")+" finished today":""):"The driver has not started a trip yet."}</small></div>`; }).join("")}</div>`;
+    return `<div class="dvc"><div class="r1"><b><i class="dt2 ${!o||!live?"old":o.trip?"trip":""}"></i>${d.n} · ${d.veh}</b>${o&&o.lat!=null?`<button data-fd="${d.id}">Show</button>`:""}<button data-dm="${d.id}">Message</button></div><small>${st}</small>${ts.length>1?`<small>${ts.map((x,i)=>(x.ok?"✓ ":(i+1)+". ")+x.n).join("  →  ")}</small>`:""}${o&&o.notes&&o.notes.length?`<small>Note: ${String(noteLab(o.notes[o.notes.length-1])).replace(/</g,"&lt;")} (${hhmm(o.notes[o.notes.length-1].t)})</small>`:""}<small>${o?"Seen "+ageTxt(age)+(o.sp?" · "+o.sp+" km/h":"")+(dn?" · "+dn+" trip"+(dn>1?"s":"")+" finished today":""):"The driver has not started a trip yet."}</small></div>`; }).join("")}</div>`;
   b.querySelectorAll("[data-fd]").forEach(x=>x.onclick=()=>focusDriver(x.dataset.fd)); b.querySelectorAll("[data-dm]").forEach(x=>x.onclick=()=>msgPopup(x.dataset.dm));
 }
 function focusDriver(id){ const o=LOCS[id]; if(!o||o.lat==null) return; SEL=null; MP.z=15; MP.lat=o.lat; MP.lng=o.lng; drawMap(); if(!PANEL) setPanel(false); }
@@ -3664,54 +3691,124 @@ function afterLocs(){
 }
 document.addEventListener("click", e => { if(e.target.closest && e.target.closest("#homeChat")) ownerChats(); });
 setInterval(()=>{ if(LIVE.get() && !DRV.get() && !document.hidden && ((SNAP&&SNAP.drivers)||[]).length && TAB!=="fleet") fetchLocs(); }, 30000);
-/* ---- v0.37 CHAT: a full screen like WhatsApp (text + voice), the same for the driver and for the owner */
+/* ---- v0.37 CHAT: a full screen like WhatsApp (text, voice, photos, documents), the same for the driver and for the owner.
+   v0.38.27: a message that could not be sent stays in the chat in red (tap to send again), ticks tell the truth, nothing is overwritten */
 let CH = null;
 const chDay = t => { const d = new Date(t), k = Math.round((new Date().setHours(0,0,0,0) - new Date(t).setHours(0,0,0,0))/86400000); return k===0?"Today":k===1?"Yesterday":d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}); };
 const esc = x => String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function escA(x){ return esc(x).replace(/"/g,"&quot;"); }
+const FAILS = {}, VBLOBS = {}, VURL = {};
+function noteLab(m){ return m.v ? "🎙 Voice message" : m.im ? "📷 Photo" : m.fl ? "📎 "+(m.nm||"File") : String(m.txt||""); }
+function fmtB(n){ return !n ? "" : n < 1024 ? n+" B" : n < 1048576 ? Math.round(n/1024)+" KB" : (n/1048576).toFixed(1)+" MB"; }
+function urlOf(id, bl){ return VURL[id] || (VURL[id] = URL.createObjectURL(bl)); }
+function sendErr(st, what){ return st===403 ? "The rules are not published yet (Firebase: publish the new firestore.rules)." : st===401 ? "This phone is not logged in any more. Connect it again with the QR code." : "Could not send "+what+" ("+st+")"; }
+function errTxt(e){ const m = String((e&&e.message)||e); return (navigator.onLine===false || /failed to fetch|networkerror|load failed|network request/i.test(m)) ? "No internet." : m; }
+async function chSend(label, fn, key){
+  key = key || (CH && CH.cfg.key); const f = {id:"f"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), label, fn};
+  try{ await fn(); }catch(e){ f.err = errTxt(e); (FAILS[key] = FAILS[key]||[]).push(f); }
+  if(CH && CH.cfg.key===key) chDrawBody(true);
+}
+async function chRetry(id){
+  if(!CH) return; const key = CH.cfg.key, f = (FAILS[key]||[]).find(x=>x.id===id); if(!f || f.busy) return; f.busy = 1; chDrawBody(false);
+  try{ await f.fn(); FAILS[key] = (FAILS[key]||[]).filter(x=>x!==f); }catch(e){ f.err = errTxt(e); }
+  f.busy = 0; if(CH && CH.cfg.key===key) chDrawBody(true);
+}
+/* photos and documents: encrypted like the voice messages, cut in pieces of 300 KB (the same Firebase collection "voice", so no new rules) */
+async function putBlob(C, drvId, blob, key, saver){
+  const base = drvId+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), SZ = 300000, n = Math.max(1, Math.ceil(blob.size/SZ));
+  for(let i=0;i<n;i++){ const tk = await liveToken(C, saver), id = base+"-"+i;
+    const r = await fetch(fsBase(C)+"voice/"+id+"?updateMask.fieldPaths=d&updateMask.fieldPaths=t", {method:"PATCH", headers:{Authorization:"Bearer "+tk,"Content-Type":"application/json"},
+      body:JSON.stringify({fields:{d:{stringValue:await sealCopy({a:await blobB64(blob.slice(i*SZ,(i+1)*SZ))}, key)}, t:{integerValue:String(Math.floor(Date.now()/1000))}}})});
+    if(!r.ok) throw new Error(sendErr(r.status, "the file")); }
+  VBLOBS[base] = blob; return {id:base, n};
+}
+async function getBlob(C, id, n, mt, key, saver){
+  if(VBLOBS[id]) return VBLOBS[id]; const parts = [];
+  for(let i=0;i<n;i++){ const tk = await liveToken(C, saver), r = await fetch(fsBase(C)+"voice/"+id+"-"+i, {headers:{Authorization:"Bearer "+tk}}); if(!r.ok) throw new Error("Could not load the file ("+r.status+")");
+    const j = await r.json(), o = await openCopy(j.fields.d.stringValue, key), bin = atob(o.a), u8 = new Uint8Array(bin.length); for(let k=0;k<bin.length;k++) u8[k] = bin.charCodeAt(k); parts.push(u8); }
+  return VBLOBS[id] = new Blob(parts, {type:mt||"application/octet-stream"});
+}
+async function packImage(file){
+  let bm; try{ bm = await createImageBitmap(file); }catch(e){ bm = await new Promise((res,rej)=>{ const im = new Image(); im.onload = ()=>res(im); im.onerror = rej; im.src = URL.createObjectURL(file); }); }
+  const w0 = bm.width||bm.naturalWidth, h0 = bm.height||bm.naturalHeight, k = Math.min(1, 1280/Math.max(w0,h0,1)), c = document.createElement("canvas"); c.width = Math.max(1,Math.round(w0*k)); c.height = Math.max(1,Math.round(h0*k));
+  c.getContext("2d").drawImage(bm,0,0,c.width,c.height); let q = .72, b = await new Promise(r=>c.toBlob(r,"image/jpeg",q));
+  while(b && b.size > 900000 && q > .4){ q -= .12; b = await new Promise(r=>c.toBlob(r,"image/jpeg",q)); }
+  if(!b) throw new Error("This picture could not be read."); return b;
+}
+function showImg(blob, name){
+  let v = $("#imgv"); if(!v){ v = document.createElement("div"); v.id = "imgv"; document.body.appendChild(v); }
+  v.innerHTML = `<div class="ivb"><button id="ivShare">Share / Save</button><button id="ivX" aria-label="Close">✕</button></div><img alt="" src="${urlOf("v"+Date.now(), blob)}">`; v.classList.add("on");
+  $("#ivX").onclick = () => v.classList.remove("on"); $("#ivShare").onclick = () => shareFiles([{name:name||"photo.jpg", blob}], "Photo");
+}
+function bindAtt(root, getCtx){
+  root.querySelectorAll(".ph2").forEach(b=>{ const img = b.querySelector("img"), id = b.dataset.im, n = +b.dataset.n||1, mt = b.dataset.mt;
+    const get = () => { const c = getCtx(); return getBlob(c.C, id, n, mt, c.key, c.saver); };
+    if(VBLOBS[id]){ img.src = urlOf(id, VBLOBS[id]); b.classList.add("ok"); } else get().then(bl=>{ img.src = urlOf(id, bl); b.classList.add("ok"); }).catch(()=>{});
+    b.onclick = async () => { try{ showImg(await get(), "photo.jpg"); }catch(e){ toast(String(e.message||e)); } }; });
+  root.querySelectorAll(".fl2").forEach(b=>{ b.onclick = async () => { const c = getCtx(); try{ toast("Opening…"); const bl = await getBlob(c.C, b.dataset.fl, +b.dataset.n||1, b.dataset.mt, c.key, c.saver); await shareFiles([{name:b.dataset.nm||"file", blob:bl}], b.dataset.nm||"File"); }catch(e){ toast(String(e.message||e)); } }; });
+}
 function chatScreen(cfg){
   let w = $("#chatscr"); if(!w){ w = document.createElement("div"); w.id = "chatscr"; document.body.appendChild(w); }
   if(CH && CH.timer) clearInterval(CH.timer);
-  CH = {cfg, w, timer:null}; if(cfg.onOpen) cfg.onOpen();
-  w.innerHTML = `<div class="chh"><button id="chBack" aria-label="Back">‹</button><span class="cav2">${esc(cfg.avatar)}</span><div class="who"><b>${esc(cfg.title)}</b><small>${esc(cfg.sub||"")}</small></div></div><div class="chb" id="chBody"></div><div class="chf" id="chFoot"></div>`;
-  if(cfg.quick){ const q = document.createElement("div"); q.id = "chQk"; q.innerHTML = cfg.quick.map(x=>`<button data-q="${esc(x)}">${esc(x)}</button>`).join(""); w.insertBefore(q, $("#chFoot"));
-    q.onclick = async e => { const b = e.target.closest("[data-q]"); if(!b) return; try{ await cfg.sendText(b.dataset.q); }catch(er){ toast(String(er.message||er)); } chDrawBody(true); }; }
+  cfg.key = cfg.key || "x"; CH = {cfg, w, timer:null, sig:""}; w.dataset.mode = "chat"; if(cfg.onOpen) cfg.onOpen();
+  w.innerHTML = `<div class="chh"><button id="chBack" aria-label="Back">‹</button><span class="cav2">${esc(cfg.avatar)}</span><div class="who"><b>${esc(cfg.title)}</b><small>${esc(cfg.sub||"")}</small></div></div><div class="chb" id="chBody"></div><div class="chf" id="chFoot"></div>`
+    + `<div id="chMenu" class="hide"><button data-f="1">📷 Camera</button><button data-f="2">🖼 Photo</button><button data-f="3">📄 Document</button></div><input type="file" id="chF1" accept="image/*" capture="environment" hidden><input type="file" id="chF2" accept="image/*" hidden><input type="file" id="chF3" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,application/*,text/*" hidden>`;
+  if(cfg.quick){ const q = document.createElement("div"); q.id = "chQk"; q.innerHTML = cfg.quick.map(x=>`<button data-q="${escA(x)}">${esc(x)}</button>`).join(""); w.insertBefore(q, $("#chFoot"));
+    q.onclick = async e => { const b = e.target.closest("[data-q]"); if(!b) return; const x = b.dataset.q; await chSend(x, ()=>cfg.sendText(x), cfg.key); }; }
+  w.querySelectorAll("#chMenu [data-f]").forEach(b=>b.onclick = () => { $("#chMenu").classList.add("hide"); $("#chF"+b.dataset.f).click(); });
+  ["chF1","chF2","chF3"].forEach(i=>{ $("#"+i).onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if(f) chFile(f); }; });
   w.classList.add("on"); $("#chBack").onclick = chatClose; chDrawBody(true); chDrawFoot();
   CH.timer = setInterval(async()=>{ if(!CH || document.hidden) return; try{ await cfg.poll(); }catch(e){} if(CH && !VREC) chDrawBody(false); }, 8000);
   if(cfg.poll) cfg.poll().then(()=>{ if(CH) chDrawBody(false); }).catch(()=>{});
 }
+async function chFile(f){
+  if(!CH || !CH.cfg.sendFile) return; const cfg = CH.cfg, img = /^image\//.test(f.type);
+  if(!img && f.size > 2000000){ toast("This file is too big. The limit is 2 MB."); return; }
+  toast("Sending…"); await chSend(img ? "📷 Photo" : "📎 "+f.name, ()=>cfg.sendFile(f), cfg.key);
+}
 function chDrawBody(toEnd){
-  if(!CH) return; const b = $("#chBody"), th = CH.cfg.thread().slice().sort((x,y)=>x.t-y.t), near = toEnd || b.scrollHeight - b.scrollTop - b.clientHeight < 120; let last = "", h = "";
+  if(!CH) return; const b = $("#chBody"), th = CH.cfg.thread().slice().sort((x,y)=>x.t-y.t), fl = FAILS[CH.cfg.key]||[], near = toEnd || b.scrollHeight - b.scrollTop - b.clientHeight < 120; let last = "", h = "";
   th.forEach(m=>{ const dd = chDay(m.t); if(dd!==last){ h += `<div class="cday"><span>${dd}</span></div>`; last = dd; }
-    h += `<div class="cb ${m.me?"me":"of"}">${m.v?`<button class="vp2" data-vp="${m.v}"><i>▶</i><s class="wv"></s><em>${fmtS(m.dur||0)}</em></button>`:`<span class="tx">${esc(m.txt)}</span>`}<span class="ct">${hhmm(m.t)}${m.me?" ✓✓":""}</span></div>`; });
-  if(!th.length) h = `<div class="cempty">No messages yet. Say hello 👋</div>`;
-  b.innerHTML = h; bindVP(b, CH.cfg.ctx); if(near) b.scrollTop = b.scrollHeight;
+    const inner = m.v ? `<button class="vp2" data-vp="${escA(m.v)}"><i>▶</i><s class="wv"></s><em>${fmtS(m.dur||0)}</em></button>`
+      : m.im ? `<button class="ph2" data-im="${escA(m.im)}" data-n="${+m.n||1}" data-mt="${escA(m.mt||"image/jpeg")}"><span class="phl">📷 Photo</span><img alt=""></button>`
+      : m.fl ? `<button class="fl2" data-fl="${escA(m.fl)}" data-n="${+m.n||1}" data-nm="${escA(m.nm||"file")}" data-mt="${escA(m.mt||"")}"><i>📎</i><span><b>${esc(m.nm||"File")}</b><small>${fmtB(m.sz)}${m.sz?" · ":""}tap to open</small></span></button>`
+      : `<span class="tx">${esc(m.txt)}</span>`;
+    h += `<div class="cb ${m.me?"me":"of"}">${inner}<span class="ct">${hhmm(m.t)}${m.me?" "+(m.tk||"✓"):""}</span></div>`; });
+  fl.forEach(f=>{ h += `<div class="cb me fail" data-rt="${f.id}"><span class="tx">${esc(f.label)}</span><span class="ct">${f.busy?"Sending…":"⚠ Not sent: "+esc(f.err)+" · tap to send again"}</span></div>`; });
+  if(!th.length && !fl.length) h = `<div class="cempty">No messages yet. Say hello 👋</div>`;
+  if(!toEnd && h===CH.sig) return; CH.sig = h; b.innerHTML = h; bindVP(b, CH.cfg.ctx); bindAtt(b, CH.cfg.ctx); b.querySelectorAll("[data-rt]").forEach(x=>x.onclick = () => chRetry(x.dataset.rt)); if(near) b.scrollTop = b.scrollHeight;
 }
 function chDrawFoot(){
   if(!CH) return; const f = $("#chFoot");
   if(VREC){ f.innerHTML = `<div class="rb"><button id="rCan" aria-label="Cancel">🗑</button><i class="rdot"></i><span class="recT">0:00</span><span class="grow">Recording…</span><button class="rnd" id="rSnd" aria-label="Send">➤</button></div>`;
     $("#rCan").onclick = async () => { await recStop(false); chDrawFoot(); }; $("#rSnd").onclick = chSendVoice; return; }
-  f.innerHTML = `<textarea id="chIn" rows="1" placeholder="Message"></textarea><button class="rnd" id="chAct" aria-label="Voice message">${ICON.mic}</button>`;
-  const inp = $("#chIn"), act = $("#chAct"); let hasT = false;
+  f.innerHTML = `${CH.cfg.sendFile?`<button class="clip" id="chClip" aria-label="Attach a photo or a file">📎</button>`:""}<textarea id="chIn" rows="1" placeholder="Message"></textarea><button class="rnd" id="chAct" aria-label="Voice message">${ICON.mic}</button>`;
+  const inp = $("#chIn"), act = $("#chAct"), clip = $("#chClip"); let hasT = false;
+  if(clip) clip.onclick = () => $("#chMenu").classList.toggle("hide");
   const sync = () => { const v = inp.value.trim().length>0; inp.style.height = "auto"; inp.style.height = Math.min(120, inp.scrollHeight)+"px"; if(v!==hasT){ hasT = v; act.innerHTML = v ? "➤" : ICON.mic; act.setAttribute("aria-label", v?"Send":"Voice message"); } };
   inp.oninput = sync;
-  act.onclick = async () => { if(hasT){ const t = inp.value.trim(); inp.value = ""; sync(); try{ await CH.cfg.sendText(t); }catch(e){ toast(String(e.message||e)); } chDrawBody(true); }
+  act.onclick = async () => { if(hasT){ const t = inp.value.trim(), cfg = CH.cfg; inp.value = ""; sync(); await chSend(t, ()=>cfg.sendText(t), cfg.key); }
     else { await recStart(chSendVoice); chDrawFoot(); } };
 }
 async function chSendVoice(){
-  const r = await recStop(true); chDrawFoot(); if(!r || !CH) return;
-  try{ toast("Sending voice message…"); await CH.cfg.sendVoice(r.blob, r.dur); }catch(e){ toast(String(e.message||e)); } chDrawBody(true);
+  const r = await recStop(true); chDrawFoot(); if(!r || !CH) return; const cfg = CH.cfg; toast("Sending voice message…");
+  await chSend("🎙 Voice message", ()=>cfg.sendVoice(r.blob, r.dur), cfg.key);
 }
 async function chatClose(){
-  if(VREC) await recStop(false); const w = $("#chatscr"); if(w) w.classList.remove("on"); const f = CH && CH.cfg.onClose; if(CH && CH.timer) clearInterval(CH.timer); CH = null; if(f) f();
+  if(VREC) await recStop(false); const w = $("#chatscr"); if(w) w.classList.remove("on"); const m = $("#chMenu"); if(m) m.classList.add("hide"); const f = CH && CH.cfg.onClose; if(CH && CH.timer) clearInterval(CH.timer); CH = null; if(f) f();
 }
 /* driver: one chat with the office */
 function openDriverChat(){
   const D = DRV.get(); if(!D) return;
-  chatScreen({title:"Office", sub:D.mn||"MillPro", avatar:"O", quick:["Reached the customer","Unloading","Customer not available","Vehicle problem","Need cash","On the way back"], thread:()=>dMsgs().map(m=>Object.assign({},m,{me:0})).concat(dNotes().map(m=>Object.assign({},m,{me:1}))), ctx:dCtx,
-    onOpen:()=>{ DSTO.set("mp_dseen", Date.now()); chatFabUpdate(); }, onClose:()=>{ DSTO.set("mp_dseen", Date.now()); drvRender(); chatFabUpdate(); },
-    poll:async()=>{ await drvMsgs(); DSTO.set("mp_dseen", Date.now()); },
+  chatScreen({key:"drv", title:"Office", sub:D.mn||"MillPro", avatar:"O", quick:["Reached the customer","Unloading","Customer not available","Vehicle problem","Need cash","On the way back"],
+    thread:()=>dMsgs().map(m=>Object.assign({},m,{me:0})).concat(dNotes().map(m=>Object.assign({},m,{me:1, tk:m.ok===0?"🕓":"✓"}))), ctx:dCtx,
+    onOpen:()=>{ DSTO.set("mp_dseen", Date.now()); chatFabUpdate(); try{ sendPos(true); }catch(e){} }, onClose:()=>{ DSTO.set("mp_dseen", Date.now()); drvRender(); chatFabUpdate(); try{ sendPos(true); }catch(e){} },
+    poll:async()=>{ const was = DSTO.get("mp_dseen", 0); await drvMsgs(); DSTO.set("mp_dseen", Date.now()); if(dMsgs().some(m=>m.t>was)) try{ sendPos(true); }catch(e){} },
     sendText:t=>sendNote(t),
-    sendVoice:async(blob,dur)=>{ if(D.demo){ const id = "demo"+Date.now(); VCACHE[id] = URL.createObjectURL(blob); return sendNote("", id, dur); } const id = await putVoice(D, D.drv.id, blob, D.key, DRV.set); await sendNote("", id, dur); }});
+    sendVoice:async(blob,dur)=>{ if(D.demo){ const id = "demo"+Date.now(); VCACHE[id] = URL.createObjectURL(blob); return sendNote("", id, dur); } const id = await putVoice(D, D.drv.id, blob, D.key, DRV.set); await sendNote("", id, dur); },
+    sendFile:async f=>{ if(D.demo){ toast("Sample screen: nothing is sent"); return; }
+      if(/^image\//.test(f.type)){ const bl = await packImage(f), r = await putBlob(D, D.drv.id, bl, D.key, DRV.set); await sendNote("", null, 0, {im:r.id, n:r.n, mt:"image/jpeg"}); }
+      else { const r = await putBlob(D, D.drv.id, f, D.key, DRV.set); await sendNote("", null, 0, {fl:r.id, n:r.n, nm:String(f.name||"file").slice(0,60), mt:f.type||"application/octet-stream", sz:f.size}); } }});
 }
 /* owner: the list of chats, then one chat */
 function ownerChats(redraw){
@@ -3719,23 +3816,26 @@ function ownerChats(redraw){
   if(CH && CH.timer){ clearInterval(CH.timer); } CH = null;
   w.dataset.mode = "list";
   w.innerHTML = `<div class="chh"><button id="chBack" aria-label="Back">‹</button><div class="who"><b>Chats</b><small>Your drivers</small></div></div><div class="chb list">${ds.length?ds.map(d=>{ const n = oNotes(d.id), last = n[n.length-1], u = oUnread(d.id);
-    return `<button class="chrow" data-ch="${d.id}"><span class="cav2">${esc(String(d.n).trim()[0]||"?")}</span><span class="who"><b>${esc(d.n)} · ${esc(d.veh)}</b><small>${last?(last.v?"🎙 Voice message":esc(last.txt)):"Tap to write or send a voice message"}</small></span>${last?`<small class="lt">${hhmm(last.t)}</small>`:""}${u?`<i class="bdg2">${u}</i>`:""}</button>`; }).join(""):`<div class="cempty">No driver yet. Add one on the PC: Phone link, Add a driver.</div>`}</div>`;
+    return `<button class="chrow" data-ch="${d.id}"><span class="cav2">${esc(String(d.n).trim()[0]||"?")}</span><span class="who"><b>${esc(d.n)} · ${esc(d.veh)}</b><small>${last?esc(noteLab(last)):"Tap to write or send a message"}</small></span>${last?`<small class="lt">${hhmm(last.t)}</small>`:""}${u?`<i class="bdg2">${u}</i>`:""}</button>`; }).join(""):`<div class="cempty">No driver yet. Add one on the PC: Phone link, Add a driver.</div>`}</div>`;
   w.classList.add("on"); $("#chBack").onclick = () => w.classList.remove("on"); w.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>msgPopup(b.dataset.ch, true));
   if(!redraw) fetchLocs();
 }
 async function msgPopup(id, fromList){
   const L = LIVE.get(), dv = (SNAP.drivers||[]).find(x=>x.id===id); if(!L || !dv) return; let list = [];
-  const push = async entry => { const tk = await liveToken(L); list.push(entry); list = list.slice(-20);
-    const r = await fetch(fsBase(L)+"msg/"+id+"?updateMask.fieldPaths=d&updateMask.fieldPaths=t", {method:"PATCH", headers:{Authorization:"Bearer "+tk,"Content-Type":"application/json"}, body:JSON.stringify({fields:{d:{stringValue:await sealCopy({m:list}, dv.key)}, t:{integerValue:String(Math.floor(Date.now()/1000))}}})});
-    if(!r.ok){ list.pop(); throw new Error(r.status===403?"The rules are not published yet (Firebase: publish the new firestore.rules).":"Could not send ("+r.status+")"); } };
-  const seen = () => { const nn = oNotes(id); if(nn.length) oSetSeen(id, nn[nn.length-1].t); chatFabUpdate(); };
   const load = async () => { const tk = await liveToken(L), r = await fetch(fsBase(L)+"msg/"+id, {headers:{Authorization:"Bearer "+tk}}); if(r.ok){ const j = await r.json(); const m = (await openCopy(j.fields.d.stringValue, dv.key)).m || []; if(m.length>=list.length) list = m; } };
-  chatScreen({title:dv.n, sub:dv.veh, avatar:String(dv.n).trim()[0]||"?", ctx:()=>({C:L, key:dv.key}),
-    thread:()=>list.map(m=>Object.assign({},m,{me:1})).concat(oNotes(id).map(m=>Object.assign({},m,{me:0}))),
+  /* the server list is read again just before every send, so an older message is never wiped by a new one */
+  const push = async entry => { try{ await load(); }catch(e){} const next = list.concat([entry]).slice(-20), tk = await liveToken(L);
+    const r = await fetch(fsBase(L)+"msg/"+id+"?updateMask.fieldPaths=d&updateMask.fieldPaths=t", {method:"PATCH", headers:{Authorization:"Bearer "+tk,"Content-Type":"application/json"}, body:JSON.stringify({fields:{d:{stringValue:await sealCopy({m:next}, dv.key)}, t:{integerValue:String(Math.floor(Date.now()/1000))}}})});
+    if(!r.ok) throw new Error(sendErr(r.status, "the message")); list = next; };
+  const seen = () => { const nn = oNotes(id); if(nn.length) oSetSeen(id, nn[nn.length-1].t); chatFabUpdate(); };
+  chatScreen({key:"o:"+id, title:dv.n, sub:dv.veh, avatar:String(dv.n).trim()[0]||"?", ctx:()=>({C:L, key:dv.key}),
+    thread:()=>{ const rs = (LOCS[id] && LOCS[id].rs) || 0; return list.map(m=>Object.assign({},m,{me:1, tk:rs>=m.t?"✓✓":"✓"})).concat(oNotes(id).map(m=>Object.assign({},m,{me:0}))); },
     onOpen:seen, onClose:()=>{ seen(); if(fromList) ownerChats(true); },
     poll:async()=>{ await fetchLocs(); await load(); seen(); },
     sendText:t=>push({t:Date.now(), txt:t.slice(0,400)}),
-    sendVoice:async(blob,dur)=>{ const vid = await putVoice(L, id, blob, dv.key); await push({t:Date.now(), txt:"", v:vid, dur}); }});
+    sendVoice:async(blob,dur)=>{ const vid = await putVoice(L, id, blob, dv.key); await push({t:Date.now(), txt:"", v:vid, dur}); },
+    sendFile:async f=>{ if(/^image\//.test(f.type)){ const bl = await packImage(f), r = await putBlob(L, id, bl, dv.key); await push({t:Date.now(), txt:"", im:r.id, n:r.n, mt:"image/jpeg"}); }
+      else { const r = await putBlob(L, id, f, dv.key); await push({t:Date.now(), txt:"", fl:r.id, n:r.n, nm:String(f.name||"file").slice(0,60), mt:f.type||"application/octet-stream", sz:f.size}); } }});
 }
 /* the round chat button next to the microphone button (owner) / above the tabs (driver) */
 function chatFabUpdate(){
