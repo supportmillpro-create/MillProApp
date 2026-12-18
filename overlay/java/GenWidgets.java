@@ -15,9 +15,8 @@ public final class GenWidgets {
     public static class TopCustomers extends GenWidget { String key() { return "topc"; } boolean isList() { return true; } }
     public static class Overdue extends GenWidget { String key() { return "overdue"; } boolean isList() { return true; } }
     public static class Orders extends GenWidget { String key() { return "orders"; } boolean isList() { return true; } }
-    public static class Vehicles extends GenWidget { String key() { return "veh"; } boolean isList() { return true; } }
     public static class DayBook extends GenWidget { String key() { return "dbook"; } boolean isList() { return true; } }
     public static class Production extends GenWidget { String key() { return "prod"; } boolean isList() { return true; } }
 
-    static final Class<?>[] ALL = { Purchase.class, SaleReturn.class, CashReceived.class, WheatStock.class, Grinding.class, ToReceive.class, ToPay.class, MonthSale.class, Attendance.class, TopCustomers.class, Overdue.class, Orders.class, Vehicles.class, DayBook.class, Production.class };
+    static final Class<?>[] ALL = { Purchase.class, SaleReturn.class, CashReceived.class, WheatStock.class, Grinding.class, ToReceive.class, ToPay.class, MonthSale.class, Attendance.class, TopCustomers.class, Overdue.class, Orders.class, DayBook.class, Production.class };
 }

@@ -96,4 +96,64 @@ public class NoteBridgePlugin extends Plugin {
         am.cancel(PendingIntent.getBroadcast(c, 5000 + id, NoteReceiver.show(c, id), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         call.resolve(new JSObject());
     }
+
+    /** Reminders: set one alarm. The notification has its own Mark as done / Snooze buttons that work without opening the app. */
+    @PluginMethod
+    public void remSchedule(PluginCall call) {
+        try {
+            Context c = getContext();
+            int id = call.getInt("id", 1);
+            long at = call.getLong("at", System.currentTimeMillis() + 5000L);
+            JSONObject o = new JSONObject();
+            o.put("title", call.getString("title", "MillPro reminder"));
+            o.put("body", call.getString("body", ""));
+            o.put("big", call.getString("big", ""));
+            o.put("go", call.getString("go", "rem"));
+            o.put("rid", call.getLong("rid", (long) id));
+            o.put("at", at);
+            android.content.SharedPreferences sp = c.getSharedPreferences(NoteReceiver.PREF, Context.MODE_PRIVATE);
+            org.json.JSONArray ids = new org.json.JSONArray(sp.getString("ids", "[]"));
+            boolean have = false;
+            for (int k = 0; k < ids.length(); k++) if (ids.getInt(k) == id) have = true;
+            if (!have) ids.put(id);
+            sp.edit().putString("r" + id, o.toString()).putString("ids", ids.toString()).apply();
+            NoteReceiver.remAlarm(c, id, at);
+            call.resolve(new JSObject());
+        } catch (Exception e) {
+            call.reject(String.valueOf(e.getMessage()));
+        }
+    }
+
+    /** Reminders: forget every alarm that was set (before the new list is set). */
+    @PluginMethod
+    public void remClear(PluginCall call) {
+        try {
+            Context c = getContext();
+            android.content.SharedPreferences sp = c.getSharedPreferences(NoteReceiver.PREF, Context.MODE_PRIVATE);
+            org.json.JSONArray ids = new org.json.JSONArray(sp.getString("ids", "[]"));
+            AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+            android.content.SharedPreferences.Editor ed = sp.edit();
+            for (int k = 0; k < ids.length(); k++) {
+                int id = ids.getInt(k);
+                am.cancel(NoteReceiver.remPi(c, NoteReceiver.REM_SHOW, id));
+                ed.remove("r" + id);
+            }
+            ed.putString("ids", "[]").apply();
+            call.resolve(new JSObject());
+        } catch (Exception e) {
+            call.reject(String.valueOf(e.getMessage()));
+        }
+    }
+
+    /** Reminders marked as done from the notification while the app was closed (returned once, then cleared). */
+    @PluginMethod
+    public void remDone(PluginCall call) {
+        Context c = getContext();
+        android.content.SharedPreferences sp = c.getSharedPreferences(NoteReceiver.PREF, Context.MODE_PRIVATE);
+        String d = sp.getString("done", "[]");
+        sp.edit().putString("done", "[]").apply();
+        JSObject r = new JSObject();
+        r.put("done", d);
+        call.resolve(r);
+    }
 }
